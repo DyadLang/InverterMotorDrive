@@ -157,6 +157,48 @@
    "metric": "wait_time_s",
    "op": "<=",
    "value": 60
+  },
+  {
+   "text": "Buck converter: the output stays within 5 % during a 5 A to 10 A load step",
+   "run": "buck",
+   "metric": "largest_step_error_percent",
+   "op": "<=",
+   "value": 5
+  },
+  {
+   "text": "Buck converter: the output settles within 1 %",
+   "run": "buck",
+   "metric": "final_error_percent",
+   "op": "<=",
+   "value": 1
+  },
+  {
+   "text": "Buck converter: the heat of all parts equals the net input power within 0.1 % of the loss",
+   "run": "buck",
+   "metric": "energy_difference_percent",
+   "op": "<=",
+   "value": 0.1
+  },
+  {
+   "text": "Buck converter: the voltage dip agrees with an averaged Python model within 10 %",
+   "run": "buck_reference",
+   "metric": "dip_difference_percent",
+   "op": "<=",
+   "value": 10
+  },
+  {
+   "text": "Surrogate: current error, mean of each period, at most 2 % on profiles that the fit never used",
+   "run": "surrogate",
+   "metric": "current_error_percent",
+   "op": "<=",
+   "value": 2
+  },
+  {
+   "text": "Surrogate: the solve is at least 100 times faster than the switching drive",
+   "run": "surrogate",
+   "metric": "speedup",
+   "op": ">=",
+   "value": 100
   }
  ],
  "capabilities": [

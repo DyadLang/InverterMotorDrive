@@ -31,7 +31,7 @@
   },
   "repeat_time_s": {
    "unit": "s",
-   "value": 12.38781116
+   "value": 12.888876971
   },
   "solver_steps": {
    "unit": "-",
@@ -51,7 +51,7 @@
   },
   "wait_time_s": {
    "unit": "s",
-   "value": 13.276137471
+   "value": 14.209455591
   }
  }
 }

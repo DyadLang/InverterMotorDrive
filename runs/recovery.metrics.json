@@ -1,0 +1,19 @@
+{
+ "component": "InverterMotorDrive.RecoveryBench",
+ "id": "recovery",
+ "inputs": {},
+ "metrics": {
+  "charge": {
+   "unit": "nC",
+   "value": 185.89203187374758
+  },
+  "peak_current": {
+   "unit": "A",
+   "value": 13.232432335383479
+  },
+  "time": {
+   "unit": "ns",
+   "value": 22.469
+  }
+ }
+}

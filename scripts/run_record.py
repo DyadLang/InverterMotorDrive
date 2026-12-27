@@ -14,6 +14,7 @@ if not all(re.fullmatch("[0-9a-f]{16,64}", h) for h in hashes.values()):
     sys.exit("The first argument must be a file with one hash per model")
 
 sys.path.insert(0, str(HERE))
+import buck_reference
 import reference
 
 load = lambda n: json.loads((RUNS / f"{n}.metrics.json").read_text())
@@ -22,7 +23,7 @@ DEVICES, FREQUENCIES = ("sic", "igbt"), (10, 12, 16, 20)
 MODELS = {"sic": "SwitchingMotorDrive", "igbt": "IGBTMotorDrive"}
 CASES = [f"{d}_{k}k" for d in DEVICES for k in FREQUENCIES]
 runs = []
-for n in ["averaged_10k"] + CASES + ["loop_10k", "margins"]:
+for n in ["averaged_10k"] + CASES + ["loop_10k", "margins", "buck", "recovery", "gate_charge", "surrogate"]:
     r = load(n)
     r["model"] = r.pop("component").split(".")[-1]
     r["model_hash"] = hashes[r["model"]]
@@ -63,6 +64,11 @@ with open(RUNS / "loss_check.csv", "w") as f:
     for n in CASES:
         print(n.split("_")[1][:-1], round(value(by_id[f"reference_{n}"], "inverter_loss"), 4), sep=",", file=f)
 runs.append({"id": "loss_check", "kind": "reference", "source": "scripts/reference.py", "csv": "loss_check.csv", "inputs": {}, "metrics": {}})
+low, _ = buck_reference.load_step()
+runs.append({"id": "buck_reference", "kind": "reference", "source": "scripts/buck_reference.py", "csv": "buck.csv", "inputs": {}, "metrics": {
+    "lowest_mean_after_step": {"value": low, "unit": "V"},
+    "dip_difference_percent": {"value": 100 * abs((12 - value(by_id["buck"], "lowest_mean_after_step")) / (12 - low) - 1), "unit": "%"},
+    "phase_margin": {"value": buck_reference.margin()[1], "unit": "deg"}, "crossover": {"value": buck_reference.margin()[0] / 1e3, "unit": "kHz"}}})
 worst = lambda name: {"value": max(value(by_id[f"reference_{n}"], name) for n in CASES), "unit": "%"}
 runs.append({"id": "frequency", "model": "SwitchingMotorDrive", "model_hash": hashes["SwitchingMotorDrive"], "csv": "frequency.csv",
              "inputs": {"f_sw": [1e3 * k for k in FREQUENCIES]}, "metrics": {
@@ -101,7 +107,7 @@ record = {"dyad_version": kernel, "platform": platform.system(), "date": datetim
           "library_commit": git("rev-parse", "HEAD"), "library_clean": not git("status", "--porcelain"),
           "tests": {"passed": "--tests-passed" in sys.argv, "log": "runs/tests.log"}, "runs": runs,
           "models": [{"id": n, "component": f"InverterMotorDrive.{n}", "library": ".", "screenshots": []}
-                     for n in ("MotorDrive", "SwitchingMotorDrive", "IGBTMotorDrive", "CurrentLoop")]}
+                     for n in ("MotorDrive", "SwitchingMotorDrive", "IGBTMotorDrive", "CurrentLoop", "SynchronousBuck", "RecoveryBench", "GateChargeBench", "DriveSurrogate", "SurrogateBench")]}
 old = json.loads((RUNS / "run_record.json").read_text()) if (RUNS / "run_record.json").exists() else {}
 for m in record["models"]:
     m["screenshots"] = next((o["screenshots"] for o in old.get("models", []) if o["id"] == m["id"]), [])

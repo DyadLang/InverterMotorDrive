@@ -1,0 +1,15 @@
+{
+ "component": "InverterMotorDrive.GateChargeBench",
+ "id": "gate_charge",
+ "inputs": {},
+ "metrics": {
+  "plateau": {
+   "unit": "V",
+   "value": 5.052406623964766
+  },
+  "total": {
+   "unit": "nC",
+   "value": 38.647
+  }
+ }
+}

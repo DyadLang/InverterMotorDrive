@@ -81,13 +81,13 @@ short start-up dip. The torque step comes after it.
 component MotorDrive
   extends DriveData()
   supply = DCSupply(V = V_dc) {^supply}
-  request = BlockComponents.Sources.Step(height = torque, start_time = t_step) {^request}
+  request::BlockComponents.Interfaces.SO = BlockComponents.Sources.Step(height = torque, start_time = t_step) {^request}
   reference = ElectricDriveComponents.CurrentReference(i_max = i_max, p = p, Rs = Rs, Ld = Ld, Lq = Lq, psi_m = psi_m) {^reference}
   controller = FieldOrientedController(Ts = 1 / f_sw, w_bw = w_bw, p = p, Rs = Rs, Ld = Ld, Lq = Lq, psi_m = psi_m) {^controller}
   bridge::ThreePhaseBridge = AveragedBridge(f_sw = f_sw) {^bridge}
   current_sensor = PhaseCurrentSensor() {^current_sensor}
   motor = ThreePhasePMSM(i_d = initial 0, i_q = initial 0, p = p, Rs = Rs, Ld = Ld, Lq = Lq, psi_m = psi_m) {^motor}
-  bench = RotationalComponents.Sources.ConstantVelocity(w_fixed = w_bench) {^bench}
+  bench::RotationalComponents.Interfaces.PartialTorque = RotationalComponents.Sources.ConstantVelocity(w_fixed = w_bench) {^bench}
   fixed = RotationalComponents.Components.Fixed() {^fixed}
 relations
   initial motor.shaft.phi = 0

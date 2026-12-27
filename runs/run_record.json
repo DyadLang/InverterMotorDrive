@@ -33,7 +33,7 @@
     },
     "repeat_time_s": {
      "unit": "s",
-     "value": 12.136540492
+     "value": 12.412747687
     },
     "solver_steps": {
      "unit": "-",
@@ -53,11 +53,11 @@
     },
     "wait_time_s": {
      "unit": "s",
-     "value": 47.87308777
+     "value": 48.682379919
     }
    },
    "model": "MotorDrive",
-   "model_hash": "0f83176418ca4105c41c2ce739a5af621003677bcc3286edae57549f92a44502",
+   "model_hash": "c0400e84fe7bb025b815909d68294fb5ca81feb645455e26355926b837bbcdfa",
    "csv": "averaged_10k.csv"
   },
   {
@@ -92,7 +92,7 @@
     },
     "repeat_time_s": {
      "unit": "s",
-     "value": 12.320846766
+     "value": 13.354423443
     },
     "solver_steps": {
      "unit": "-",
@@ -112,11 +112,11 @@
     },
     "wait_time_s": {
      "unit": "s",
-     "value": 14.123141055
+     "value": 14.302274294
     }
    },
    "model": "SwitchingMotorDrive",
-   "model_hash": "0f83176418ca4105c41c2ce739a5af621003677bcc3286edae57549f92a44502",
+   "model_hash": "c0400e84fe7bb025b815909d68294fb5ca81feb645455e26355926b837bbcdfa",
    "csv": "sic_10k.csv"
   },
   {
@@ -151,7 +151,7 @@
     },
     "repeat_time_s": {
      "unit": "s",
-     "value": 12.789779553
+     "value": 12.965156977
     },
     "solver_steps": {
      "unit": "-",
@@ -171,11 +171,11 @@
     },
     "wait_time_s": {
      "unit": "s",
-     "value": 13.514217851
+     "value": 14.244369095
     }
    },
    "model": "SwitchingMotorDrive",
-   "model_hash": "0f83176418ca4105c41c2ce739a5af621003677bcc3286edae57549f92a44502",
+   "model_hash": "c0400e84fe7bb025b815909d68294fb5ca81feb645455e26355926b837bbcdfa",
    "csv": "sic_12k.csv"
   },
   {
@@ -210,7 +210,7 @@
     },
     "repeat_time_s": {
      "unit": "s",
-     "value": 12.710308357
+     "value": 13.00870458
     },
     "solver_steps": {
      "unit": "-",
@@ -230,11 +230,11 @@
     },
     "wait_time_s": {
      "unit": "s",
-     "value": 13.322996024
+     "value": 13.75962631
     }
    },
    "model": "SwitchingMotorDrive",
-   "model_hash": "0f83176418ca4105c41c2ce739a5af621003677bcc3286edae57549f92a44502",
+   "model_hash": "c0400e84fe7bb025b815909d68294fb5ca81feb645455e26355926b837bbcdfa",
    "csv": "sic_16k.csv"
   },
   {
@@ -269,7 +269,7 @@
     },
     "repeat_time_s": {
      "unit": "s",
-     "value": 12.859209787
+     "value": 13.666634067
     },
     "solver_steps": {
      "unit": "-",
@@ -289,11 +289,11 @@
     },
     "wait_time_s": {
      "unit": "s",
-     "value": 14.231171815
+     "value": 14.950938764
     }
    },
    "model": "SwitchingMotorDrive",
-   "model_hash": "0f83176418ca4105c41c2ce739a5af621003677bcc3286edae57549f92a44502",
+   "model_hash": "c0400e84fe7bb025b815909d68294fb5ca81feb645455e26355926b837bbcdfa",
    "csv": "sic_20k.csv"
   },
   {
@@ -328,7 +328,7 @@
     },
     "repeat_time_s": {
      "unit": "s",
-     "value": 12.750368795
+     "value": 12.842028825
     },
     "solver_steps": {
      "unit": "-",
@@ -348,11 +348,11 @@
     },
     "wait_time_s": {
      "unit": "s",
-     "value": 13.341818726
+     "value": 13.617647995
     }
    },
    "model": "IGBTMotorDrive",
-   "model_hash": "0f83176418ca4105c41c2ce739a5af621003677bcc3286edae57549f92a44502",
+   "model_hash": "c0400e84fe7bb025b815909d68294fb5ca81feb645455e26355926b837bbcdfa",
    "csv": "igbt_10k.csv"
   },
   {
@@ -387,7 +387,7 @@
     },
     "repeat_time_s": {
      "unit": "s",
-     "value": 12.38781116
+     "value": 12.888876971
     },
     "solver_steps": {
      "unit": "-",
@@ -407,11 +407,11 @@
     },
     "wait_time_s": {
      "unit": "s",
-     "value": 13.276137471
+     "value": 14.209455591
     }
    },
    "model": "IGBTMotorDrive",
-   "model_hash": "0f83176418ca4105c41c2ce739a5af621003677bcc3286edae57549f92a44502",
+   "model_hash": "c0400e84fe7bb025b815909d68294fb5ca81feb645455e26355926b837bbcdfa",
    "csv": "igbt_12k.csv"
   },
   {
@@ -446,7 +446,7 @@
     },
     "repeat_time_s": {
      "unit": "s",
-     "value": 12.807414683
+     "value": 13.052913075
     },
     "solver_steps": {
      "unit": "-",
@@ -466,11 +466,11 @@
     },
     "wait_time_s": {
      "unit": "s",
-     "value": 13.43039764
+     "value": 14.212831838
     }
    },
    "model": "IGBTMotorDrive",
-   "model_hash": "0f83176418ca4105c41c2ce739a5af621003677bcc3286edae57549f92a44502",
+   "model_hash": "c0400e84fe7bb025b815909d68294fb5ca81feb645455e26355926b837bbcdfa",
    "csv": "igbt_16k.csv"
   },
   {
@@ -505,7 +505,7 @@
     },
     "repeat_time_s": {
      "unit": "s",
-     "value": 12.835010821
+     "value": 13.365610486
     },
     "solver_steps": {
      "unit": "-",
@@ -525,11 +525,11 @@
     },
     "wait_time_s": {
      "unit": "s",
-     "value": 14.267363898
+     "value": 13.81918193
     }
    },
    "model": "IGBTMotorDrive",
-   "model_hash": "0f83176418ca4105c41c2ce739a5af621003677bcc3286edae57549f92a44502",
+   "model_hash": "c0400e84fe7bb025b815909d68294fb5ca81feb645455e26355926b837bbcdfa",
    "csv": "igbt_20k.csv"
   },
   {
@@ -556,7 +556,7 @@
     }
    },
    "model": "CurrentLoop",
-   "model_hash": "0f83176418ca4105c41c2ce739a5af621003677bcc3286edae57549f92a44502",
+   "model_hash": "c0400e84fe7bb025b815909d68294fb5ca81feb645455e26355926b837bbcdfa",
    "csv": "loop_10k.csv"
   },
   {
@@ -604,13 +604,209 @@
     }
    },
    "model": "CurrentLoop",
-   "model_hash": "0f83176418ca4105c41c2ce739a5af621003677bcc3286edae57549f92a44502",
+   "model_hash": "c0400e84fe7bb025b815909d68294fb5ca81feb645455e26355926b837bbcdfa",
    "csv": "frequency.csv"
+  },
+  {
+   "id": "buck",
+   "inputs": {},
+   "metrics": {
+    "channel_heat_10A": {
+     "unit": "W",
+     "value": 1.550073813846026
+    },
+    "diode_heat_10A": {
+     "unit": "W",
+     "value": 0.3227714482391863
+    },
+    "drive_power_10A": {
+     "unit": "W",
+     "value": 0.1499238681680511
+    },
+    "efficiency_10A": {
+     "unit": "%",
+     "value": 97.92818910937063
+    },
+    "efficiency_5A": {
+     "unit": "%",
+     "value": 97.84247473597001
+    },
+    "energy_difference_percent": {
+     "unit": "%",
+     "value": 0.052423428602194795
+    },
+    "final_error_percent": {
+     "unit": "%",
+     "value": 0.1742439899471056
+    },
+    "high_side_loss_10A": {
+     "unit": "W",
+     "value": 1.2668994396304363
+    },
+    "highest_after_step": {
+     "unit": "V",
+     "value": 12.114653768594387
+    },
+    "highest_at_start": {
+     "unit": "V",
+     "value": 12.013224671142185
+    },
+    "input_10A": {
+     "unit": "W",
+     "value": 122.38991945199464
+    },
+    "input_5A": {
+     "unit": "W",
+     "value": 61.17175080379717
+    },
+    "largest_step_error_percent": {
+     "unit": "%",
+     "value": 2.7573967917097875
+    },
+    "loss_10A": {
+     "unit": "W",
+     "value": 2.5387938192672976
+    },
+    "loss_5A": {
+     "unit": "W",
+     "value": 1.3230485820537012
+    },
+    "low_side_loss_10A": {
+     "unit": "W",
+     "value": 0.6425931042496501
+    },
+    "lowest_after_step": {
+     "unit": "V",
+     "value": 11.669112384994826
+    },
+    "lowest_mean_after_step": {
+     "unit": "V",
+     "value": 11.689259598217314
+    },
+    "output_ripple": {
+     "unit": "mV",
+     "value": 34.33367258695519
+    },
+    "peak_inductor_current": {
+     "unit": "A",
+     "value": 13.914392564181425
+    },
+    "repeat_time_s": {
+     "unit": "s",
+     "value": 14.81331917
+    },
+    "solver_steps": {
+     "unit": "-",
+     "value": 835291
+    },
+    "wait_time_s": {
+     "unit": "s",
+     "value": 26.300649049
+    },
+    "winding_loss_10A": {
+     "unit": "W",
+     "value": 0.5085209879790289
+    }
+   },
+   "model": "SynchronousBuck",
+   "model_hash": "c0400e84fe7bb025b815909d68294fb5ca81feb645455e26355926b837bbcdfa",
+   "csv": "buck.csv"
+  },
+  {
+   "id": "recovery",
+   "inputs": {},
+   "metrics": {
+    "charge": {
+     "unit": "nC",
+     "value": 185.89203187374758
+    },
+    "peak_current": {
+     "unit": "A",
+     "value": 13.232432335383479
+    },
+    "time": {
+     "unit": "ns",
+     "value": 22.469
+    }
+   },
+   "model": "RecoveryBench",
+   "model_hash": "c0400e84fe7bb025b815909d68294fb5ca81feb645455e26355926b837bbcdfa",
+   "csv": "recovery.csv"
+  },
+  {
+   "id": "gate_charge",
+   "inputs": {},
+   "metrics": {
+    "plateau": {
+     "unit": "V",
+     "value": 5.052406623964766
+    },
+    "total": {
+     "unit": "nC",
+     "value": 38.647
+    }
+   },
+   "model": "GateChargeBench",
+   "model_hash": "c0400e84fe7bb025b815909d68294fb5ca81feb645455e26355926b837bbcdfa",
+   "csv": "gate_charge.csv"
+  },
+  {
+   "id": "surrogate",
+   "inputs": {},
+   "metrics": {
+    "averaged_solve_ms_per_ms": {
+     "unit": "ms",
+     "value": 1.11604592
+    },
+    "current_error_percent": {
+     "unit": "%",
+     "value": 1.597997750041558
+    },
+    "energy_error_percent": {
+     "unit": "%",
+     "value": 1.6258468948661675
+    },
+    "peak_after_start_percent": {
+     "unit": "%",
+     "value": 9.693075956069567
+    },
+    "peak_error_percent": {
+     "unit": "%",
+     "value": 21.7387537993921
+    },
+    "solve_ms_per_ms": {
+     "unit": "ms",
+     "value": 0.25088380000000005
+    },
+    "speedup": {
+     "unit": "-",
+     "value": 212.7423119786929
+    },
+    "speedup_averaged": {
+     "unit": "-",
+     "value": 4.448457493070496
+    },
+    "switching_solve_ms_per_ms": {
+     "unit": "ms",
+     "value": 53.37359965
+    },
+    "torque_error": {
+     "unit": "N m",
+     "value": 0.4347245519916293
+    },
+    "worst_profile_percent": {
+     "unit": "%",
+     "value": 2.211895659519062
+    }
+   },
+   "model": "DriveSurrogate",
+   "model_hash": "c0400e84fe7bb025b815909d68294fb5ca81feb645455e26355926b837bbcdfa",
+   "csv": "surrogate.csv"
   },
   {
    "id": "comparison",
    "model": "SwitchingMotorDrive",
-   "model_hash": "0f83176418ca4105c41c2ce739a5af621003677bcc3286edae57549f92a44502",
+   "model_hash": "c0400e84fe7bb025b815909d68294fb5ca81feb645455e26355926b837bbcdfa",
    "csv": "sic_10k.csv",
    "inputs": {
     "f_sw": 10000.0
@@ -1003,9 +1199,34 @@
    "metrics": {}
   },
   {
+   "id": "buck_reference",
+   "kind": "reference",
+   "source": "scripts/buck_reference.py",
+   "csv": "buck.csv",
+   "inputs": {},
+   "metrics": {
+    "lowest_mean_after_step": {
+     "value": 11.70408796112282,
+     "unit": "V"
+    },
+    "dip_difference_percent": {
+     "value": 5.011071182426874,
+     "unit": "%"
+    },
+    "phase_margin": {
+     "value": 52.87750910249622,
+     "unit": "deg"
+    },
+    "crossover": {
+     "value": 20.0193512702193,
+     "unit": "kHz"
+    }
+   }
+  },
+  {
    "id": "frequency",
    "model": "SwitchingMotorDrive",
-   "model_hash": "0f83176418ca4105c41c2ce739a5af621003677bcc3286edae57549f92a44502",
+   "model_hash": "c0400e84fe7bb025b815909d68294fb5ca81feb645455e26355926b837bbcdfa",
    "csv": "frequency.csv",
    "inputs": {
     "f_sw": [
@@ -1050,7 +1271,7 @@
     },
     "repeat_time_s": {
      "unit": "s",
-     "value": 12.136540492
+     "value": 12.412747687
     },
     "solver_steps": {
      "unit": "-",
@@ -1070,11 +1291,11 @@
     },
     "wait_time_s": {
      "unit": "s",
-     "value": 47.87308777
+     "value": 48.682379919
     }
    },
    "model": "MotorDrive",
-   "model_hash": "0f83176418ca4105c41c2ce739a5af621003677bcc3286edae57549f92a44502",
+   "model_hash": "c0400e84fe7bb025b815909d68294fb5ca81feb645455e26355926b837bbcdfa",
    "csv": "averaged_10k_close.csv"
   },
   {
@@ -1109,7 +1330,7 @@
     },
     "repeat_time_s": {
      "unit": "s",
-     "value": 12.320846766
+     "value": 13.354423443
     },
     "solver_steps": {
      "unit": "-",
@@ -1129,11 +1350,11 @@
     },
     "wait_time_s": {
      "unit": "s",
-     "value": 14.123141055
+     "value": 14.302274294
     }
    },
    "model": "SwitchingMotorDrive",
-   "model_hash": "0f83176418ca4105c41c2ce739a5af621003677bcc3286edae57549f92a44502",
+   "model_hash": "c0400e84fe7bb025b815909d68294fb5ca81feb645455e26355926b837bbcdfa",
    "csv": "sic_10k_close.csv"
   },
   {
@@ -1168,7 +1389,7 @@
     },
     "repeat_time_s": {
      "unit": "s",
-     "value": 12.789779553
+     "value": 12.965156977
     },
     "solver_steps": {
      "unit": "-",
@@ -1188,11 +1409,11 @@
     },
     "wait_time_s": {
      "unit": "s",
-     "value": 13.514217851
+     "value": 14.244369095
     }
    },
    "model": "SwitchingMotorDrive",
-   "model_hash": "0f83176418ca4105c41c2ce739a5af621003677bcc3286edae57549f92a44502",
+   "model_hash": "c0400e84fe7bb025b815909d68294fb5ca81feb645455e26355926b837bbcdfa",
    "csv": "sic_12k_close.csv"
   },
   {
@@ -1227,7 +1448,7 @@
     },
     "repeat_time_s": {
      "unit": "s",
-     "value": 12.710308357
+     "value": 13.00870458
     },
     "solver_steps": {
      "unit": "-",
@@ -1247,11 +1468,11 @@
     },
     "wait_time_s": {
      "unit": "s",
-     "value": 13.322996024
+     "value": 13.75962631
     }
    },
    "model": "SwitchingMotorDrive",
-   "model_hash": "0f83176418ca4105c41c2ce739a5af621003677bcc3286edae57549f92a44502",
+   "model_hash": "c0400e84fe7bb025b815909d68294fb5ca81feb645455e26355926b837bbcdfa",
    "csv": "sic_16k_close.csv"
   },
   {
@@ -1286,7 +1507,7 @@
     },
     "repeat_time_s": {
      "unit": "s",
-     "value": 12.859209787
+     "value": 13.666634067
     },
     "solver_steps": {
      "unit": "-",
@@ -1306,11 +1527,11 @@
     },
     "wait_time_s": {
      "unit": "s",
-     "value": 14.231171815
+     "value": 14.950938764
     }
    },
    "model": "SwitchingMotorDrive",
-   "model_hash": "0f83176418ca4105c41c2ce739a5af621003677bcc3286edae57549f92a44502",
+   "model_hash": "c0400e84fe7bb025b815909d68294fb5ca81feb645455e26355926b837bbcdfa",
    "csv": "sic_20k_close.csv"
   },
   {
@@ -1345,7 +1566,7 @@
     },
     "repeat_time_s": {
      "unit": "s",
-     "value": 12.750368795
+     "value": 12.842028825
     },
     "solver_steps": {
      "unit": "-",
@@ -1365,11 +1586,11 @@
     },
     "wait_time_s": {
      "unit": "s",
-     "value": 13.341818726
+     "value": 13.617647995
     }
    },
    "model": "IGBTMotorDrive",
-   "model_hash": "0f83176418ca4105c41c2ce739a5af621003677bcc3286edae57549f92a44502",
+   "model_hash": "c0400e84fe7bb025b815909d68294fb5ca81feb645455e26355926b837bbcdfa",
    "csv": "igbt_10k_close.csv"
   },
   {
@@ -1404,7 +1625,7 @@
     },
     "repeat_time_s": {
      "unit": "s",
-     "value": 12.38781116
+     "value": 12.888876971
     },
     "solver_steps": {
      "unit": "-",
@@ -1424,11 +1645,11 @@
     },
     "wait_time_s": {
      "unit": "s",
-     "value": 13.276137471
+     "value": 14.209455591
     }
    },
    "model": "IGBTMotorDrive",
-   "model_hash": "0f83176418ca4105c41c2ce739a5af621003677bcc3286edae57549f92a44502",
+   "model_hash": "c0400e84fe7bb025b815909d68294fb5ca81feb645455e26355926b837bbcdfa",
    "csv": "igbt_12k_close.csv"
   },
   {
@@ -1463,7 +1684,7 @@
     },
     "repeat_time_s": {
      "unit": "s",
-     "value": 12.807414683
+     "value": 13.052913075
     },
     "solver_steps": {
      "unit": "-",
@@ -1483,11 +1704,11 @@
     },
     "wait_time_s": {
      "unit": "s",
-     "value": 13.43039764
+     "value": 14.212831838
     }
    },
    "model": "IGBTMotorDrive",
-   "model_hash": "0f83176418ca4105c41c2ce739a5af621003677bcc3286edae57549f92a44502",
+   "model_hash": "c0400e84fe7bb025b815909d68294fb5ca81feb645455e26355926b837bbcdfa",
    "csv": "igbt_16k_close.csv"
   },
   {
@@ -1522,7 +1743,7 @@
     },
     "repeat_time_s": {
      "unit": "s",
-     "value": 12.835010821
+     "value": 13.365610486
     },
     "solver_steps": {
      "unit": "-",
@@ -1542,11 +1763,11 @@
     },
     "wait_time_s": {
      "unit": "s",
-     "value": 14.267363898
+     "value": 13.81918193
     }
    },
    "model": "IGBTMotorDrive",
-   "model_hash": "0f83176418ca4105c41c2ce739a5af621003677bcc3286edae57549f92a44502",
+   "model_hash": "c0400e84fe7bb025b815909d68294fb5ca81feb645455e26355926b837bbcdfa",
    "csv": "igbt_20k_close.csv"
   }
  ],
@@ -1584,6 +1805,47 @@
    "library": ".",
    "screenshots": [
     "media/diagrams/CurrentLoop.png"
+   ]
+  },
+  {
+   "id": "SynchronousBuck",
+   "component": "InverterMotorDrive.SynchronousBuck",
+   "library": ".",
+   "screenshots": [
+    "media/diagrams/SynchronousBuck.png",
+    "media/diagrams/OutputFilter.png"
+   ]
+  },
+  {
+   "id": "RecoveryBench",
+   "component": "InverterMotorDrive.RecoveryBench",
+   "library": ".",
+   "screenshots": [
+    "media/diagrams/RecoveryBench.png"
+   ]
+  },
+  {
+   "id": "GateChargeBench",
+   "component": "InverterMotorDrive.GateChargeBench",
+   "library": ".",
+   "screenshots": [
+    "media/diagrams/GateChargeBench.png"
+   ]
+  },
+  {
+   "id": "DriveSurrogate",
+   "component": "InverterMotorDrive.DriveSurrogate",
+   "library": ".",
+   "screenshots": [
+    "media/diagrams/DriveSurrogate.png"
+   ]
+  },
+  {
+   "id": "SurrogateBench",
+   "component": "InverterMotorDrive.SurrogateBench",
+   "library": ".",
+   "screenshots": [
+    "media/diagrams/SurrogateBench.png"
    ]
   }
  ]

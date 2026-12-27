@@ -3,7 +3,7 @@ using Test
 
 const IMD = InverterMotorDrive
 
-# TEST_GROUP selects "Swap", "Devices", "Settings" or "Loop"; the default runs all of them.
+# TEST_GROUP selects "Swap", "Devices", "Settings", "Loop", "Buck" or "Surrogate"; the default runs all of them.
 const GROUP = get(ENV, "TEST_GROUP", "All")
 
 average(x) = sum(x) / length(x)
@@ -117,5 +117,58 @@ if GROUP in ("All", "Loop")
             @test x[end] ≈ y[end] atol = 0.2
             @test sqrt(average(abs2.(x .- y)[t .<= 0.01])) < 3
         end
+    end
+end
+
+if GROUP in ("All", "Buck")
+    include(joinpath(pkgdir(IMD), "scripts", "buck_metrics.jl"))
+    @testset "The MOSFET against its datasheet" begin
+        r = recovery(IMD.RecoveryTransient().sol)
+        @test 1e9r.charge ≈ 196 rtol = 0.10
+        @test 1e9r.time ≈ 23.1 rtol = 0.10
+        g = gate_charge(IMD.GateChargeTransient().sol)
+        @test 1e9g.total ≈ 40 rtol = 0.10
+        @test g.plateau ≈ 5.0 rtol = 0.10
+    end
+    @testset "Buck converter from a cold start, with the default solver settings" begin
+        sol = IMD.BuckTransient().sol
+        @test string(sol.retcode) == "Success"
+        r = buck(sol)
+        @test r.step_error < 0.05
+        @test r.final_error < 0.01
+        @test r.highest_start < 12 * 1.01
+        # Averaged model and hand formulas of scripts/buck_reference.py, which shares no code with Dyad
+        @test 12 - r.lowest_mean ≈ 0.296 rtol = 0.10
+        @test r.ripple ≈ 0.0341 rtol = 0.05
+        for p in (r.light, r.full)
+            @test p.balance < 5e-3
+        end
+        @test r.full.winding ≈ 0.508 rtol = 0.01
+        # By hand at 10 A: conduction and dead time 1.02 W, output charge 61.4 nC * 48 V * 200 kHz = 0.59 W and
+        # gate charge 0.17 W. Reverse recovery adds at most tau * 10 A * 48 V * 200 kHz = 1.06 W
+        @test 1.78 < r.full.loss < 1.05 * 2.84
+        @test 0.95 < r.full.efficiency < 0.99
+        tight = buck(IMD.BuckTransient(; abstol = 1e-8, reltol = 1e-8).sol)
+        @test tight.lowest ≈ r.lowest atol = 1e-3
+        @test tight.full.loss ≈ r.full.loss rtol = 0.005
+    end
+end
+
+if GROUP in ("All", "Surrogate")
+    include(joinpath(pkgdir(IMD), "scripts", "save_surrogate.jl"))
+    @testset "The surrogate on profiles that the fit never used" begin
+        profiles = surrogate_profiles("check")
+        runs = compare.(profiles[[1, 5]])   # The best and the worst of the 8
+        @test 100rms(current_error(runs[1])) < 2.0
+        @test 100rms(current_error(runs[2])) < 2.5
+        # An untrained check: the block without its dynamics would follow the request at once
+        lag = runs[1].request .- runs[1].full.torque
+        @test rms(runs[1].block.torque .- runs[1].full.torque) < 0.3 * rms(lag)
+        # The saved run of the switching drive is still what the model gives
+        (; levels, w_start, w_end) = profiles[1]
+        sol = IMD.ProfileTransient(; levels, w_start, w_end).sol
+        t = range(0.02, 0.02 + 1 / 16e3; length = 2001)
+        y = sol(t, idxs = sol.prob.f.sys.motor.i_q).u
+        @test (sum(y) - (y[1] + y[end]) / 2) / 2000 ≈ runs[1].full.i_q[321] atol = 0.02
     end
 end

@@ -89,6 +89,94 @@ ripple limit was chosen after the first run at 10 kHz.
 
 The d/q current controller and the current reference come from `ElectricDriveComponents`.
 
+## Buck converter at device level
+
+![The buck converter](media/diagrams/SynchronousBuck.png)
+
+`SynchronousBuck` converts 48 V to 12 V at 200 kHz. Here the switches are not ideal: `PowerMOSFET` has the
+channel, the voltage-dependent capacitances, the gate resistance and a body diode with reverse recovery.
+Its data come from the public datasheet of the 100 V
+[onsemi NTMFS4D2N10MD](https://www.onsemi.com/download/data-sheet/pdf/ntmfs4d2n10md-d.pdf).
+
+`BuckTransient` starts with an empty output capacitor, follows a 1 ms soft start and gets a load step from
+5 A to 10 A. It runs with the default solver and tolerances. It takes about 920,000 steps, so the analysis raises the
+default limit of one million steps.
+
+| Result | Buck converter | Limit |
+|---|---|---|
+| Largest error of the output during the load step | 2.8 % | 5 % |
+| Error at the end, with the ripple | 0.17 % | 1 % |
+| Highest output during the soft start | 12.01 V | |
+| Loss at 10 A | 2.5 W with the gate drive, 97.9 % efficiency | |
+| Heat of all parts against the net input power | equal within 0.05 % of the loss | 0.1 % |
+
+**Checks.** The MOSFET is fitted to the datasheet curves, and these results are compared with its tables:
+
+| | Model | Datasheet, typical |
+|---|---|---|
+| Gate charge to 10 V, at 50 V and 46 A | 38.6 nC | 40 nC |
+| Plateau voltage at 46 A | 5.05 V | 5.0 V |
+| Reverse recovery charge, 23 A at 1000 A/µs | 186 nC | 196 nC |
+| Reverse recovery time, same test | 22.5 ns | 23.1 ns |
+
+The two diode time constants were chosen with the recovery test at 1000 A/µs, so those two rows show the fit. At
+100 A/µs the model gives about 120 nC and the datasheet 66 nC. The datasheet doesn't give the test voltage; 50 V is
+assumed here. `scripts/buck_reference.py` is an averaged converter in plain Python. Its voltage dip is 0.30 V, and the
+Dyad model, averaged over each switching period, gives 0.31 V. It also gives the loop's phase margin, 53° at 20 kHz.
+
+**Limits.** No package or board inductance, so there is no ringing and the voltage never passes 48 V. A real circuit
+needs a voltage margin. In the converter the current slope reaches more than 20,000 A/µs, far above the 1000 A/µs of
+the recovery test. The diode heat, 0.3 W of the 2.5 W, is therefore an extrapolation. With inductance the slope
+would be lower, and this model can't say how the loss would change. No core loss and no temperature. The controller, inductor
+and capacitor are example values.
+
+## Surrogate of the drive
+
+![The surrogate](media/diagrams/DriveSurrogate.png)
+
+`DriveSurrogate` replaces the SiC bridge, the motor and the controller at 16 kHz. Its inputs are the torque request and
+the speed. Its outputs are the torque, the inverter loss and the three phase currents, as the mean of each switching period.
+
+The architecture is as simple as the target allows: a polynomial for the reference currents, one linear step per
+switching period with 24 coefficients, and small formulas for torque and loss. Least squares fits all of it in seconds. The linear step
+uses the last two currents and references, the integral of the current error, and the direction of the current. The
+direction stands for the diode voltage in the dead time.
+
+The fit uses 24 runs of the switching drive with random torque levels and speed ramps. The check uses 8 other runs.
+
+| Check on the 8 other runs | Result | Target |
+|---|---|---|
+| Current error, RMS, relative to 65.8 A | 1.60 % | 2 % |
+| Same, worst single run | 2.21 % | |
+| Largest error at the start of a run | 22 % | |
+| Largest error after the first 5 ms | 9.7 % | |
+| Torque error, RMS | 0.43 N·m | |
+| Loss energy of a run, worst case | 1.6 % | |
+| Solve time against the switching drive | about 200 times faster | 100 times |
+| Solve time against the averaged drive | about 4 to 5 times faster | |
+
+**Limits.** It holds for this motor, controller, 400 V supply, 16 kHz, 25 °C, -40 to 40 N·m and 0 to 3000 rpm. It has no switching ripple. The
+largest errors occur in the first periods of a run, because the motor already turns and the controller hasn't applied a voltage yet. The averaged drive is also fast and stays
+valid when you change a parameter, so use the surrogate when speed matters or when you don't want to share the design. There
+is no FMU of the surrogate yet.
+
+To fit it again: `scripts/surrogate_data.jl`, `scripts/fit_surrogate.jl`, `npx dyad compile .` and `scripts/save_surrogate.jl`.
+
+## Simulation speed
+
+`scripts/speed.jl` measures the shortest of three repeated runs in one session, on a shared Linux server.
+
+| Model | Simulated time | Solver steps | Solve time | Solve time per simulated ms | Whole analysis |
+|---|---|---|---|---|---|
+| Averaged bridge, 10 kHz | 25 ms | 2,962 | 0.02 s | 0.8 ms | 12 s |
+| Switching bridge, SiC, 10 kHz | 25 ms | 43,375 | 0.62 s | 25 ms | 12 s |
+| Switching bridge, SiC, 20 kHz | 25 ms | 81,501 | 1.35 s | 54 ms | 13 s |
+| Buck converter at device level, 200 kHz | 2 ms | 835,291 | 15.49 s | 7,745 ms | 16 s |
+
+The solve uses the solver and tolerances of the analysis. For the drives, most of a repeated analysis is the time to build
+the model. For the buck converter, nearly all of it is the solve. The first run in a session also compiles the
+simulation code. That adds up to 40 s here.
+
 ## Run it
 
 The package needs the `ElectricDriveComponents` library in a folder next to this one, at
@@ -99,6 +187,8 @@ using InverterMotorDrive
 InverterMotorDrive.AveragedTransient()
 InverterMotorDrive.SwitchingTransient(f_sw = 16e3)   # SiC MOSFETs
 InverterMotorDrive.IGBTTransient(f_sw = 16e3)        # silicon IGBTs
+InverterMotorDrive.BuckTransient()                   # buck converter at device level
+InverterMotorDrive.SurrogateTransient()              # surrogate of the drive
 include("scripts/margins.jl")
 classical_margins(InverterMotorDrive.QLoopMargins(f_sw = 16e3).S)   # phase margin, gain margin, sensitivity peak
 ```

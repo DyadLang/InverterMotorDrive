@@ -1,0 +1,51 @@
+{
+ "component": "InverterMotorDrive.DriveSurrogate",
+ "id": "surrogate",
+ "inputs": {},
+ "metrics": {
+  "averaged_solve_ms_per_ms": {
+   "unit": "ms",
+   "value": 1.11604592
+  },
+  "current_error_percent": {
+   "unit": "%",
+   "value": 1.597997750041558
+  },
+  "energy_error_percent": {
+   "unit": "%",
+   "value": 1.6258468948661675
+  },
+  "peak_after_start_percent": {
+   "unit": "%",
+   "value": 9.693075956069567
+  },
+  "peak_error_percent": {
+   "unit": "%",
+   "value": 21.7387537993921
+  },
+  "solve_ms_per_ms": {
+   "unit": "ms",
+   "value": 0.25088380000000005
+  },
+  "speedup": {
+   "unit": "-",
+   "value": 212.7423119786929
+  },
+  "speedup_averaged": {
+   "unit": "-",
+   "value": 4.448457493070496
+  },
+  "switching_solve_ms_per_ms": {
+   "unit": "ms",
+   "value": 53.37359965
+  },
+  "torque_error": {
+   "unit": "N m",
+   "value": 0.4347245519916293
+  },
+  "worst_profile_percent": {
+   "unit": "%",
+   "value": 2.211895659519062
+  }
+ }
+}

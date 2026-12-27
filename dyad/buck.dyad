@@ -1,0 +1,486 @@
+# Buck converter with device-level MOSFETs: 48 V to 12 V, 10 A, 200 kHz.
+
+"""
+Power MOSFET at device level: channel, three capacitances, gate resistance and a body diode with
+reverse recovery. The defaults describe the 100 V, 3.8 mΩ onsemi NTMFS4D2N10MD at 25 °C.
+
+The channel follows the square law in both directions, through a line on the 25 °C transfer curve at
+20 A and 100 A. `R_d` then gives 3.8 mΩ at 10 V gate voltage. At 6 V the model gives 7.6 mΩ and the
+datasheet 5.7 mΩ, so use it with a 10 V gate drive.
+
+The capacitances follow the datasheet curves from 0 to 100 V. The body diode uses the charge model of
+Lauritzen and Ma: the stored charge `q_m` needs time to leave, which gives the reverse recovery.
+Package inductance and temperature are not included.
+"""
+component PowerMOSFET
+  "Drain"
+  d = Pin() {^d}
+  "Gate"
+  g = Pin() {^g}
+  "Source"
+  s = Pin() {^s}
+  "Voltage across the device at the start"
+  parameter v_start::Voltage = 0
+  "Stored charge of the body diode at the start"
+  parameter q_start::Charge = 0
+  "Effective gate threshold voltage of the square law"
+  parameter V_t::Voltage = 4.29
+  "Channel gain of the square law"
+  parameter K::Real(units = "A/V^2") = 108.7
+  "Resistance in series with the channel"
+  parameter R_d::Resistance = 2.2e-3
+  "Internal gate resistance"
+  parameter R_g::Resistance = 0.97
+  "Gate-source capacitance"
+  parameter C_gs::Capacitance = 3.08e-9
+  "Gate-drain capacitance at 0 V"
+  parameter C_gd0::Capacitance = 430e-12
+  "Voltage scale of the gate-drain capacitance"
+  parameter V_gd::Voltage = 5
+  "Exponent of the gate-drain capacitance"
+  parameter m_gd::Real = 1.24
+  "Drain-source capacitance at 0 V"
+  parameter C_ds0::Capacitance = 2.47e-9
+  "Voltage scale of the drain-source capacitance"
+  parameter V_ds::Voltage = 6.5
+  "Exponent of the drain-source capacitance"
+  parameter m_ds::Real = 0.545
+  "Saturation current of the body diode"
+  parameter I_s::Current = 4.7e-10
+  "Voltage in the exponent of the body diode"
+  parameter V_d::Voltage = 0.0326
+  "Lifetime of the stored charge in the body diode"
+  parameter tau::Time = 11e-9
+  "Transit time of the body diode"
+  parameter T_M::Time = 4e-9
+  "Voltage range that rounds off the threshold"
+  parameter V_smooth::Voltage = 0.05
+  "Gate-source voltage behind the gate resistance"
+  variable v_gs::Voltage
+  "Drain-source voltage without the series resistance"
+  variable v_ds::Voltage
+  "Drain-gate voltage"
+  variable v_dg::Voltage
+  "Gate voltage above the threshold, at the source end"
+  variable u_s::Voltage
+  "Gate voltage above the threshold, at the drain end"
+  variable u_d::Voltage
+  "Channel current"
+  variable i_channel::Current
+  "Current of the gate-source capacitance"
+  variable i_gs::Current
+  "Current of the gate-drain capacitance"
+  variable i_gd::Current
+  "Current of the drain-source capacitance"
+  variable i_ds::Current
+  "Forward current of the body diode"
+  variable i_diode::Current
+  "Charge that the junction voltage of the body diode sets"
+  variable q_e::Charge
+  "Stored charge of the body diode"
+  variable q_m::Charge
+  "Power into the device: its loss plus the change of its stored energy"
+  variable P::Power
+  "Heat in the channel and the series resistance"
+  variable P_channel::Power
+  "Heat in the body diode, with the reverse recovery"
+  variable P_diode::Power
+  "Heat in the internal gate resistance"
+  variable P_gate::Power
+relations
+  initial v_gs = 0
+  initial v_ds = v_start
+  initial q_m = q_start
+  g.v - s.v = v_gs + R_g * g.i
+  d.v - s.v = v_ds + R_d * d.i
+  v_dg = v_ds - v_gs
+  u_s = 0.5 * (v_gs - V_t + sqrt((v_gs - V_t) ^ 2 + V_smooth ^ 2))
+  u_d = 0.5 * (-v_dg - V_t + sqrt((v_dg + V_t) ^ 2 + V_smooth ^ 2))
+  i_channel = 0.5 * K * (u_s ^ 2 - u_d ^ 2)
+  i_gs = C_gs * der(v_gs)
+  i_gd = -C_gd0 / (1 + max(v_dg, 0) / V_gd) ^ m_gd * der(v_dg)
+  i_ds = C_ds0 / (1 + max(v_ds, 0) / V_ds) ^ m_ds * der(v_ds)
+  # The limit of 40 only keeps the exponential finite while the solver searches
+  q_e = (tau + T_M) * I_s * (exp(min(-v_ds / V_d, 40)) - 1)
+  i_diode = (q_e - q_m) / T_M
+  der(q_m) = i_diode - q_m / tau
+  g.i = i_gs + i_gd
+  d.i = i_channel + i_ds - i_gd - i_diode
+  s.i = -(d.i + g.i)
+  P = d.i * (d.v - s.v) + g.i * (g.v - s.v)
+  P_channel = i_channel * v_ds + R_d * d.i ^ 2
+  P_diode = -i_diode * v_ds
+  P_gate = R_g * g.i ^ 2
+metadata {
+  "Dyad": {
+    "icons": {"default": "dyad://InverterMotorDrive/PowerMOSFET.svg"},
+    "labels": [{"label": "$(instance)", "x": 1010, "y": 130, "rot": 0}]
+  },
+  "_links": {
+    "d": {"Dyad": {"placement": {"icon": {"iconName": "pos", "x1": 450, "y1": -50, "x2": 550, "y2": 50}}}},
+    "g": {"Dyad": {"placement": {"icon": {"iconName": "pos", "x1": -50, "y1": 450, "x2": 50, "y2": 550}}}},
+    "s": {"Dyad": {"placement": {"icon": {"iconName": "neg", "x1": 450, "y1": 950, "x2": 550, "y2": 1050}}}}
+  }
+}
+end
+
+"Gate driver: an ideal 10 V source with a gate resistor. It may float, like the driver of the upper switch."
+component GateDriver
+  "1 turns the MOSFET on, 0 turns it off"
+  on = RealInput() {^on}
+  "To the gate"
+  g = Pin() {^g}
+  "To the source"
+  s = Pin() {^s}
+  "Drive voltage"
+  parameter V_drive::Voltage = 10
+  "External gate resistor"
+  parameter R_gate::Resistance = 3
+  "Power from the drive supply"
+  variable P_supply::Power
+relations
+  P_supply = -V_drive * on * g.i
+  g.v - s.v = V_drive * on + R_gate * g.i
+  g.i + s.i = 0
+metadata {
+  "Dyad": {
+    "icons": {"default": "dyad://InverterMotorDrive/GateDriver.svg"},
+    "labels": [{"label": "$(instance)", "x": 500, "y": 1100, "rot": 0}]
+  },
+  "_links": {
+    "on": {"Dyad": {"placement": {"icon": {"iconName": "input", "x1": -100, "y1": 450, "x2": 0, "y2": 550}}}},
+    "g": {"Dyad": {"placement": {"icon": {"iconName": "pos", "x1": 950, "y1": 450, "x2": 1050, "y2": 550}}}},
+    "s": {"Dyad": {"placement": {"icon": {"iconName": "neg", "x1": 950, "y1": 850, "x2": 1050, "y2": 950}}}}
+  }
+}
+end
+
+"Inductor and output capacitor, each with its series resistance, and a measurement of the output voltage."
+component OutputFilter
+  "Switch node"
+  sw = Pin() {^sw}
+  "Output"
+  out = Pin() {^out}
+  "Return"
+  gnd = Pin() {^gnd}
+  "Output voltage"
+  v_out = RealOutput() {^v_out}
+  "Inductance"
+  parameter L::Inductance = 10e-6
+  "Resistance of the inductor"
+  parameter R_L::Resistance = 5e-3
+  "Output capacitance"
+  parameter C::Capacitance = 100e-6
+  "Series resistance of the output capacitor"
+  parameter R_C::Resistance = 5e-3
+  inductor = ElectricalComponents.Analog.Basic.Inductor(L = L) {^inductor}
+  winding = ElectricalComponents.Analog.Basic.Resistor(R = R_L) {^winding}
+  capacitor = ElectricalComponents.Analog.Basic.Capacitor(C = C) {^capacitor}
+  esr = ElectricalComponents.Analog.Basic.Resistor(R = R_C) {^esr}
+  sensor = ElectricalComponents.Analog.Sensors.VoltageSensor() {^sensor}
+relations
+  initial inductor.i = 0
+  initial capacitor.v = 0
+  connect(sw, inductor.p) {^c1}
+  connect(inductor.n, winding.p) {^c2}
+  connect(winding.n, out, capacitor.p, sensor.p) {^c3}
+  connect(capacitor.n, esr.p) {^c4}
+  connect(gnd, esr.n, sensor.n) {^c5}
+  connect(sensor.v, v_out) {^c6}
+metadata {
+  "Dyad": {
+    "icons": {"default": "dyad://InverterMotorDrive/OutputFilter.svg"},
+    "labels": [{"label": "$(instance)", "x": 500, "y": -120, "rot": 0}]
+  },
+  "_links": {
+    "sw": {"Dyad": {"placement": {"icon": {"iconName": "pos", "x1": -50, "y1": 450, "x2": 50, "y2": 550}, "diagram": {"iconName": "pos", "x1": 30, "y1": 180, "x2": 70, "y2": 220}}}},
+    "out": {"Dyad": {"placement": {"icon": {"iconName": "pos", "x1": 950, "y1": 450, "x2": 1050, "y2": 550}, "diagram": {"iconName": "pos", "x1": 930, "y1": 180, "x2": 970, "y2": 220}}}},
+    "gnd": {"Dyad": {"placement": {"icon": {"iconName": "neg", "x1": 250, "y1": 950, "x2": 350, "y2": 1050}, "diagram": {"iconName": "neg", "x1": 30, "y1": 780, "x2": 70, "y2": 820}}}},
+    "v_out": {"Dyad": {"placement": {"icon": {"iconName": "output", "x1": 750, "y1": 1000, "x2": 850, "y2": 1100, "rot": 90}, "diagram": {"iconName": "output", "x1": 930, "y1": 880, "x2": 970, "y2": 920}}}},
+    "inductor": {"Dyad": {"placement": {"diagram": {"iconName": "default", "x1": 140, "y1": 140, "x2": 260, "y2": 260, "rot": 0}}}},
+    "winding": {"Dyad": {"placement": {"diagram": {"iconName": "default", "x1": 340, "y1": 140, "x2": 460, "y2": 260, "rot": 0}}}},
+    "capacitor": {"Dyad": {"placement": {"diagram": {"iconName": "default", "x1": 500, "y1": 300, "x2": 620, "y2": 420, "rot": 90}}}},
+    "esr": {"Dyad": {"placement": {"diagram": {"iconName": "default", "x1": 500, "y1": 540, "x2": 620, "y2": 660, "rot": 90}}}},
+    "sensor": {"Dyad": {"placement": {"diagram": {"iconName": "default", "x1": 700, "y1": 440, "x2": 820, "y2": 560, "rot": 90}}}},
+    "c1": {"Dyad": {"edges": [{"S": 1, "M": [], "E": 2}], "renderStyle": "standard"}},
+    "c2": {"Dyad": {"edges": [{"S": 1, "M": [], "E": 2}], "renderStyle": "standard"}},
+    "c3": {"Dyad": {"edges": [{"S": 1, "M": [], "E": -1}, {"S": -1, "M": [], "E": -2}, {"S": -2, "M": [], "E": 2}, {"S": -1, "M": [], "E": 3}, {"S": -2, "M": [], "E": 4}], "junctions": [{"x": 560, "y": 200}, {"x": 760, "y": 200}], "renderStyle": "standard"}},
+    "c4": {"Dyad": {"edges": [{"S": 1, "M": [], "E": 2}], "renderStyle": "standard"}},
+    "c5": {"Dyad": {"edges": [{"S": 1, "M": [], "E": -1}, {"S": -1, "M": [], "E": 2}, {"S": -1, "M": [{"x": 760, "y": 800}], "E": 3}], "junctions": [{"x": 560, "y": 800}], "renderStyle": "standard"}},
+    "c6": {"Dyad": {"edges": [{"S": 1, "M": [{"x": 650, "y": 500}, {"x": 650, "y": 900}], "E": 2}], "renderStyle": "standard"}}
+  }
+}
+end
+
+"Load that draws a fixed resistance current and steps up by a set current."
+component LoadStep
+  "Positive terminal"
+  p = Pin() {^p}
+  "Return"
+  n = Pin() {^n}
+  "Resistance before the step"
+  parameter R::Resistance = 2.4
+  "Current that the step adds"
+  parameter I_step::Current = 5
+  "Time of the step"
+  parameter t_step::Time = 1.5e-3
+relations
+  p.i = (p.v - n.v) / R + ifelse(time > t_step, I_step, 0.0)
+  p.i + n.i = 0
+metadata {
+  "Dyad": {
+    "icons": {"default": "dyad://InverterMotorDrive/LoadStep.svg"},
+    "labels": [{"label": "$(instance)", "x": -420, "y": 500, "rot": 0}]
+  },
+  "_links": {
+    "p": {"Dyad": {"placement": {"icon": {"iconName": "pos", "x1": 450, "y1": -50, "x2": 550, "y2": 50}}}},
+    "n": {"Dyad": {"placement": {"icon": {"iconName": "neg", "x1": 450, "y1": 950, "x2": 550, "y2": 1050}}}}
+  }
+}
+end
+
+"""
+Voltage controller with one integrator, two zeros and two poles (type III), and a soft start.
+
+The zeros sit at the resonance of the output filter, and the crossover is about 20 kHz.
+"""
+component BuckController
+  "Measured output voltage"
+  v_out = RealInput() {^v_out}
+  "Duty cycle, 0 to `d_max`"
+  duty = RealOutput() {^duty}
+  "Output voltage setpoint"
+  parameter V_ref::Voltage = 12
+  "Time in which the setpoint rises from zero"
+  parameter t_soft::Time = 1e-3
+  "Integrator gain"
+  parameter w_i::Real(units = "1/(V.s)") = 2350
+  "Frequency of both zeros"
+  parameter w_z::AngularVelocity = 2 * pi * 5.03e3
+  "Frequency of both poles"
+  parameter w_p::AngularVelocity = 2 * pi * 150e3
+  "Largest duty cycle"
+  parameter d_max::Real = 0.9
+  "Voltage error"
+  variable e::Voltage
+  "State of the first lead stage"
+  variable x_1::Voltage
+  "Output of the first lead stage"
+  variable y_1::Voltage
+  "State of the second lead stage"
+  variable x_2::Voltage
+  "Output of the second lead stage"
+  variable y_2::Voltage
+  "Integrator"
+  variable x_3::Real
+relations
+  initial x_1 = 0
+  initial x_2 = 0
+  initial x_3 = 0
+  e = V_ref * min(time / t_soft, 1) - v_out
+  der(x_1) = w_p * (e - x_1)
+  y_1 = x_1 + w_p / w_z * (e - x_1)
+  der(x_2) = w_p * (y_1 - x_2)
+  y_2 = x_2 + w_p / w_z * (y_1 - x_2)
+  der(x_3) = w_i * y_2
+  duty = min(max(x_3, 0), d_max)
+metadata {
+  "Dyad": {
+    "icons": {"default": "dyad://InverterMotorDrive/BuckController.svg"},
+    "labels": [{"label": "$(instance)", "x": 500, "y": 1100, "rot": 0}]
+  },
+  "_links": {
+    "v_out": {"Dyad": {"placement": {"icon": {"iconName": "input", "x1": 1000, "y1": 450, "x2": 1100, "y2": 550, "rot": 180}}}},
+    "duty": {"Dyad": {"placement": {"icon": {"iconName": "output", "x1": -100, "y1": 450, "x2": 0, "y2": 550, "rot": 180}}}}
+  }
+}
+end
+
+"Pulse-width modulator with a triangle carrier and a dead time between the two gate signals."
+component BuckModulator
+  "Duty cycle"
+  duty = RealInput() {^duty}
+  "Gate signal of the upper switch"
+  high = RealOutput() {^high}
+  "Gate signal of the lower switch"
+  low = RealOutput() {^low}
+  "Switching frequency"
+  parameter f_sw::Frequency = 200e3
+  "Time in which both gate signals are off"
+  parameter t_dead::Time = 40e-9
+  "Triangle carrier between 0 and 1"
+  variable carrier::Real
+relations
+  carrier = acos(cos(2 * pi * f_sw * time)) / pi
+  high = ifelse(duty - t_dead * f_sw > carrier, 1.0, 0.0)
+  low = ifelse(duty + t_dead * f_sw < carrier, 1.0, 0.0)
+metadata {
+  "Dyad": {
+    "icons": {"default": "dyad://InverterMotorDrive/BuckModulator.svg"},
+    "labels": [{"label": "$(instance)", "x": 500, "y": 1100, "rot": 0}]
+  },
+  "_links": {
+    "duty": {"Dyad": {"placement": {"icon": {"iconName": "input", "x1": 1000, "y1": 450, "x2": 1100, "y2": 550, "rot": 180}}}},
+    "high": {"Dyad": {"placement": {"icon": {"iconName": "output", "x1": 150, "y1": -100, "x2": 250, "y2": 0, "rot": 270}}}},
+    "low": {"Dyad": {"placement": {"icon": {"iconName": "output", "x1": 350, "y1": -100, "x2": 450, "y2": 0, "rot": 270}}}}
+  }
+}
+end
+
+"""
+Synchronous buck converter from 48 V to 12 V with device-level MOSFETs.
+
+It starts with no charge in the output capacitor, follows a soft start of 1 ms and gets a load step
+from 5 A to 10 A at 1.5 ms.
+"""
+component SynchronousBuck
+  "Supply voltage"
+  parameter V_in::Voltage = 48
+  "Switching frequency"
+  parameter f_sw::Frequency = 200e3
+  "Dead time"
+  parameter t_dead::Time = 40e-9
+  "Current that the load step adds"
+  parameter I_step::Current = 5
+  supply = DCSupply(V = V_in) {^supply}
+  high = PowerMOSFET(v_start = V_in) {^high}
+  low = PowerMOSFET() {^low}
+  driver_high = GateDriver() {^driver_high}
+  driver_low = GateDriver() {^driver_low}
+  filter = OutputFilter() {^filter}
+  load = LoadStep(I_step = I_step) {^load}
+  controller = BuckController() {^controller}
+  modulator = BuckModulator(f_sw = f_sw, t_dead = t_dead) {^modulator}
+relations
+  connect(supply.dc_p, high.d) {^c1}
+  connect(high.s, low.d, filter.sw, driver_high.s) {^c2}
+  connect(supply.dc_n, low.s, filter.gnd, load.n, driver_low.s) {^c3}
+  connect(driver_high.g, high.g) {^c4}
+  connect(driver_low.g, low.g) {^c5}
+  connect(filter.out, load.p) {^c6}
+  connect(filter.v_out, controller.v_out) {^c7}
+  connect(controller.duty, modulator.duty) {^c8}
+  connect(modulator.high, driver_high.on) {^c9}
+  connect(modulator.low, driver_low.on) {^c10}
+metadata {
+  "Dyad": {
+    "icons": {"default": "dyad://InverterMotorDrive/SynchronousBuck.svg"},
+    "labels": [{"label": "$(instance)", "x": 500, "y": 1100, "rot": 0}]
+  },
+  "_links": {
+    "supply": {"Dyad": {"placement": {"diagram": {"iconName": "default", "x1": 30, "y1": 220, "x2": 190, "y2": 380, "rot": 0}}}},
+    "high": {"Dyad": {"placement": {"diagram": {"iconName": "default", "x1": 420, "y1": 110, "x2": 530, "y2": 220, "rot": 0}}}},
+    "low": {"Dyad": {"placement": {"diagram": {"iconName": "default", "x1": 420, "y1": 300, "x2": 530, "y2": 410, "rot": 0}}}},
+    "driver_high": {"Dyad": {"placement": {"diagram": {"iconName": "default", "x1": 270, "y1": 115, "x2": 370, "y2": 215, "rot": 0}}}},
+    "driver_low": {"Dyad": {"placement": {"diagram": {"iconName": "default", "x1": 270, "y1": 305, "x2": 370, "y2": 405, "rot": 0}}}},
+    "filter": {"Dyad": {"placement": {"diagram": {"iconName": "default", "x1": 620, "y1": 190, "x2": 760, "y2": 330, "rot": 0}}}},
+    "load": {"Dyad": {"placement": {"diagram": {"iconName": "default", "x1": 850, "y1": 290, "x2": 950, "y2": 390, "rot": 0}}}},
+    "controller": {"Dyad": {"placement": {"diagram": {"iconName": "default", "x1": 480, "y1": 570, "x2": 610, "y2": 700, "rot": 0}}}},
+    "modulator": {"Dyad": {"placement": {"diagram": {"iconName": "default", "x1": 220, "y1": 570, "x2": 350, "y2": 700, "rot": 0}}}},
+    "c1": {"Dyad": {"edges": [{"S": 1, "M": [{"x": 215, "y": 252}, {"x": 215, "y": 60}, {"x": 475, "y": 60}], "E": 2}], "renderStyle": "standard"}},
+    "c2": {"Dyad": {"edges": [{"S": 1, "M": [], "E": -1}, {"S": -1, "M": [], "E": -2}, {"S": -2, "M": [], "E": 2}, {"S": -2, "M": [], "E": 3}, {"S": -1, "M": [{"x": 395, "y": 240}, {"x": 395, "y": 205}], "E": 4}], "junctions": [{"x": 475, "y": 240}, {"x": 475, "y": 260}], "renderStyle": "standard"}},
+    "c3": {"Dyad": {"edges": [{"S": 1, "M": [{"x": 215, "y": 348}, {"x": 215, "y": 480}], "E": -2}, {"S": 2, "M": [], "E": -1}, {"S": -1, "M": [], "E": -2}, {"S": -2, "M": [], "E": -3}, {"S": -3, "M": [], "E": 3}, {"S": -3, "M": [{"x": 900, "y": 480}], "E": 4}, {"S": -1, "M": [{"x": 395, "y": 430}, {"x": 395, "y": 395}], "E": 5}], "junctions": [{"x": 475, "y": 430}, {"x": 475, "y": 480}, {"x": 662, "y": 480}], "renderStyle": "standard"}},
+    "c4": {"Dyad": {"edges": [{"S": 1, "M": [], "E": 2}], "renderStyle": "standard"}},
+    "c5": {"Dyad": {"edges": [{"S": 1, "M": [], "E": 2}], "renderStyle": "standard"}},
+    "c6": {"Dyad": {"edges": [{"S": 1, "M": [{"x": 900, "y": 260}], "E": 2}], "renderStyle": "standard"}},
+    "c7": {"Dyad": {"edges": [{"S": 1, "M": [{"x": 732, "y": 635}], "E": 2}], "renderStyle": "standard"}},
+    "c8": {"Dyad": {"edges": [{"S": 1, "M": [], "E": 2}], "renderStyle": "standard"}},
+    "c9": {"Dyad": {"edges": [{"S": 1, "M": [{"x": 246, "y": 165}], "E": 2}], "renderStyle": "standard"}},
+    "c10": {"Dyad": {"edges": [{"S": 1, "M": [{"x": 272, "y": 520}, {"x": 258, "y": 520}, {"x": 258, "y": 355}], "E": 2}], "renderStyle": "standard"}}
+  }
+}
+end
+
+"Test of the body diode: a 50 V supply switches it off at 1000 A/µs from 23 A, as in the datasheet."
+component RecoveryBench
+  "Current slope"
+  parameter slope::Real(units = "A/s") = 1e9
+  "Forward current before the test"
+  parameter I_f::Current = 23
+  "Supply voltage. The datasheet doesn't state it"
+  parameter V::Voltage = 50
+  "Lifetime of the stored charge in the body diode"
+  parameter tau::Time = 11e-9
+  supply = DCSupply(V = V) {^supply}
+  loop_inductor = ElectricalComponents.Analog.Basic.Inductor(L = V / slope) {^loop_inductor}
+  device = PowerMOSFET(tau = tau, v_start = -0.8, q_start = I_f * tau) {^device}
+relations
+  initial loop_inductor.i = -I_f
+  connect(supply.dc_p, loop_inductor.p) {^c1}
+  connect(loop_inductor.n, device.d) {^c2}
+  connect(device.g, device.s, supply.dc_n) {^c3}
+metadata {
+  "Dyad": {
+    "icons": {"default": "dyad://InverterMotorDrive/PowerMOSFET.svg"},
+    "labels": [{"label": "$(instance)", "x": 500, "y": 1100, "rot": 0}]
+  },
+  "_links": {
+    "supply": {"Dyad": {"placement": {"diagram": {"iconName": "default", "x1": 100, "y1": 300, "x2": 300, "y2": 500, "rot": 0}}}},
+    "loop_inductor": {"Dyad": {"placement": {"diagram": {"iconName": "default", "x1": 380, "y1": 160, "x2": 520, "y2": 300, "rot": 0}}}},
+    "device": {"Dyad": {"placement": {"diagram": {"iconName": "default", "x1": 620, "y1": 340, "x2": 780, "y2": 500, "rot": 0}}}},
+    "c1": {"Dyad": {"edges": [{"S": 1, "M": [{"x": 330, "y": 340}, {"x": 330, "y": 230}], "E": 2}], "renderStyle": "standard"}},
+    "c2": {"Dyad": {"edges": [{"S": 1, "M": [{"x": 700, "y": 230}], "E": 2}], "renderStyle": "standard"}},
+    "c3": {"Dyad": {"edges": [{"S": 1, "M": [{"x": 570, "y": 420}, {"x": 570, "y": 560}, {"x": 700, "y": 560}], "E": -1}, {"S": -1, "M": [], "E": 2}, {"S": -1, "M": [{"x": 330, "y": 560}, {"x": 330, "y": 460}], "E": 3}], "junctions": [{"x": 700, "y": 560}], "renderStyle": "standard"}}
+  }
+}
+end
+
+"Test of the gate charge: 0.1 A into the gate, with 50 V and a resistor that draws 46 A."
+component GateChargeBench
+  supply = DCSupply(V = 50) {^supply}
+  load = ElectricalComponents.Analog.Basic.Resistor(R = 50 / 46) {^load}
+  device = PowerMOSFET(v_start = 50) {^device}
+  gate_current = BlockComponents.Sources.Constant(k = 0.1) {^gate_current}
+  gate = ElectricalComponents.Analog.Sources.CurrentSource() {^gate}
+relations
+  connect(gate_current.y, gate.I) {^c1}
+  connect(supply.dc_p, load.p) {^c2}
+  connect(load.n, device.d) {^c3}
+  connect(gate.n, device.g) {^c4}
+  connect(gate.p, device.s, supply.dc_n) {^c5}
+metadata {
+  "Dyad": {
+    "icons": {"default": "dyad://InverterMotorDrive/PowerMOSFET.svg"},
+    "labels": [{"label": "$(instance)", "x": 500, "y": 1100, "rot": 0}]
+  },
+  "_links": {
+    "supply": {"Dyad": {"placement": {"diagram": {"iconName": "default", "x1": 60, "y1": 300, "x2": 260, "y2": 500, "rot": 0}}}},
+    "load": {"Dyad": {"placement": {"diagram": {"iconName": "default", "x1": 520, "y1": 120, "x2": 640, "y2": 240, "rot": 90}}}},
+    "device": {"Dyad": {"placement": {"diagram": {"iconName": "default", "x1": 500, "y1": 340, "x2": 660, "y2": 500, "rot": 0}}}},
+    "gate_current": {"Dyad": {"placement": {"diagram": {"iconName": "default", "x1": 310, "y1": 170, "x2": 390, "y2": 250, "rot": 0}}}},
+    "gate": {"Dyad": {"placement": {"diagram": {"iconName": "default", "x1": 350, "y1": 370, "x2": 450, "y2": 470, "rot": 0}}}},
+    "c1": {"Dyad": {"edges": [{"S": 1, "M": [{"x": 400, "y": 210}], "E": 2}], "renderStyle": "standard"}},
+    "c2": {"Dyad": {"edges": [{"S": 1, "M": [{"x": 290, "y": 340}, {"x": 290, "y": 60}, {"x": 580, "y": 60}], "E": 2}], "renderStyle": "standard"}},
+    "c3": {"Dyad": {"edges": [{"S": 1, "M": [], "E": 2}], "renderStyle": "standard"}},
+    "c4": {"Dyad": {"edges": [{"S": 1, "M": [], "E": 2}], "renderStyle": "standard"}},
+    "c5": {"Dyad": {"edges": [{"S": 1, "M": [{"x": 335, "y": 420}, {"x": 335, "y": 580}], "E": -1}, {"S": 2, "M": [{"x": 580, "y": 580}], "E": -1}, {"S": -1, "M": [{"x": 290, "y": 580}, {"x": 290, "y": 460}], "E": 3}], "junctions": [{"x": 335, "y": 580}], "renderStyle": "standard"}}
+  }
+}
+end
+
+"""
+Cold start, soft start and load step of the buck converter.
+
+The solver and its tolerances are the defaults. The run takes about 920000 steps, close to the default limit
+of one million, so `maxiters` leaves room for a longer run or a higher switching frequency.
+"""
+analysis BuckTransient
+  extends TransientAnalysis(stop = 2e-3, maxiters = 10000000)
+  "Current that the load step adds"
+  parameter I_step::Current = 5
+  "Dead time"
+  parameter t_dead::Time = 40e-9
+  model = SynchronousBuck(I_step = I_step, t_dead = t_dead)
+end
+
+"Switch-off of the body diode."
+analysis RecoveryTransient
+  extends TransientAnalysis(stop = 100e-9)
+  model = RecoveryBench()
+end
+
+"Charge of the gate to 10 V."
+analysis GateChargeTransient
+  extends TransientAnalysis(stop = 500e-9)
+  model = GateChargeBench()
+end
