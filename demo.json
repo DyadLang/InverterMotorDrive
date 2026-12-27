@@ -214,5 +214,19 @@
    "pass": true,
    "evidence": "language.py: 0 to fix. The remaining notes were read and kept."
   }
+ },
+ "live": {
+  "purpose": "design",
+  "form": "diagram",
+  "why_this_form": "",
+  "action": "In MotorDrive, replace AveragedBridge with SwitchingBridge. Run the analysis AveragedTransient again.",
+  "analysis": "AveragedTransient",
+  "shows": "The mean torque stays the same and the torque ripple exceeds the 10 % limit",
+  "sciml": "",
+  "before": "averaged_10k",
+  "after": "switching_10k",
+  "metric": "torque_ripple",
+  "tries": [],
+  "later": "Dyad Studio is not available on this computer. The presenter practices the edit on the call computer. A script made the same source edit; see runs/live_change.log."
  }
 }

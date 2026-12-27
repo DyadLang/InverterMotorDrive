@@ -192,10 +192,9 @@
    ]
   },
   {
-   "type": "result",
-   "eyebrow": "Effect of switching",
-   "title": "Torque ripple of the averaged and switching models",
-   "start": 0,
+   "type": "live",
+   "eyebrow": "Live demonstration",
+   "title": "Replacement of the averaged bridge",
    "chart": {
     "xlabel": "Time (ms)",
     "ylabel": "Motor torque (N·m)",
@@ -203,7 +202,7 @@
     "ymax": 40,
     "variants": [
      {
-      "label": "Averaged bridge",
+      "label": "Before",
       "say": "The averaged model calculates the mean torque. It does not contain the switching ripple.",
       "metrics": [
        {
@@ -227,7 +226,7 @@
       ]
      },
      {
-      "label": "Switching bridge",
+      "label": "After",
       "say": "The mean torque is the same. At 10 kHz, the ripple is {{switching_10k.torque_ripple_percent|0}} %. The example limit is 10 %.",
       "metrics": [
        {
@@ -258,7 +257,9 @@
       ]
      }
     ]
-   }
+   },
+   "form": "diagram",
+   "action": "In MotorDrive, replace AveragedBridge with SwitchingBridge. Run the analysis AveragedTransient again."
   },
   {
    "type": "explore",
