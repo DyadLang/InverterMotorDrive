@@ -3,35 +3,35 @@
   "model": "MotorDrive",
   "component": "InverterMotorDrive.MotorDrive",
   "how": "dyad render",
-  "source_hash": "a2c72c798f51f4309cc35bcf7bb269cfb64a232c30a0c03f49a58a7e3ac36ab0",
-  "sha256": "11f7ad55bad3bb04774f47de2e6b9f046696bdd0bc819d5b720bce3d2fe9f0ef"
+  "source_hash": "28e49e0d71017f86fe121b170f541c8fc764b16587ddf6e4e396fae8a6a844d2",
+  "sha256": "05f909acf05fad52ede9dd8430aef8c3ee11bb23c07c9a6b98a5359d81f8e2a7"
  },
  "media/diagrams/SwitchingBridge.png": {
   "model": "MotorDrive",
   "component": "InverterMotorDrive.SwitchingBridge",
   "how": "dyad render",
-  "source_hash": "a2c72c798f51f4309cc35bcf7bb269cfb64a232c30a0c03f49a58a7e3ac36ab0",
-  "sha256": "257903558f24280f1f82018e0968c199e5709c049c535515d133801f2f147d1f"
+  "source_hash": "28e49e0d71017f86fe121b170f541c8fc764b16587ddf6e4e396fae8a6a844d2",
+  "sha256": "238b22e60c05657020358e4827594cf37d9a008268c3fb5e73f7ce18422eff57"
  },
  "media/diagrams/FieldOrientedController.png": {
   "model": "MotorDrive",
   "component": "InverterMotorDrive.FieldOrientedController",
   "how": "dyad render",
-  "source_hash": "a2c72c798f51f4309cc35bcf7bb269cfb64a232c30a0c03f49a58a7e3ac36ab0",
-  "sha256": "af7fe343da49a1b015a675e01343bef73502bba1d56e2dca5963d505b4c48ac8"
+  "source_hash": "28e49e0d71017f86fe121b170f541c8fc764b16587ddf6e4e396fae8a6a844d2",
+  "sha256": "416ada0b0c1aa32a1217a968ecaf0d3bc770df7cdc1204d877c69f3e1d3e92d3"
  },
  "media/diagrams/CurrentLoop.png": {
   "model": "CurrentLoop",
   "component": "InverterMotorDrive.CurrentLoop",
   "how": "dyad render",
-  "source_hash": "a2c72c798f51f4309cc35bcf7bb269cfb64a232c30a0c03f49a58a7e3ac36ab0",
-  "sha256": "b4ad4fdbc9b935d6af50dc5ded23e66381ec0e1c6362f614ac4d0dd8a9e08b86"
+  "source_hash": "28e49e0d71017f86fe121b170f541c8fc764b16587ddf6e4e396fae8a6a844d2",
+  "sha256": "a4e1d557eaed3f8ab307f688069716eb411381c2ac0df718354bcde263be0f02"
  },
  "media/diagrams/SwitchingMotorDrive.png": {
   "model": "SwitchingMotorDrive",
   "component": "InverterMotorDrive.SwitchingMotorDrive",
   "how": "dyad render",
-  "source_hash": "a2c72c798f51f4309cc35bcf7bb269cfb64a232c30a0c03f49a58a7e3ac36ab0",
-  "sha256": "9e0ad793221521722abee610c4f75550f9eab66622230a70090625317c451456"
+  "source_hash": "28e49e0d71017f86fe121b170f541c8fc764b16587ddf6e4e396fae8a6a844d2",
+  "sha256": "699a9a5197bd4cae88819dbb41c6de5f74fcc177a02033bdf036bca129d3fed0"
  }
 }

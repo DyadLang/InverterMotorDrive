@@ -22,34 +22,33 @@
   "25 ms": "simulated time, dyad/analyses.dyad",
   "10 to 20 kHz": "inputs of the runs",
   "1.5": "delay in sample periods, dyad/margins.dyad",
-  "30 µJ": "loss estimate, dyad/bridge.dyad"
+  "30 µJ": "loss estimate, dyad/bridge.dyad",
+  "10 and 12 kHz": "inputs of the runs"
  },
  "slides": [
   {
    "type": "title",
    "title": "Choose your switching frequency in Dyad",
-   "subtitle": "A Dyad overview with a motor drive",
-   "chart": {
-    "xlabel": "Time (ms)",
-    "ylabel": "Motor torque (N·m)",
-    "ymin": -5,
-    "ymax": 40,
-    "series": [
-     {
-      "run": "switching_10k",
-      "x": "t_ms",
-      "y": "torque",
-      "label": "Switching"
-     },
-     {
-      "run": "averaged_10k",
-      "x": "t_ms",
-      "y": "torque",
-      "label": "Averaged",
-      "muted": true
-     }
-    ]
-   }
+   "subtitle": "A 10 kW motor drive in Dyad",
+   "image": "media/diagrams/SwitchingMotorDrive.png",
+   "alt": "Diagram of the motor drive model",
+   "intro": [
+    {
+     "name": "The model",
+     "say": [
+      "A 400 V supply, an inverter bridge, a motor and its current controller."
+     ]
+    },
+    {
+     "name": "The analyses",
+     "say": [
+      "A torque step with an averaged bridge",
+      "The same step with a switching bridge",
+      "Four switching frequencies, 10 to 20 kHz",
+      "The phase margin of the current loop"
+     ]
+    }
+   ]
   },
   {
    "type": "product",
@@ -480,12 +479,13 @@
   },
   {
    "type": "next",
-   "eyebrow": "Your turn",
-   "question": "Which drive needs a switching frequency next?",
+   "eyebrow": "Conclusion",
+   "question": "16 kHz meets the ripple, loss and margin limits",
    "points": [
-    "Send your motor and device data, your ripple limit and your loss budget",
-    "On the next call, swap the bridge in Dyad and read the result",
-    "Best test: a drive with bench results, and an error limit that we agree first"
+    "The averaged model hides the ripple. The switching model shows {{switching_10k.torque_ripple_percent|0}} % at 10 kHz.",
+    "At 16 kHz, the ripple is {{switching_16k.torque_ripple_percent|1}} % and the inverter loss is {{switching_16k.inverter_loss|0}} W.",
+    "10 and 12 kHz give too much ripple. 20 kHz gives too much loss.",
+    "The loss uses example device data. Another device can change the choice."
    ]
   }
  ]
