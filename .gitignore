@@ -1,11 +1,22 @@
-# Internal planning and review files
+/docs/build/
+*.jl.*.cov
+*.jl.cov
+*.jl.mem
+/.dyadcache
+/Manifest*.toml
+/docs/Manifest*.toml
+/agent_resources/
+/.migration-backups/
+
+# Local agent tooling
+/.agents/
+/.claude/
+__pycache__/
+
+# Presenter and planning files stay local
+/by-hand.md
+/talk-track.md
 /reviews/
 /ideas.md
 /clock.json
 /diagram-report.json
-
-# Local agent tooling
-.agents/
-.claude/
-
-__pycache__/

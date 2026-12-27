@@ -7,7 +7,7 @@ MODEL_HASHES.json maps each model name to its hash. Run every case of scripts/sa
 import datetime, json, operator, pathlib, platform, re, subprocess, sys
 
 HERE = pathlib.Path(__file__).resolve().parent
-DEMO, RUNS = HERE.parent.parent, HERE.parent.parent / "runs"
+DEMO, RUNS = HERE.parent, HERE.parent / "runs"
 OPS = {"<": operator.lt, "<=": operator.le, ">": operator.gt, ">=": operator.ge, "==": operator.eq}
 hashes = json.loads(pathlib.Path(sys.argv[1]).read_text())
 if not all(re.fullmatch("[0-9a-f]{16,64}", h) for h in hashes.values()):
@@ -71,13 +71,13 @@ for a in json.loads((DEMO / "demo.json").read_text())["acceptance"]:
     met = OPS[a["op"]](v, a["value"])
     ok &= met
     print("met    " if met else "NOT MET", a["run"], a["metric"], round(v, 4), a["op"], a["value"])
-library = HERE.parent.parent.parent / "ElectricDriveComponents"
+library = HERE.parent.parent / "ElectricDriveComponents"
 git = lambda *a: subprocess.run(["git", "-C", str(library), *a], capture_output=True, text=True, check=True).stdout.strip()
 kernel = re.search(r'kernel = "(.*?)"', (HERE.parent / "Project.toml").read_text())[1]
 record = {"dyad_version": kernel, "platform": platform.system(), "date": datetime.date.today().isoformat(),
           "library_commit": git("rev-parse", "HEAD"), "library_clean": not git("status", "--porcelain"),
           "tests": {"passed": "--tests-passed" in sys.argv, "log": "runs/tests.log"}, "runs": runs,
-          "models": [{"id": n, "component": f"InverterMotorDrive.{n}", "library": "InverterMotorDrive", "screenshots": []}
+          "models": [{"id": n, "component": f"InverterMotorDrive.{n}", "library": ".", "screenshots": []}
                      for n in ("MotorDrive", "SwitchingMotorDrive", "CurrentLoop")]}
 old = json.loads((RUNS / "run_record.json").read_text()) if (RUNS / "run_record.json").exists() else {}
 for m in record["models"]:

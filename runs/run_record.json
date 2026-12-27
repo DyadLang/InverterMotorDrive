@@ -802,7 +802,7 @@
   {
    "id": "MotorDrive",
    "component": "InverterMotorDrive.MotorDrive",
-   "library": "InverterMotorDrive",
+   "library": ".",
    "screenshots": [
     "media/diagrams/MotorDrive.png",
     "media/diagrams/SwitchingBridge.png",
@@ -812,7 +812,7 @@
   {
    "id": "SwitchingMotorDrive",
    "component": "InverterMotorDrive.SwitchingMotorDrive",
-   "library": "InverterMotorDrive",
+   "library": ".",
    "screenshots": [
     "media/diagrams/SwitchingMotorDrive.png",
     "media/diagrams/SwitchingBridge.png"
@@ -821,7 +821,7 @@
   {
    "id": "CurrentLoop",
    "component": "InverterMotorDrive.CurrentLoop",
-   "library": "InverterMotorDrive",
+   "library": ".",
    "screenshots": [
     "media/diagrams/CurrentLoop.png"
    ]

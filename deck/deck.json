@@ -56,7 +56,7 @@
    "eyebrow": "What Dyad is",
    "title": "One motor drive, as a diagram and as text",
    "model": "MotorDrive",
-   "source": "InverterMotorDrive/dyad/drive.dyad",
+   "source": "dyad/drive.dyad",
    "alt": "Dyad model of a motor drive with supply, bridge, current sensor, motor and controller",
    "parts": [
     {

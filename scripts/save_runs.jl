@@ -7,7 +7,7 @@
 using InverterMotorDrive, JSON
 const IMD = InverterMotorDrive
 include("margins.jl")
-const RUNS = joinpath(@__DIR__, "..", "..", "runs")
+const RUNS = joinpath(@__DIR__, "..", "runs")
 
 metric(value, unit) = Dict("value" => value, "unit" => unit)
 
