@@ -1,0 +1,129 @@
+"""
+Permanent-magnet synchronous motor with three phase terminals.
+
+The windings are connected in star, and the star point isn't brought out. Inside, the phase
+quantities are turned into the rotor d/q frame, where the inductances are constant.
+
+Not included: magnetic saturation, slot harmonics, temperature effects and iron loss.
+"""
+component ThreePhasePMSM
+  "Phase a"
+  a = Pin() {^a}
+  "Phase b"
+  b = Pin() {^b}
+  "Phase c"
+  c = Pin() {^c}
+  "Rotor shaft"
+  shaft = Spline() {^shaft}
+  "Motor housing"
+  housing = Spline() {^housing}
+  "Rotor angle from the built-in encoder"
+  phi = RealOutput() {^phi}
+  "Rotor speed from the built-in encoder"
+  w = RealOutput() {^w}
+  "Number of pole pairs"
+  parameter p::Real
+  "Phase resistance"
+  parameter Rs::Resistance
+  "Direct-axis inductance"
+  parameter Ld::Inductance
+  "Quadrature-axis inductance"
+  parameter Lq::Inductance
+  "Magnet flux linkage, peak"
+  parameter psi_m::MagneticFlux
+  "Rotor inertia"
+  parameter J::MomentOfInertia = 0.01
+  "Direct-axis current"
+  variable i_d::Current
+  "Quadrature-axis current"
+  variable i_q::Current
+  "Direct-axis voltage"
+  variable v_d::Voltage
+  "Quadrature-axis voltage"
+  variable v_q::Voltage
+  "Electrical angle from phase a to the magnet"
+  variable theta_e::Angle
+  "Absolute rotor speed"
+  variable w_rotor::AngularVelocity
+  "Electromagnetic torque"
+  variable tau_em::Torque
+relations
+  phi = shaft.phi - housing.phi
+  theta_e = p * phi
+  w_rotor = der(shaft.phi)
+  w = w_rotor - der(housing.phi)
+  a.i = i_d * cos(theta_e) - i_q * sin(theta_e)
+  b.i = i_d * cos(theta_e - 2 * pi / 3) - i_q * sin(theta_e - 2 * pi / 3)
+  c.i = i_d * cos(theta_e + 2 * pi / 3) - i_q * sin(theta_e + 2 * pi / 3)
+  v_d = 2 / 3 * (a.v * cos(theta_e) + b.v * cos(theta_e - 2 * pi / 3) + c.v * cos(theta_e + 2 * pi / 3))
+  v_q = -2 / 3 * (a.v * sin(theta_e) + b.v * sin(theta_e - 2 * pi / 3) + c.v * sin(theta_e + 2 * pi / 3))
+  v_d = Rs * i_d + Ld * der(i_d) - p * w * Lq * i_q
+  v_q = Rs * i_q + Lq * der(i_q) + p * w * (Ld * i_d + psi_m)
+  tau_em = 1.5 * p * (psi_m * i_q + (Ld - Lq) * i_d * i_q)
+  J * der(w_rotor) = tau_em + shaft.tau
+  housing.tau = -tau_em
+metadata {
+  "Dyad": {
+    "icons": {"default": "dyad://InverterMotorDrive/ThreePhasePMSM.svg"},
+    "labels": [{"label": "$(instance)", "x": 500, "y": -120, "rot": 0}]
+  },
+  "_links": {
+    "a": {"Dyad": {"placement": {"icon": {"iconName": "pos", "x1": -50, "y1": 150, "x2": 50, "y2": 250}}}},
+    "b": {"Dyad": {"placement": {"icon": {"iconName": "pos", "x1": -50, "y1": 450, "x2": 50, "y2": 550}}}},
+    "c": {"Dyad": {"placement": {"icon": {"iconName": "pos", "x1": -50, "y1": 750, "x2": 50, "y2": 850}}}},
+    "shaft": {"Dyad": {"placement": {"icon": {"iconName": "default", "x1": 950, "y1": 450, "x2": 1050, "y2": 550}}}},
+    "housing": {"Dyad": {"placement": {"icon": {"iconName": "default", "x1": 450, "y1": 950, "x2": 550, "y2": 1050}}}},
+    "phi": {"Dyad": {"placement": {"icon": {"iconName": "output", "x1": 100, "y1": 1000, "x2": 200, "y2": 1100, "rot": 90}}}},
+    "w": {"Dyad": {"placement": {"icon": {"iconName": "output", "x1": 300, "y1": 1000, "x2": 400, "y2": 1100, "rot": 90}}}}
+  }
+}
+end
+
+"Measures the three phase currents without loss."
+component PhaseCurrentSensor
+  "Inverter side, phase a"
+  in_a = Pin() {^in_a}
+  "Inverter side, phase b"
+  in_b = Pin() {^in_b}
+  "Inverter side, phase c"
+  in_c = Pin() {^in_c}
+  "Motor side, phase a"
+  out_a = Pin() {^out_a}
+  "Motor side, phase b"
+  out_b = Pin() {^out_b}
+  "Motor side, phase c"
+  out_c = Pin() {^out_c}
+  "Current to the motor in phase a"
+  i_a = RealOutput() {^i_a}
+  "Current to the motor in phase b"
+  i_b = RealOutput() {^i_b}
+  "Current to the motor in phase c"
+  i_c = RealOutput() {^i_c}
+relations
+  in_a.v = out_a.v
+  in_b.v = out_b.v
+  in_c.v = out_c.v
+  in_a.i + out_a.i = 0
+  in_b.i + out_b.i = 0
+  in_c.i + out_c.i = 0
+  i_a = in_a.i
+  i_b = in_b.i
+  i_c = in_c.i
+metadata {
+  "Dyad": {
+    "icons": {"default": "dyad://InverterMotorDrive/PhaseCurrentSensor.svg"},
+    "labels": [{"label": "$(instance)", "x": 500, "y": -120, "rot": 0}]
+  },
+  "_links": {
+    "in_a": {"Dyad": {"placement": {"icon": {"iconName": "pos", "x1": -50, "y1": 150, "x2": 50, "y2": 250}}}},
+    "in_b": {"Dyad": {"placement": {"icon": {"iconName": "pos", "x1": -50, "y1": 450, "x2": 50, "y2": 550}}}},
+    "in_c": {"Dyad": {"placement": {"icon": {"iconName": "pos", "x1": -50, "y1": 750, "x2": 50, "y2": 850}}}},
+    "out_a": {"Dyad": {"placement": {"icon": {"iconName": "neg", "x1": 950, "y1": 150, "x2": 1050, "y2": 250}}}},
+    "out_b": {"Dyad": {"placement": {"icon": {"iconName": "neg", "x1": 950, "y1": 450, "x2": 1050, "y2": 550}}}},
+    "out_c": {"Dyad": {"placement": {"icon": {"iconName": "neg", "x1": 950, "y1": 750, "x2": 1050, "y2": 850}}}},
+    "i_a": {"Dyad": {"placement": {"icon": {"iconName": "output", "x1": 200, "y1": 1000, "x2": 300, "y2": 1100, "rot": 90}}}},
+    "i_b": {"Dyad": {"placement": {"icon": {"iconName": "output", "x1": 450, "y1": 1000, "x2": 550, "y2": 1100, "rot": 90}}}},
+    "i_c": {"Dyad": {"placement": {"icon": {"iconName": "output", "x1": 700, "y1": 1000, "x2": 800, "y2": 1100, "rot": 90}}}}
+  }
+}
+end

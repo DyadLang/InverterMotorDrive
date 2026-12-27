@@ -1,0 +1,218 @@
+{
+ "name": "InverterMotorDrive",
+ "owner": "Ranjan",
+ "call": "discovery",
+ "domain": "industrial",
+ "tier": "2h",
+ "audience_role": "Power electronics or motor drive engineer who designs the inverter and its control",
+ "problem": "The drive's control is designed on an averaged inverter model, which has no switching ripple. Ripple, dead time and the effect of the switching frequency show up in a second model, or on the bench.",
+ "problem_source": "",
+ "today": "Two models: a fast averaged one for control and system studies, and a detailed switching one for the inverter. People copy motor data and controller settings between them by hand, and the two drift apart.",
+ "point": "Choose a switching frequency that you can defend on ripple, loss and control margin, by swapping one part in the model that you already used to design the control.",
+ "payoff": "Find a ripple problem in the control model you already have, before hardware, and settle the switching frequency without a second set of motor data to maintain.",
+ "question": "Which of your drives has an averaged model and a switching model that no longer agree?",
+ "discovery_questions": [
+  "How do you choose the switching frequency today, and when do you learn that it was wrong?",
+  "How many models of one drive does your team keep, and who keeps them in step?",
+  "What ripple, noise or loss limit causes the most redesign?"
+ ],
+ "base": {
+  "demo": "",
+  "commit": "",
+  "changes": [],
+  "why_not": "No DyadDemos example has a three-phase inverter or a synchronous motor. LinearActuatorSystem has a brushed DC motor with an averaged bridge. This demo becomes the public example (DyadDemos issue 61, first milestone) and reuses the d/q current controller and current reference of ElectricDriveComponents."
+ },
+ "differences": [
+  {
+   "claim": "Swap one part, keep the rest",
+   "proof": "One line changes AveragedBridge to SwitchingBridge. The motor, controller and test are the same source, so a change to the motor data reaches both versions. Both runs are shown side by side."
+  },
+  {
+   "claim": "The switching model runs with the default solver settings",
+   "proof": "A test runs it with the default algorithm, tolerances and step limit, counts the edges of all six gates and compares the ripple with an independent calculation. Run times are recorded for both versions."
+  },
+  {
+   "claim": "Margin, ripple and loss come from one set of data",
+   "proof": "The same motor and controller values give the phase margin, the ripple and the loss at each frequency. The margin uses a continuous version of the controller with a 1.5-sample delay; a test compares its step with the sampled controller."
+  }
+ ],
+ "terms": {
+  "averaged bridge": [
+   "average inverter"
+  ],
+  "torque ripple": [
+   "torque pulsation"
+  ],
+  "dead time": [
+   "blanking time"
+  ],
+  "switching frequency": [
+   "PWM frequency",
+   "carrier frequency"
+  ],
+  "phase margin": [
+   "stability margin"
+  ]
+ },
+ "clean_idea": "Connect a battery, averaged bridge, three-phase motor and digital field-oriented controller. Run a torque step to 32 N m at 3000 rpm and read the phase margin.",
+ "exciting_idea": "Change one line, AveragedBridge to SwitchingBridge, and run the same torque step. The mean torque stays the same, but at 10 kHz a ripple above the 10 % limit appears. Then compare 10, 12, 16 and 20 kHz: ripple must stay below 10 % of the torque and inverter loss below 200 W (2 % of 10 kW). Go back to the averaged version at the chosen frequency and confirm the phase margin.",
+ "model_plan": "400 V DC supply, three-phase bridge, phase current sensors, three-phase permanent-magnet motor (4 pole pairs, 10 kW at 3000 rpm), test bench at constant speed. A digital controller samples once per switching period: Clarke and Park transforms, d/q current control, inverse transforms, space-vector modulation to three duty cycles. AveragedBridge and SwitchingBridge share one interface. SwitchingBridge has a carrier and three legs; each leg has two MOSFETs, body diodes and dead time. Input: torque request and switching frequency. Outputs: phase currents, torque, inverter loss. Leaves out: switching edges of finite slope, reverse recovery, capacitances, magnetic saturation, iron loss from the ripple, EMC and sensor noise. The controller samples at the switching frequency, so a higher frequency also shortens its delay. Switching loss is an estimate from energy per ampere. Dyad features: replaceable components, clocked controllers next to continuous circuits, linear analysis for margins.",
+ "same_model": true,
+ "critics": [
+  "working_engineer",
+  "chief_engineer"
+ ],
+ "acceptance": [
+  {
+   "text": "Mean torque of the averaged and switching versions agrees within 2 %",
+   "run": "comparison",
+   "metric": "mean_torque_difference_percent",
+   "op": "<=",
+   "value": 2
+  },
+  {
+   "text": "At 10 kHz the switching version shows a torque ripple above the 10 % limit",
+   "run": "switching_10k",
+   "metric": "torque_ripple_percent",
+   "op": ">",
+   "value": 10
+  },
+  {
+   "text": "The averaged version hides it: its ripple at 10 kHz is below 1 %",
+   "run": "averaged_10k",
+   "metric": "torque_ripple_percent",
+   "op": "<=",
+   "value": 1
+  },
+  {
+   "text": "At the chosen frequency the ripple is at most 10 % of the torque",
+   "run": "switching_16k",
+   "metric": "torque_ripple_percent",
+   "op": "<=",
+   "value": 10
+  },
+  {
+   "text": "At the chosen frequency the inverter loss is at most 200 W",
+   "run": "switching_16k",
+   "metric": "inverter_loss",
+   "op": "<=",
+   "value": 200
+  },
+  {
+   "text": "At 20 kHz the loss passes the 200 W budget, so the choice has two sides",
+   "run": "switching_20k",
+   "metric": "inverter_loss",
+   "op": ">",
+   "value": 200
+  },
+  {
+   "text": "Phase margin with the 1.5-sample delay is at least 45 degrees at 10 kHz",
+   "run": "margins",
+   "metric": "phase_margin_10k",
+   "op": ">=",
+   "value": 45
+  },
+  {
+   "text": "Phase margin is at least 45 degrees at the chosen frequency",
+   "run": "margins",
+   "metric": "phase_margin_16k",
+   "op": ">=",
+   "value": 45
+  },
+  {
+   "text": "Torque ripple agrees with an independent event-by-event calculation within 3 %",
+   "run": "reference_10k",
+   "metric": "ripple_difference_percent",
+   "op": "<=",
+   "value": 3
+  },
+  {
+   "text": "The torque step never passes the 90 A current limit",
+   "run": "switching_10k",
+   "metric": "peak_current",
+   "op": "<=",
+   "value": 90
+  },
+  {
+   "text": "A new switching run is ready within 60 s of the change",
+   "run": "switching_10k",
+   "metric": "wait_time_s",
+   "op": "<=",
+   "value": 60
+  }
+ ],
+ "capabilities": [
+  {
+   "name": "Replaceable component behind a shared partial component",
+   "beat": "exciting",
+   "status": "released",
+   "evidence": "Feasibility run on 3.6.0: SwitchingDrive extends MotorDrive with another bridge, and compiles"
+  },
+  {
+   "name": "Clocked controller with a continuous circuit (DiscreteComponents)",
+   "beat": "clean",
+   "status": "released",
+   "evidence": "Feasibility run on 3.6.0 at 10 kHz, both bridges"
+  },
+  {
+   "name": "Transient analysis of a switching circuit with the default solver",
+   "beat": "exciting",
+   "status": "released",
+   "evidence": "Feasibility runs on 3.6.0 at 10, 12, 16 and 20 kHz with default algorithm, tolerances and step limit. At 12, 16 and 20 kHz every edge of all six gates was caught"
+  },
+  {
+   "name": "Linear analysis for loop margins (DyadControlSystems)",
+   "beat": "clean",
+   "status": "released",
+   "evidence": "Used in FlightControlActuator on 3.6.0, on a continuous version of the controller with a delay. The clocked controller itself isn't linearized"
+  }
+ ],
+ "checks": {
+  "point_in_two_minutes": {
+   "pass": true,
+   "evidence": "Slides 1 to 4 make the point; the change from averaged to switching is slide 4. Read through once against the talk track; not yet timed by a person."
+  },
+  "numbers_from_runs": {
+   "pass": true,
+   "evidence": "build_deck.py accepts the deck: every result is a token from runs/run_record.json; typed numbers are inputs and limits with sources."
+  },
+  "runs_on_windows_release": {
+   "pass": false,
+   "evidence": "Runs on Linux with Dyad 3.6.0 only.",
+   "later": "No Windows computer here. The presenter runs it on the call computer."
+  },
+  "model_readable": {
+   "pass": true,
+   "evidence": "Opened all five pictures in media/diagrams. Own icons on every new part, names readable, wires clear of blocks. diagram.py check passes. The controller level has 13 blocks, because each measured signal has its own sampler."
+  },
+  "model_shown": {
+   "pass": true,
+   "evidence": "Slide 5 shows SwitchingMotorDrive and CurrentLoop; slide 2 shows MotorDrive."
+  },
+  "plots_focused": {
+   "pass": true,
+   "evidence": "One or two curves per chart, with units."
+  },
+  "by_hand_steps": {
+   "pass": true,
+   "evidence": "Copied the text from by-hand.md into a clean copy and ran all three versions: 32.00 N m with 0.007, 4.195 and 2.666 N m ripple, the same as the saved runs."
+  },
+  "recording_tested": {
+   "pass": false,
+   "evidence": "",
+   "later": "No recording yet. The presenter records it in Dyad Studio on the call computer."
+  },
+  "nothing_internal": {
+   "pass": true,
+   "evidence": "Searched the demo folder for names, private repositories and local paths: none in the deck, talk track, guide or model."
+  },
+  "product_led": {
+   "pass": true,
+   "evidence": "Read titles and next step alone: they are about the model and what the reader does in Dyad."
+  },
+  "plain_language": {
+   "pass": true,
+   "evidence": "language.py: 0 to fix. The remaining notes were read and kept."
+  }
+ }
+}

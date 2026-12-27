@@ -1,0 +1,76 @@
+"""
+Continuous version of the current loop, for the phase margin.
+
+A sampled controller can't be linearized directly. This model uses the same drive data with the
+continuous form of the same d/q controller, and a delay of 1.5 sample periods in place of the
+sampling. It works in the d/q frame, where a turning motor has a steady operating point.
+"""
+component CurrentLoop
+  extends DriveData()
+  voltage = BlockComponents.Sources.Constant(k = V_dc) {^voltage}
+  request = BlockComponents.Sources.Step(height = torque, start_time = t_step) {^request}
+  reference = ElectricDriveComponents.CurrentReference(i_max = i_max, p = p, Rs = Rs, Ld = Ld, Lq = Lq, psi_m = psi_m) {^reference}
+  controller = ElectricDriveComponents.DQCurrentController(w_bw = w_bw, p = p, Rs = Rs, Ld = Ld, Lq = Lq, psi_m = psi_m) {^controller}
+  delay_d = BlockComponents.Nonlinear.PadeDelay(n = 2, delayTime = 1.5 / f_sw) {^delay_d}
+  delay_q = BlockComponents.Nonlinear.PadeDelay(n = 2, delayTime = 1.5 / f_sw) {^delay_q}
+  inverter = ElectricDriveComponents.DQVoltageSource() {^inverter}
+  current_sensor = ElectricDriveComponents.DQCurrentSensor() {^current_sensor}
+  "Motor. Its resistance includes the inverter switch"
+  motor = ElectricDriveComponents.PMSM(i_d = initial 0, i_q = initial 0, p = p, Rs = Rs + R_on, Ld = Ld, Lq = Lq, psi_m = psi_m) {^motor}
+  speed_sensor = RotationalComponents.Sensors.VelocitySensor() {^speed_sensor}
+  bench = RotationalComponents.Sources.ConstantVelocity(w_fixed = w_bench, phi = initial 0) {^bench}
+  fixed = RotationalComponents.Components.Fixed() {^fixed}
+relations
+  connect(voltage.y, reference.v_dc, controller.v_dc) {^c1}
+  connect(request.y, reference.tau_ref) {^c2}
+  connect(reference.i_d_ref, controller.i_d_ref) {^c3}
+  connect(reference.i_q_ref, controller.i_q_ref) {^c4}
+  connect(controller.v_d, delay_d.u) {^c5}
+  connect(controller.v_q, delay_q.u) {^c6}
+  connect(delay_d.y, inverter.v_d) {^c7}
+  connect(delay_q.y, inverter.v_q) {^c8}
+  connect(inverter.port, current_sensor.a) {^c9}
+  connect(current_sensor.b, motor.port) {^c10}
+  connect(current_sensor.i_d, controller.i_d) {^c11}
+  connect(current_sensor.i_q, controller.i_q) {^c12}
+  current_d: analysis_point(current_sensor.i_d, controller.i_d)
+  current_q: analysis_point(current_sensor.i_q, controller.i_q)
+  connect(motor.shaft, bench.spline, speed_sensor.spline) {^c13}
+  connect(speed_sensor.w, controller.w, reference.w) {^c14}
+  connect(motor.housing, fixed.spline, bench.support) {^c15}
+metadata {
+  "Dyad": {
+    "icons": {"default": "dyad://InverterMotorDrive/CurrentLoop.svg"},
+    "labels": [{"label": "$(instance)", "x": 500, "y": 1100, "rot": 0}]
+  },
+  "_links": {
+    "request": {"Dyad": {"placement": {"diagram": {"iconName": "default", "x1": 10, "y1": 340, "x2": 70, "y2": 400, "rot": 0}}}},
+    "reference": {"Dyad": {"placement": {"diagram": {"iconName": "default", "x1": 120, "y1": 350, "x2": 230, "y2": 460, "rot": 0}}}},
+    "controller": {"Dyad": {"placement": {"diagram": {"iconName": "default", "x1": 300, "y1": 340, "x2": 450, "y2": 490, "rot": 0}}}},
+    "delay_d": {"Dyad": {"placement": {"diagram": {"iconName": "default", "x1": 490, "y1": 360, "x2": 550, "y2": 420, "rot": 0}}}},
+    "delay_q": {"Dyad": {"placement": {"diagram": {"iconName": "default", "x1": 490, "y1": 450, "x2": 550, "y2": 510, "rot": 0}}}},
+    "inverter": {"Dyad": {"placement": {"diagram": {"iconName": "default", "x1": 600, "y1": 370, "x2": 690, "y2": 460, "rot": 0}}}},
+    "current_sensor": {"Dyad": {"placement": {"diagram": {"iconName": "default", "x1": 730, "y1": 375, "x2": 810, "y2": 455, "rot": 0}}}},
+    "motor": {"Dyad": {"placement": {"diagram": {"iconName": "default", "x1": 850, "y1": 360, "x2": 960, "y2": 470, "rot": 0}}}},
+    "speed_sensor": {"Dyad": {"placement": {"diagram": {"iconName": "default", "x1": 840, "y1": 510, "x2": 910, "y2": 580, "rot": 180}}}},
+    "bench": {"Dyad": {"placement": {"diagram": {"iconName": "default", "x1": 860, "y1": 640, "x2": 950, "y2": 730, "rot": 0}}}},
+    "fixed": {"Dyad": {"placement": {"diagram": {"iconName": "default", "x1": 790, "y1": 760, "x2": 850, "y2": 820, "rot": 0}}}},
+    "voltage": {"Dyad": {"placement": {"diagram": {"iconName": "default", "x1": 10, "y1": 560, "x2": 70, "y2": 620, "rot": 0}}}},
+    "c1": {"Dyad": {"edges": [{"S": 1, "M": [], "E": -1}, {"S": -1, "M": [{"x": 95, "y": 432}], "E": 2}, {"S": -1, "M": [{"x": 270, "y": 590}, {"x": 270, "y": 469}], "E": 3}], "junctions": [{"x": 95, "y": 590}], "renderStyle": "standard"}},
+    "c2": {"Dyad": {"edges": [{"S": 1, "M": [{"x": 95, "y": 370}, {"x": 95, "y": 378}], "E": 2}], "renderStyle": "standard"}},
+    "c3": {"Dyad": {"edges": [{"S": 1, "M": [{"x": 262, "y": 378}, {"x": 262, "y": 361}], "E": 2}], "renderStyle": "standard"}},
+    "c4": {"Dyad": {"edges": [{"S": 1, "M": [{"x": 262, "y": 405}, {"x": 262, "y": 383}], "E": 2}], "renderStyle": "standard"}},
+    "c5": {"Dyad": {"edges": [{"S": 1, "M": [{"x": 472, "y": 390}, {"x": 472, "y": 390}], "E": 2}], "renderStyle": "standard"}},
+    "c6": {"Dyad": {"edges": [{"S": 1, "M": [{"x": 472, "y": 440}, {"x": 472, "y": 480}], "E": 2}], "renderStyle": "standard"}},
+    "c7": {"Dyad": {"edges": [{"S": 1, "M": [{"x": 575, "y": 390}, {"x": 575, "y": 400}], "E": 2}], "renderStyle": "standard"}},
+    "c8": {"Dyad": {"edges": [{"S": 1, "M": [{"x": 575, "y": 480}, {"x": 575, "y": 430}], "E": 2}], "renderStyle": "standard"}},
+    "c9": {"Dyad": {"edges": [{"S": 1, "M": [], "E": 2}], "renderStyle": "standard"}},
+    "c10": {"Dyad": {"edges": [{"S": 1, "M": [], "E": 2}], "renderStyle": "standard"}},
+    "c11": {"Dyad": {"edges": [{"S": 1, "M": [{"x": 754, "y": 300}, {"x": 280, "y": 300}, {"x": 280, "y": 404}], "E": 2}], "renderStyle": "standard"}},
+    "c12": {"Dyad": {"edges": [{"S": 1, "M": [{"x": 786, "y": 270}, {"x": 268, "y": 270}, {"x": 268, "y": 426}], "E": 2}], "renderStyle": "standard"}},
+    "c13": {"Dyad": {"edges": [{"S": 1, "M": [{"x": 985, "y": 415}], "E": -1}, {"S": -1, "M": [{"x": 985, "y": 685}], "E": 2}, {"S": -1, "M": [], "E": 3}], "junctions": [{"x": 985, "y": 545}], "renderStyle": "standard"}},
+    "c14": {"Dyad": {"edges": [{"S": 1, "M": [{"x": 720, "y": 545}, {"x": 720, "y": 600}, {"x": 285, "y": 600}], "E": -1}, {"S": -1, "M": [{"x": 285, "y": 447}], "E": 2}, {"S": -1, "M": [{"x": 285, "y": 630}, {"x": 85, "y": 630}, {"x": 85, "y": 405}], "E": 3}], "junctions": [{"x": 285, "y": 600}], "renderStyle": "standard"}},
+    "c15": {"Dyad": {"edges": [{"S": 1, "M": [{"x": 905, "y": 490}, {"x": 820, "y": 490}], "E": -1}, {"S": -1, "M": [], "E": 2}, {"S": -1, "M": [{"x": 905, "y": 750}], "E": 3}], "junctions": [{"x": 820, "y": 750}], "renderStyle": "standard"}}
+  }
+}
+end

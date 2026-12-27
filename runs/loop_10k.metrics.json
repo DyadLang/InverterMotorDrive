@@ -1,0 +1,25 @@
+{
+ "component": "InverterMotorDrive.CurrentLoop",
+ "id": "loop_10k",
+ "inputs": {
+  "f_sw": 10000.0
+ },
+ "metrics": {
+  "final_difference": {
+   "unit": "A",
+   "value": 7.109467276222858e-6
+  },
+  "peak_i_q_continuous": {
+   "unit": "A",
+   "value": 67.4231306544239
+  },
+  "peak_i_q_sampled": {
+   "unit": "A",
+   "value": 67.88773371361765
+  },
+  "step_rms_difference": {
+   "unit": "A",
+   "value": 2.621263418994174
+  }
+ }
+}

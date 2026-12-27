@@ -1,0 +1,46 @@
+{
+ "component": "InverterMotorDrive.CurrentLoop",
+ "id": "margins",
+ "inputs": {
+  "f_sw": [
+   10000.0,
+   12000.0,
+   16000.0,
+   20000.0
+  ]
+ },
+ "metrics": {
+  "gain_margin_10k": {
+   "unit": "dB",
+   "value": 9.853997762628751
+  },
+  "gain_margin_12k": {
+   "unit": "dB",
+   "value": 11.293461426680869
+  },
+  "gain_margin_16k": {
+   "unit": "dB",
+   "value": 13.638884538528888
+  },
+  "gain_margin_20k": {
+   "unit": "dB",
+   "value": 15.495381069997908
+  },
+  "phase_margin_10k": {
+   "unit": "deg",
+   "value": 53.37414540302413
+  },
+  "phase_margin_12k": {
+   "unit": "deg",
+   "value": 58.28841915142135
+  },
+  "phase_margin_16k": {
+   "unit": "deg",
+   "value": 64.57182609732945
+  },
+  "phase_margin_20k": {
+   "unit": "deg",
+   "value": 68.41337390420671
+  }
+ }
+}

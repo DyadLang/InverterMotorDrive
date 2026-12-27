@@ -1,0 +1,49 @@
+{
+ "component": "InverterMotorDrive.MotorDrive",
+ "id": "averaged_10k",
+ "inputs": {
+  "f_sw": 10000.0
+ },
+ "metrics": {
+  "conduction_loss": {
+   "unit": "W",
+   "value": 129.9066287742553
+  },
+  "inverter_loss": {
+   "unit": "W",
+   "value": 167.60993708809548
+  },
+  "mean_torque": {
+   "unit": "N m",
+   "value": 31.99869689732053
+  },
+  "peak_current": {
+   "unit": "A",
+   "value": 67.89844639361621
+  },
+  "repeat_time_s": {
+   "unit": "s",
+   "value": 21.961912714
+  },
+  "solver_steps": {
+   "unit": "-",
+   "value": 2951
+  },
+  "switching_loss": {
+   "unit": "W",
+   "value": 37.70330831384015
+  },
+  "torque_ripple": {
+   "unit": "N m",
+   "value": 0.007166956884972819
+  },
+  "torque_ripple_percent": {
+   "unit": "%",
+   "value": 0.02239765234181445
+  },
+  "wait_time_s": {
+   "unit": "s",
+   "value": 76.191026623
+  }
+ }
+}

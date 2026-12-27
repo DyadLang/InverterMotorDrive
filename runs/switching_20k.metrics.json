@@ -1,0 +1,57 @@
+{
+ "component": "InverterMotorDrive.SwitchingMotorDrive",
+ "id": "switching_20k",
+ "inputs": {
+  "f_sw": 20000.0
+ },
+ "metrics": {
+  "conduction_loss": {
+   "unit": "W",
+   "value": 131.18219006699212
+  },
+  "gate_edges": {
+   "unit": "-",
+   "value": 1200
+  },
+  "gate_edges_expected": {
+   "unit": "-",
+   "value": 1200
+  },
+  "inverter_loss": {
+   "unit": "W",
+   "value": 206.4582967757644
+  },
+  "mean_torque": {
+   "unit": "N m",
+   "value": 32.001029709311894
+  },
+  "peak_current": {
+   "unit": "A",
+   "value": 67.98193302824006
+  },
+  "repeat_time_s": {
+   "unit": "s",
+   "value": 20.561173976
+  },
+  "solver_steps": {
+   "unit": "-",
+   "value": 73656
+  },
+  "switching_loss": {
+   "unit": "W",
+   "value": 75.27610670877226
+  },
+  "torque_ripple": {
+   "unit": "N m",
+   "value": 2.167631793084766
+  },
+  "torque_ripple_percent": {
+   "unit": "%",
+   "value": 6.773631388661261
+  },
+  "wait_time_s": {
+   "unit": "s",
+   "value": 25.245734627
+  }
+ }
+}

@@ -1,0 +1,11 @@
+# Internal planning and review files
+/reviews/
+/ideas.md
+/clock.json
+/diagram-report.json
+
+# Local agent tooling
+.agents/
+.claude/
+
+__pycache__/

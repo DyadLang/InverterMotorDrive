@@ -1,0 +1,830 @@
+{
+ "dyad_version": "3.6.0",
+ "platform": "Linux",
+ "date": "2026-12-26",
+ "library_commit": "0609af5110d8e29ba25d576966bd56689c07fd9b",
+ "library_clean": true,
+ "tests": {
+  "passed": true,
+  "log": "runs/tests.log"
+ },
+ "runs": [
+  {
+   "id": "averaged_10k",
+   "inputs": {
+    "f_sw": 10000.0
+   },
+   "metrics": {
+    "conduction_loss": {
+     "unit": "W",
+     "value": 129.9066287742553
+    },
+    "inverter_loss": {
+     "unit": "W",
+     "value": 167.60993708809548
+    },
+    "mean_torque": {
+     "unit": "N m",
+     "value": 31.99869689732053
+    },
+    "peak_current": {
+     "unit": "A",
+     "value": 67.89844639361621
+    },
+    "repeat_time_s": {
+     "unit": "s",
+     "value": 21.961912714
+    },
+    "solver_steps": {
+     "unit": "-",
+     "value": 2951
+    },
+    "switching_loss": {
+     "unit": "W",
+     "value": 37.70330831384015
+    },
+    "torque_ripple": {
+     "unit": "N m",
+     "value": 0.007166956884972819
+    },
+    "torque_ripple_percent": {
+     "unit": "%",
+     "value": 0.02239765234181445
+    },
+    "wait_time_s": {
+     "unit": "s",
+     "value": 76.191026623
+    }
+   },
+   "model": "MotorDrive",
+   "model_hash": "c24de19ae2c0039e657deed96315041acc9cbfcd143933366a601e15bdee4ac0",
+   "csv": "averaged_10k.csv"
+  },
+  {
+   "id": "switching_10k",
+   "inputs": {
+    "f_sw": 10000.0
+   },
+   "metrics": {
+    "conduction_loss": {
+     "unit": "W",
+     "value": 130.84569201359534
+    },
+    "gate_edges": {
+     "unit": "-",
+     "value": 600
+    },
+    "gate_edges_expected": {
+     "unit": "-",
+     "value": 600
+    },
+    "inverter_loss": {
+     "unit": "W",
+     "value": 168.55616719425842
+    },
+    "mean_torque": {
+     "unit": "N m",
+     "value": 32.003998001446945
+    },
+    "peak_current": {
+     "unit": "A",
+     "value": 70.08101141354285
+    },
+    "repeat_time_s": {
+     "unit": "s",
+     "value": 17.312058773
+    },
+    "solver_steps": {
+     "unit": "-",
+     "value": 39365
+    },
+    "switching_loss": {
+     "unit": "W",
+     "value": 37.710475180663124
+    },
+    "torque_ripple": {
+     "unit": "N m",
+     "value": 4.194626506405253
+    },
+    "torque_ripple_percent": {
+     "unit": "%",
+     "value": 13.106570329793199
+    },
+    "wait_time_s": {
+     "unit": "s",
+     "value": 23.595495182
+    }
+   },
+   "model": "SwitchingMotorDrive",
+   "model_hash": "c24de19ae2c0039e657deed96315041acc9cbfcd143933366a601e15bdee4ac0",
+   "csv": "switching_10k.csv"
+  },
+  {
+   "id": "switching_12k",
+   "inputs": {
+    "f_sw": 12000.0
+   },
+   "metrics": {
+    "conduction_loss": {
+     "unit": "W",
+     "value": 130.8587816868604
+    },
+    "gate_edges": {
+     "unit": "-",
+     "value": 720
+    },
+    "gate_edges_expected": {
+     "unit": "-",
+     "value": 720
+    },
+    "inverter_loss": {
+     "unit": "W",
+     "value": 176.0918330393137
+    },
+    "mean_torque": {
+     "unit": "N m",
+     "value": 32.003021017923736
+    },
+    "peak_current": {
+     "unit": "A",
+     "value": 69.2162295998745
+    },
+    "repeat_time_s": {
+     "unit": "s",
+     "value": 20.904601393
+    },
+    "solver_steps": {
+     "unit": "-",
+     "value": 46765
+    },
+    "switching_loss": {
+     "unit": "W",
+     "value": 45.233051352453344
+    },
+    "torque_ripple": {
+     "unit": "N m",
+     "value": 3.4694528050401843
+    },
+    "torque_ripple_percent": {
+     "unit": "%",
+     "value": 10.841016549959672
+    },
+    "wait_time_s": {
+     "unit": "s",
+     "value": 22.904921069
+    }
+   },
+   "model": "SwitchingMotorDrive",
+   "model_hash": "c24de19ae2c0039e657deed96315041acc9cbfcd143933366a601e15bdee4ac0",
+   "csv": "switching_12k.csv"
+  },
+  {
+   "id": "switching_16k",
+   "inputs": {
+    "f_sw": 16000.0
+   },
+   "metrics": {
+    "conduction_loss": {
+     "unit": "W",
+     "value": 130.99080650331376
+    },
+    "gate_edges": {
+     "unit": "-",
+     "value": 960
+    },
+    "gate_edges_expected": {
+     "unit": "-",
+     "value": 960
+    },
+    "inverter_loss": {
+     "unit": "W",
+     "value": 191.24695105068986
+    },
+    "mean_torque": {
+     "unit": "N m",
+     "value": 32.001616521828055
+    },
+    "peak_current": {
+     "unit": "A",
+     "value": 68.45776085050636
+    },
+    "repeat_time_s": {
+     "unit": "s",
+     "value": 17.348919424
+    },
+    "solver_steps": {
+     "unit": "-",
+     "value": 60639
+    },
+    "switching_loss": {
+     "unit": "W",
+     "value": 60.25614454737605
+    },
+    "torque_ripple": {
+     "unit": "N m",
+     "value": 2.665913162680493
+    },
+    "torque_ripple_percent": {
+     "unit": "%",
+     "value": 8.330557804359959
+    },
+    "wait_time_s": {
+     "unit": "s",
+     "value": 22.837139979
+    }
+   },
+   "model": "SwitchingMotorDrive",
+   "model_hash": "c24de19ae2c0039e657deed96315041acc9cbfcd143933366a601e15bdee4ac0",
+   "csv": "switching_16k.csv"
+  },
+  {
+   "id": "switching_20k",
+   "inputs": {
+    "f_sw": 20000.0
+   },
+   "metrics": {
+    "conduction_loss": {
+     "unit": "W",
+     "value": 131.18219006699212
+    },
+    "gate_edges": {
+     "unit": "-",
+     "value": 1200
+    },
+    "gate_edges_expected": {
+     "unit": "-",
+     "value": 1200
+    },
+    "inverter_loss": {
+     "unit": "W",
+     "value": 206.4582967757644
+    },
+    "mean_torque": {
+     "unit": "N m",
+     "value": 32.001029709311894
+    },
+    "peak_current": {
+     "unit": "A",
+     "value": 67.98193302824006
+    },
+    "repeat_time_s": {
+     "unit": "s",
+     "value": 20.561173976
+    },
+    "solver_steps": {
+     "unit": "-",
+     "value": 73656
+    },
+    "switching_loss": {
+     "unit": "W",
+     "value": 75.27610670877226
+    },
+    "torque_ripple": {
+     "unit": "N m",
+     "value": 2.167631793084766
+    },
+    "torque_ripple_percent": {
+     "unit": "%",
+     "value": 6.773631388661261
+    },
+    "wait_time_s": {
+     "unit": "s",
+     "value": 25.245734627
+    }
+   },
+   "model": "SwitchingMotorDrive",
+   "model_hash": "c24de19ae2c0039e657deed96315041acc9cbfcd143933366a601e15bdee4ac0",
+   "csv": "switching_20k.csv"
+  },
+  {
+   "id": "loop_10k",
+   "inputs": {
+    "f_sw": 10000.0
+   },
+   "metrics": {
+    "final_difference": {
+     "unit": "A",
+     "value": 7.109467276222858e-06
+    },
+    "peak_i_q_continuous": {
+     "unit": "A",
+     "value": 67.4231306544239
+    },
+    "peak_i_q_sampled": {
+     "unit": "A",
+     "value": 67.88773371361765
+    },
+    "step_rms_difference": {
+     "unit": "A",
+     "value": 2.621263418994174
+    }
+   },
+   "model": "CurrentLoop",
+   "model_hash": "c24de19ae2c0039e657deed96315041acc9cbfcd143933366a601e15bdee4ac0",
+   "csv": "loop_10k.csv"
+  },
+  {
+   "id": "margins",
+   "inputs": {
+    "f_sw": [
+     10000.0,
+     12000.0,
+     16000.0,
+     20000.0
+    ]
+   },
+   "metrics": {
+    "gain_margin_10k": {
+     "unit": "dB",
+     "value": 9.853997762628751
+    },
+    "gain_margin_12k": {
+     "unit": "dB",
+     "value": 11.293461426680869
+    },
+    "gain_margin_16k": {
+     "unit": "dB",
+     "value": 13.638884538528888
+    },
+    "gain_margin_20k": {
+     "unit": "dB",
+     "value": 15.495381069997908
+    },
+    "phase_margin_10k": {
+     "unit": "deg",
+     "value": 53.37414540302413
+    },
+    "phase_margin_12k": {
+     "unit": "deg",
+     "value": 58.28841915142135
+    },
+    "phase_margin_16k": {
+     "unit": "deg",
+     "value": 64.57182609732945
+    },
+    "phase_margin_20k": {
+     "unit": "deg",
+     "value": 68.41337390420671
+    }
+   },
+   "model": "CurrentLoop",
+   "model_hash": "c24de19ae2c0039e657deed96315041acc9cbfcd143933366a601e15bdee4ac0",
+   "csv": "frequency.csv"
+  },
+  {
+   "id": "comparison",
+   "model": "SwitchingMotorDrive",
+   "model_hash": "c24de19ae2c0039e657deed96315041acc9cbfcd143933366a601e15bdee4ac0",
+   "csv": "switching_10k.csv",
+   "inputs": {
+    "f_sw": 10000.0
+   },
+   "metrics": {
+    "mean_torque_difference_percent": {
+     "value": 0.01656662502045325,
+     "unit": "%"
+    },
+    "step_peak_difference": {
+     "value": 0.4646030591937489,
+     "unit": "A"
+    }
+   }
+  },
+  {
+   "id": "reference_10k",
+   "kind": "reference",
+   "source": "scripts/reference.py",
+   "inputs": {
+    "f_sw": 10000.0
+   },
+   "metrics": {
+    "torque_ripple": {
+     "value": 4.200036659360649,
+     "unit": "N m"
+    },
+    "mean_torque": {
+     "value": 32.004016991009784,
+     "unit": "N m"
+    },
+    "ripple_difference_percent": {
+     "value": 0.12881204127915824,
+     "unit": "%"
+    }
+   },
+   "csv": "frequency.csv"
+  },
+  {
+   "id": "reference_12k",
+   "kind": "reference",
+   "source": "scripts/reference.py",
+   "inputs": {
+    "f_sw": 12000.0
+   },
+   "metrics": {
+    "torque_ripple": {
+     "value": 3.4711597355953714,
+     "unit": "N m"
+    },
+    "mean_torque": {
+     "value": 32.003089685020534,
+     "unit": "N m"
+    },
+    "ripple_difference_percent": {
+     "value": 0.04917464724204512,
+     "unit": "%"
+    }
+   },
+   "csv": "frequency.csv"
+  },
+  {
+   "id": "reference_16k",
+   "kind": "reference",
+   "source": "scripts/reference.py",
+   "inputs": {
+    "f_sw": 16000.0
+   },
+   "metrics": {
+    "torque_ripple": {
+     "value": 2.6734888802318473,
+     "unit": "N m"
+    },
+    "mean_torque": {
+     "value": 32.00160392369239,
+     "unit": "N m"
+    },
+    "ripple_difference_percent": {
+     "value": 0.28336446833089335,
+     "unit": "%"
+    }
+   },
+   "csv": "frequency.csv"
+  },
+  {
+   "id": "reference_20k",
+   "kind": "reference",
+   "source": "scripts/reference.py",
+   "inputs": {
+    "f_sw": 20000.0
+   },
+   "metrics": {
+    "torque_ripple": {
+     "value": 2.1792401050315675,
+     "unit": "N m"
+    },
+    "mean_torque": {
+     "value": 32.00086198547311,
+     "unit": "N m"
+    },
+    "ripple_difference_percent": {
+     "value": 0.5326770519686885,
+     "unit": "%"
+    }
+   },
+   "csv": "frequency.csv"
+  },
+  {
+   "id": "frequency",
+   "model": "SwitchingMotorDrive",
+   "model_hash": "c24de19ae2c0039e657deed96315041acc9cbfcd143933366a601e15bdee4ac0",
+   "csv": "frequency.csv",
+   "inputs": {
+    "f_sw": [
+     10000.0,
+     12000.0,
+     16000.0,
+     20000.0
+    ]
+   },
+   "metrics": {
+    "worst_ripple_difference_percent": {
+     "value": 0.5326770519686885,
+     "unit": "%"
+    },
+    "e_sw_low": {
+     "value": 27.426156695078465,
+     "unit": "uJ/A"
+    },
+    "e_sw_high": {
+     "value": 34.35792018310835,
+     "unit": "uJ/A"
+    }
+   }
+  },
+  {
+   "id": "averaged_10k_close",
+   "inputs": {
+    "f_sw": 10000.0
+   },
+   "metrics": {
+    "conduction_loss": {
+     "unit": "W",
+     "value": 129.9066287742553
+    },
+    "inverter_loss": {
+     "unit": "W",
+     "value": 167.60993708809548
+    },
+    "mean_torque": {
+     "unit": "N m",
+     "value": 31.99869689732053
+    },
+    "peak_current": {
+     "unit": "A",
+     "value": 67.89844639361621
+    },
+    "repeat_time_s": {
+     "unit": "s",
+     "value": 21.961912714
+    },
+    "solver_steps": {
+     "unit": "-",
+     "value": 2951
+    },
+    "switching_loss": {
+     "unit": "W",
+     "value": 37.70330831384015
+    },
+    "torque_ripple": {
+     "unit": "N m",
+     "value": 0.007166956884972819
+    },
+    "torque_ripple_percent": {
+     "unit": "%",
+     "value": 0.02239765234181445
+    },
+    "wait_time_s": {
+     "unit": "s",
+     "value": 76.191026623
+    }
+   },
+   "model": "MotorDrive",
+   "model_hash": "c24de19ae2c0039e657deed96315041acc9cbfcd143933366a601e15bdee4ac0",
+   "csv": "averaged_10k_close.csv"
+  },
+  {
+   "id": "switching_10k_close",
+   "inputs": {
+    "f_sw": 10000.0
+   },
+   "metrics": {
+    "conduction_loss": {
+     "unit": "W",
+     "value": 130.84569201359534
+    },
+    "gate_edges": {
+     "unit": "-",
+     "value": 600
+    },
+    "gate_edges_expected": {
+     "unit": "-",
+     "value": 600
+    },
+    "inverter_loss": {
+     "unit": "W",
+     "value": 168.55616719425842
+    },
+    "mean_torque": {
+     "unit": "N m",
+     "value": 32.003998001446945
+    },
+    "peak_current": {
+     "unit": "A",
+     "value": 70.08101141354285
+    },
+    "repeat_time_s": {
+     "unit": "s",
+     "value": 17.312058773
+    },
+    "solver_steps": {
+     "unit": "-",
+     "value": 39365
+    },
+    "switching_loss": {
+     "unit": "W",
+     "value": 37.710475180663124
+    },
+    "torque_ripple": {
+     "unit": "N m",
+     "value": 4.194626506405253
+    },
+    "torque_ripple_percent": {
+     "unit": "%",
+     "value": 13.106570329793199
+    },
+    "wait_time_s": {
+     "unit": "s",
+     "value": 23.595495182
+    }
+   },
+   "model": "SwitchingMotorDrive",
+   "model_hash": "c24de19ae2c0039e657deed96315041acc9cbfcd143933366a601e15bdee4ac0",
+   "csv": "switching_10k_close.csv"
+  },
+  {
+   "id": "switching_12k_close",
+   "inputs": {
+    "f_sw": 12000.0
+   },
+   "metrics": {
+    "conduction_loss": {
+     "unit": "W",
+     "value": 130.8587816868604
+    },
+    "gate_edges": {
+     "unit": "-",
+     "value": 720
+    },
+    "gate_edges_expected": {
+     "unit": "-",
+     "value": 720
+    },
+    "inverter_loss": {
+     "unit": "W",
+     "value": 176.0918330393137
+    },
+    "mean_torque": {
+     "unit": "N m",
+     "value": 32.003021017923736
+    },
+    "peak_current": {
+     "unit": "A",
+     "value": 69.2162295998745
+    },
+    "repeat_time_s": {
+     "unit": "s",
+     "value": 20.904601393
+    },
+    "solver_steps": {
+     "unit": "-",
+     "value": 46765
+    },
+    "switching_loss": {
+     "unit": "W",
+     "value": 45.233051352453344
+    },
+    "torque_ripple": {
+     "unit": "N m",
+     "value": 3.4694528050401843
+    },
+    "torque_ripple_percent": {
+     "unit": "%",
+     "value": 10.841016549959672
+    },
+    "wait_time_s": {
+     "unit": "s",
+     "value": 22.904921069
+    }
+   },
+   "model": "SwitchingMotorDrive",
+   "model_hash": "c24de19ae2c0039e657deed96315041acc9cbfcd143933366a601e15bdee4ac0",
+   "csv": "switching_12k_close.csv"
+  },
+  {
+   "id": "switching_16k_close",
+   "inputs": {
+    "f_sw": 16000.0
+   },
+   "metrics": {
+    "conduction_loss": {
+     "unit": "W",
+     "value": 130.99080650331376
+    },
+    "gate_edges": {
+     "unit": "-",
+     "value": 960
+    },
+    "gate_edges_expected": {
+     "unit": "-",
+     "value": 960
+    },
+    "inverter_loss": {
+     "unit": "W",
+     "value": 191.24695105068986
+    },
+    "mean_torque": {
+     "unit": "N m",
+     "value": 32.001616521828055
+    },
+    "peak_current": {
+     "unit": "A",
+     "value": 68.45776085050636
+    },
+    "repeat_time_s": {
+     "unit": "s",
+     "value": 17.348919424
+    },
+    "solver_steps": {
+     "unit": "-",
+     "value": 60639
+    },
+    "switching_loss": {
+     "unit": "W",
+     "value": 60.25614454737605
+    },
+    "torque_ripple": {
+     "unit": "N m",
+     "value": 2.665913162680493
+    },
+    "torque_ripple_percent": {
+     "unit": "%",
+     "value": 8.330557804359959
+    },
+    "wait_time_s": {
+     "unit": "s",
+     "value": 22.837139979
+    }
+   },
+   "model": "SwitchingMotorDrive",
+   "model_hash": "c24de19ae2c0039e657deed96315041acc9cbfcd143933366a601e15bdee4ac0",
+   "csv": "switching_16k_close.csv"
+  },
+  {
+   "id": "switching_20k_close",
+   "inputs": {
+    "f_sw": 20000.0
+   },
+   "metrics": {
+    "conduction_loss": {
+     "unit": "W",
+     "value": 131.18219006699212
+    },
+    "gate_edges": {
+     "unit": "-",
+     "value": 1200
+    },
+    "gate_edges_expected": {
+     "unit": "-",
+     "value": 1200
+    },
+    "inverter_loss": {
+     "unit": "W",
+     "value": 206.4582967757644
+    },
+    "mean_torque": {
+     "unit": "N m",
+     "value": 32.001029709311894
+    },
+    "peak_current": {
+     "unit": "A",
+     "value": 67.98193302824006
+    },
+    "repeat_time_s": {
+     "unit": "s",
+     "value": 20.561173976
+    },
+    "solver_steps": {
+     "unit": "-",
+     "value": 73656
+    },
+    "switching_loss": {
+     "unit": "W",
+     "value": 75.27610670877226
+    },
+    "torque_ripple": {
+     "unit": "N m",
+     "value": 2.167631793084766
+    },
+    "torque_ripple_percent": {
+     "unit": "%",
+     "value": 6.773631388661261
+    },
+    "wait_time_s": {
+     "unit": "s",
+     "value": 25.245734627
+    }
+   },
+   "model": "SwitchingMotorDrive",
+   "model_hash": "c24de19ae2c0039e657deed96315041acc9cbfcd143933366a601e15bdee4ac0",
+   "csv": "switching_20k_close.csv"
+  }
+ ],
+ "models": [
+  {
+   "id": "MotorDrive",
+   "component": "InverterMotorDrive.MotorDrive",
+   "library": "InverterMotorDrive",
+   "screenshots": [
+    "media/diagrams/MotorDrive.png",
+    "media/diagrams/SwitchingBridge.png",
+    "media/diagrams/FieldOrientedController.png"
+   ]
+  },
+  {
+   "id": "SwitchingMotorDrive",
+   "component": "InverterMotorDrive.SwitchingMotorDrive",
+   "library": "InverterMotorDrive",
+   "screenshots": [
+    "media/diagrams/SwitchingMotorDrive.png",
+    "media/diagrams/SwitchingBridge.png"
+   ]
+  },
+  {
+   "id": "CurrentLoop",
+   "component": "InverterMotorDrive.CurrentLoop",
+   "library": "InverterMotorDrive",
+   "screenshots": [
+    "media/diagrams/CurrentLoop.png"
+   ]
+  }
+ ]
+}

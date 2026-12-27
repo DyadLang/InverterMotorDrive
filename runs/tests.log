@@ -1,0 +1,10 @@
+Test Summary:                                  | Pass  Total     Time
+Swap the averaged bridge for the switching one |   12     12  1m59.4s
+Test Summary:                                          | Pass  Total     Time
+Only 16 kHz meets the ripple limit and the loss budget |   12     12  2m01.8s
+Test Summary:                                    | Pass  Total     Time
+The ripple doesn't depend on the solver settings |    8      8  2m00.7s
+Test Summary:                      | Pass  Total   Time
+Phase margin of both current loops |    8      8  47.1s
+Test Summary:                                                        | Pass  Total     Time
+The sampled controller and the margin model agree on the torque step |    6      6  1m55.6s
