@@ -1,0 +1,33 @@
+{
+ "component": "InverterMotorDrive.IGBTMotorDrive",
+ "id": "igbt_5k",
+ "inputs": {
+  "f_sw": 5000.0
+ },
+ "metrics": {
+  "conduction_loss": {
+   "unit": "W",
+   "value": 185.26957108503922
+  },
+  "inverter_loss": {
+   "unit": "W",
+   "value": 207.3274643588645
+  },
+  "mean_torque": {
+   "unit": "N m",
+   "value": 32.01325853170137
+  },
+  "switching_loss": {
+   "unit": "W",
+   "value": 22.057893273825293
+  },
+  "torque_ripple": {
+   "unit": "N m",
+   "value": 8.573243999392666
+  },
+  "torque_ripple_percent": {
+   "unit": "%",
+   "value": 26.780291643548086
+  }
+ }
+}

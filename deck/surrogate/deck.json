@@ -464,7 +464,7 @@
   },
   {
    "type": "proof",
-   "eyebrow": "Verification",
+   "eyebrow": "Surrogate accuracy",
    "title": "Comparison with switching simulations",
    "metrics": [
     {
@@ -479,7 +479,7 @@
     }
    ],
    "reference": "Eight switching simulations that the fit did not use. The figure shows the worst run.",
-   "limits": "Peak current error {{surrogate.peak_error_percent|0}} % at the start, {{surrogate.peak_after_start_percent|0}} % after 5 ms. No switching ripple. One drive design at 16 kHz, 400 V and 25 °C.",
+   "limits": "No measured drive data. Peak current error {{surrogate.peak_error_percent|0}} % at the start, {{surrogate.peak_after_start_percent|0}} % after 5 ms. One drive design at 16 kHz, 400 V and 25 °C, without ripple.",
    "chart": {
     "xlabel": "Time (ms)",
     "ylabel": "Inverter loss, mean of each switching period (W)",

@@ -1,0 +1,38 @@
+{
+ "component": "InverterMotorDrive.IGBTMotorDrive",
+ "id": "hot_igbt_16k",
+ "inputs": {
+  "bridge₊E_sw": 5.5333333333333334e-5,
+  "bridge₊R_f": 0.0127,
+  "bridge₊R_on": 0.0169,
+  "bridge₊V_f": 0.75,
+  "bridge₊V_on": 1.015,
+  "f_sw": 16000.0
+ },
+ "metrics": {
+  "conduction_loss": {
+   "unit": "W",
+   "value": 219.9938703943973
+  },
+  "inverter_loss": {
+   "unit": "W",
+   "value": 331.08025943701546
+  },
+  "mean_torque": {
+   "unit": "N m",
+   "value": 32.001629563164954
+  },
+  "switching_loss": {
+   "unit": "W",
+   "value": 111.0863890426182
+  },
+  "torque_ripple": {
+   "unit": "N m",
+   "value": 2.7084705946634458
+  },
+  "torque_ripple_percent": {
+   "unit": "%",
+   "value": 8.463539612310852
+  }
+ }
+}

@@ -1,4 +1,5 @@
-8b4bcb32ad07b961910c20e70dd30bcbc96f3da3680cab322e96570f9298aeb2
+f7bd5868b29260b47a74b1eddfd0623f0db25b0cdda0805fdd1ecf193fcd2f77
+relocked: Three criteria that compared the model with separate Python calculations were removed at the owner's request: only published data count as validation.
 relocked: Two surrogate criteria were added: 2 % and 100 times come from issue 61, written before any model. The buck energy criterion now compares the heat of each part with the net input power, relative to the loss. The old one could not fail.
 relocked: Four criteria for the buck converter were added. The 5 % and 1 % limits come from issue 61, written before any model. The energy and Python limits were added after a first run.
 relocked: Wording only: 'exceeds' in place of 'passes' in one criterion.

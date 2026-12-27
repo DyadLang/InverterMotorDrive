@@ -28,7 +28,10 @@
   "175 °C": "condition of the datasheet values",
   "16e3": "input of the run",
   "650 V": "rating, both datasheets",
-  "20 ms": "start of the last electrical period, dyad/analyses.dyad"
+  "20 ms": "start of the last electrical period, dyad/analyses.dyad",
+  "19 mΩ": "typical on-resistance, datasheet",
+  "1.60 V": "typical saturation voltage, datasheet",
+  "75 A": "condition of the datasheet value"
  },
  "slides": [
   {
@@ -131,8 +134,7 @@
       "igbt_20k_close",
       "frequency",
       "hot_sic_16k",
-      "hot_igbt_16k",
-      "loss_check"
+      "hot_igbt_16k"
      ]
     },
     {
@@ -520,20 +522,22 @@
   },
   {
    "type": "proof",
-   "eyebrow": "Verification",
-   "title": "Independent calculation of loss and ripple",
+   "eyebrow": "Data and limits",
+   "title": "Source of the device data and limits of the analysis",
    "metrics": [
     {
-     "value": "{{frequency.worst_loss_difference_percent|2}} %",
-     "label": "Maximum difference in loss, two devices, 10 to 20 kHz"
+     "value": "19 mΩ",
+     "unit": "",
+     "label": "SiC MOSFET on-resistance, datasheet"
     },
     {
-     "value": "{{frequency.worst_ripple_difference_percent|2}} %",
-     "label": "Maximum difference in ripple"
+     "value": "1.60 V",
+     "unit": "",
+     "label": "IGBT voltage at 75 A, datasheet"
     }
    ],
-   "reference": "A Python program that uses no Dyad code.",
-   "limits": "Typical datasheet values at 25 °C, with fast switching edges. Slower edges increase the loss. With 175 °C conduction data, SiC has {{hot_sic_16k.inverter_loss|0}} W at 16 kHz in Python. No hardware test data.",
+   "reference": "Public datasheets of the two devices, with typical values at 25 °C. The motor data are example values.",
+   "limits": "No measured data for this drive. With 175 °C conduction data, the SiC loss at 16 kHz is {{hot_sic_16k.inverter_loss|0}} W. Slower switching edges increase the loss.",
    "chart": {
     "xlabel": "Switching frequency (kHz)",
     "ylabel": "Inverter loss (W)",
@@ -548,20 +552,13 @@
       "run": "frequency",
       "x": "f_khz",
       "y": "igbt_loss_w",
-      "label": "IGBT, Dyad"
+      "label": "IGBT"
      },
      {
       "run": "frequency",
       "x": "f_khz",
       "y": "sic_loss_w",
-      "label": "SiC, Dyad"
-     },
-     {
-      "run": "loss_check",
-      "x": "f_khz",
-      "y": "inverter_loss_w",
-      "label": "Python check",
-      "points_only": true
+      "label": "SiC MOSFET"
      }
     ]
    }

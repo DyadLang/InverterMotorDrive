@@ -103,16 +103,15 @@
      "say": "Gate charge and reverse recovery, for comparison with the datasheet.",
      "runs": [
       "gate_charge",
-      "recovery"
+      "recovery",
+      "datasheet_gate"
      ]
     },
     {
      "name": "Soft start and load step",
      "say": "Output voltage during the start and during a load step from 5 A to 10 A.",
      "runs": [
-      "buck",
-      "buck_step",
-      "buck_reference"
+      "buck"
      ]
     },
     {
@@ -590,39 +589,39 @@
   {
    "type": "proof",
    "eyebrow": "Verification",
-   "title": "Comparison with datasheet and Python results",
+   "title": "Comparison with the MOSFET datasheet",
    "metrics": [
+    {
+     "value": "{{gate_charge.total|0}}",
+     "unit": "nC",
+     "label": "Gate charge (datasheet: 40 nC)"
+    },
     {
      "value": "{{recovery.charge|0}}",
      "unit": "nC",
      "label": "Recovery charge (datasheet: 196 nC)"
-    },
-    {
-     "value": "{{buck_reference.dip_difference_percent|0}}",
-     "unit": "%",
-     "label": "Difference in voltage dip from Python"
     }
    ],
-   "reference": "Typical datasheet values at 25 °C, and an averaged Python model.",
-   "limits": "No circuit inductance, ringing, core loss or temperature effect. The diode data come from a fit at 1000 A/µs, and the converter exceeds 20,000 A/µs.",
+   "reference": "Public datasheet of the MOSFET, with typical values at 25 °C.",
+   "limits": "The diode parameters come from a fit to this recovery test. The converter exceeds 20,000 A/µs. No circuit inductance, core loss or measured converter data.",
    "chart": {
-    "xlabel": "Time (ms)",
-    "ylabel": "Output voltage (V)",
-    "ymin": 11.5,
-    "ymax": 12.3,
+    "xlabel": "Gate charge (nC)",
+    "ylabel": "Gate voltage (V)",
+    "ymin": 0,
+    "ymax": 14,
     "series": [
      {
-      "run": "buck_step",
-      "x": "t_ms",
-      "y": "v_out",
-      "label": "Dyad, switching model"
+      "run": "gate_charge",
+      "x": "charge_nC",
+      "y": "gate_voltage",
+      "label": "Dyad"
      },
      {
-      "run": "buck_reference",
-      "x": "t_ms",
-      "y": "v_out",
-      "label": "Python, averaged model",
-      "muted": true
+      "run": "datasheet_gate",
+      "x": "charge_nC",
+      "y": "gate_voltage",
+      "label": "Datasheet",
+      "points_only": true
      }
     ]
    }

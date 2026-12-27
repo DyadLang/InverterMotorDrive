@@ -47,7 +47,7 @@ function buck(sol)
     V_ref = sol.prob.ps[m.controller.V_ref]
     v(t) = sol(t, idxs = m.filter.v_out).u
     after, tail = v(range(1.5e-3, 2e-3; length = 500_001)), v(range(1.9e-3, 2e-3; length = 100_001))
-    # Mean over one switching period of 5000 points, for the comparison with the averaged Python model
+    # Mean over one switching period of 5000 points
     total = cumsum(after)
     means = (total[5001:end] .- total[1:end-5000]) ./ 5000
     return (; lowest = minimum(after), highest = maximum(after), lowest_mean = minimum(means),

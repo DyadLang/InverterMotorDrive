@@ -32,15 +32,14 @@ controller, the torque step and the data in `DriveData`.
 | 20 kHz | 6.8 % | 6.9 % | 143 W | 271 W | 68° |
 
 **The device decides.** The SiC MOSFET meets all three limits at 16 and 20 kHz. The IGBT exceeds the loss
-budget at every frequency. Its conduction loss alone is 184 W, so a lower frequency doesn't help: in the
-Python check it still loses 207 W at 5 kHz, where the ripple is 27 %.
+budget at every frequency. Its conduction loss alone is 184 W, so a lower frequency doesn't help:
+it still loses 207 W at 5 kHz, where the ripple is 27 %.
 
-**The ripple sets the lowest frequency.** By the Python check, the SiC drive meets the ripple limit from about
-13.25 kHz. The bandwidth stays at 500 Hz, so the margin only grows with frequency. You could spend it on
+**The ripple sets the lowest frequency.** The SiC drive meets the ripple limit at 13.2 kHz, with 9.9 %. The bandwidth stays at 500 Hz, so the margin only grows with frequency. You could spend it on
 a faster loop.
 
-**A hot device loses more.** With the datasheet values for 175 °C, the Python check gives 171 W for SiC and
-331 W for the IGBT at 16 kHz. The answer stays the same. The SiC datasheet gives the switching energy at
+**A hot device loses more.** With the datasheet values for 175 °C, the loss at 16 kHz is 171 W for SiC and
+331 W for the IGBT. The answer stays the same. The SiC datasheet gives the switching energy at
 25 °C only, so that value is unchanged.
 
 ## The two devices
@@ -62,8 +61,6 @@ The points at 40 A and 20 A are read from the curves in the datasheet. To use an
 
 - **Ripple** is the highest minus the lowest torque over the last electrical period, as a share of
   the mean torque, which is the rated torque of this example. The averaged bridge shows 0.02 % at 10 kHz.
-- **Python check** is `scripts/reference.py`, which shares no code with the Dyad model and
-  calculates each gate edge exactly. It agrees within 0.6 % on the ripple and 0.04 % on the loss.
 - **Loss** is conduction plus an estimate of the switching loss.
 - **Phase margin** comes from `CurrentLoop`. A clocked controller can't be linearized directly, so
   this model uses the continuous form of the same controller, with a delay of 1.5 samples. It
@@ -125,7 +122,7 @@ all six settings, and the loss at 10 A changes:
 At 0 and 5 ns both MOSFETs conduct at the same time. Above 10 ns the body diode conducts for longer. The gate drivers here
 have no timing error. A real one does, so 20 ns is the safer choice.
 
-**Checks.** The MOSFET is fitted to the datasheet curves, and these results are compared with its tables:
+**Comparison with data.** The MOSFET is fitted to the datasheet curves, and these results are compared with its tables:
 
 | | Model | Datasheet, typical |
 |---|---|---|
@@ -137,8 +134,7 @@ have no timing error. A real one does, so 20 ns is the safer choice.
 
 The two diode time constants were chosen with the recovery test at 1000 A/µs, so those two rows show the fit. At
 100 A/µs the model gives about 120 nC and the datasheet 66 nC. The datasheet doesn't give the test voltage; 50 V is
-assumed here. `scripts/buck_reference.py` is an averaged converter in plain Python. Its voltage dip is 0.30 V, and the
-Dyad model, averaged over each switching period, gives 0.31 V. It also gives the loop's phase margin, 53° at 20 kHz.
+assumed here. There is no measured converter to compare with.
 
 **Limits.** No package or board inductance, so there is no ringing and the voltage never passes 48 V. A real circuit
 needs a voltage margin. In the converter the current slope reaches more than 20,000 A/µs, far above the 1000 A/µs of
@@ -238,12 +234,12 @@ tighter settings, which is the check on the solver. It also counts the gate edge
   below 200 W until the switching energy is 8.7 times higher, or 4.7 times with the on-resistance at 175 °C.
 - The estimate is reported only. It isn't drawn from the DC supply.
 - Saturation is not included. It lowers the inductance and raises the ripple, so use the inductance
-  at rated current. In the Python check, 16 kHz stays below 10 % with a q-axis inductance 20 %
-  lower (9.7 %) but not 30 % lower (10.9 %).
+  at rated current. 16 kHz stays below 10 % with a q-axis inductance 20 %
+  lower (9.7 %) but not 30 % lower (10.8 %).
 - Also not included: sloped switching edges and device capacitance as circuits (the datasheet energy covers their loss),
   EMC, sensor errors and the iron loss that the ripple causes.
-- The results are for 32 N·m at 3000 rpm. `scripts/reference.py`, run at 1500, 3000, 4500 and
-  5500 rpm, gave the highest ripple at 3000 rpm. The ripple in N·m falls little at part load, so it's a
+- The results are for 32 N·m at 3000 rpm. Runs at 1500, 3000, 4500 and
+  5500 rpm gave the highest ripple at 3000 rpm. `scripts/save_variants.jl` saves these runs. The ripple in N·m falls little at part load, so it's a
   larger share of a smaller torque. Read the limit as 10 % of rated torque.
 - The ripple is torque in the air gap at the switching frequency and above. The inertia of a real
   shaft filters most of it. It matters for peak current, extra motor loss and noise.

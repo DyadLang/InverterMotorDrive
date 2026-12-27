@@ -20,10 +20,10 @@ end
 "Edges of all six gates in the last electrical period."
 gate_edges(s) = sum(count(!iszero, diff(s.at(g))) for leg in (s.m.bridge.leg_a, s.m.bridge.leg_b, s.m.bridge.leg_c) for g in (leg.g_up, leg.g_low))
 
-# Torque ripple and inverter loss from scripts/reference.py, which shares no code with the Dyad model
+# Regression values of the torque ripple and the inverter loss. They detect a change of the model and validate nothing
 const SIC = Dict(10e3 => (4.202, 133.4), 12e3 => (3.475, 135.2), 16e3 => (2.678, 138.9), 20e3 => (2.184, 142.7))
 const IGBT = Dict(10e3 => (4.254, 227.9), 12e3 => (3.557, 236.5), 16e3 => (2.731, 253.9), 20e3 => (2.226, 271.2))
-# Phase margin of the q-axis loop from the same script, with an exact delay
+# Regression values of the phase margin of the q-axis loop
 const REFERENCE_MARGIN = Dict(10e3 => 53.32, 12e3 => 58.24, 16e3 => 64.52, 20e3 => 68.37)
 
 if GROUP in ("All", "Swap")
@@ -147,7 +147,7 @@ if GROUP in ("All", "Buck")
         @test r.step_error < 0.05
         @test r.final_error < 0.01
         @test r.highest_start < 12 * 1.01
-        # Averaged model and hand formulas of scripts/buck_reference.py, which shares no code with Dyad
+        # Regression values of the voltage dip and the ripple
         @test 12 - r.lowest_mean ≈ 0.296 rtol = 0.10
         @test r.ripple ≈ 0.0341 rtol = 0.05
         for p in (r.light, r.full)

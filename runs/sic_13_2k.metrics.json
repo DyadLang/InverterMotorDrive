@@ -1,0 +1,33 @@
+{
+ "component": "InverterMotorDrive.SwitchingMotorDrive",
+ "id": "sic_13_2k",
+ "inputs": {
+  "f_sw": 13200.0
+ },
+ "metrics": {
+  "conduction_loss": {
+   "unit": "W",
+   "value": 129.7861746497686
+  },
+  "inverter_loss": {
+   "unit": "W",
+   "value": 136.30131064661623
+  },
+  "mean_torque": {
+   "unit": "N m",
+   "value": 32.002152398891845
+  },
+  "switching_loss": {
+   "unit": "W",
+   "value": 6.515135996847634
+  },
+  "torque_ripple": {
+   "unit": "N m",
+   "value": 3.1687260855198076
+  },
+  "torque_ripple_percent": {
+   "unit": "%",
+   "value": 9.90160301101976
+  }
+ }
+}

@@ -1,0 +1,34 @@
+{
+ "component": "InverterMotorDrive.SwitchingMotorDrive",
+ "id": "speed_4500",
+ "inputs": {
+  "f_sw": 16000.0,
+  "w_bench": 471.23889803846896
+ },
+ "metrics": {
+  "conduction_loss": {
+   "unit": "W",
+   "value": 131.16057351623115
+  },
+  "inverter_loss": {
+   "unit": "W",
+   "value": 139.0682974987244
+  },
+  "mean_torque": {
+   "unit": "N m",
+   "value": 32.00054169538655
+  },
+  "switching_loss": {
+   "unit": "W",
+   "value": 7.90772398249327
+  },
+  "torque_ripple": {
+   "unit": "N m",
+   "value": 2.619926265363297
+  },
+  "torque_ripple_percent": {
+   "unit": "%",
+   "value": 8.187130987663892
+  }
+ }
+}

@@ -20,3 +20,6 @@ talk-track.md
 /ideas.md
 /clock.json
 /diagram-report.json
+
+# Internal calculation checks stay local
+/checks/

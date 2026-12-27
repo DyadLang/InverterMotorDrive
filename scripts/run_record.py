@@ -13,9 +13,6 @@ hashes = json.loads(pathlib.Path(sys.argv[1]).read_text())
 if not all(re.fullmatch("[0-9a-f]{16,64}", h) for h in hashes.values()):
     sys.exit("The first argument must be a file with one hash per model")
 
-sys.path.insert(0, str(HERE))
-import buck_reference
-import reference
 
 load = lambda n: json.loads((RUNS / f"{n}.metrics.json").read_text())
 value = lambda r, k: r["metrics"][k]["value"]
@@ -24,8 +21,9 @@ MODELS = {"sic": "SwitchingMotorDrive", "igbt": "IGBTMotorDrive"}
 CASES = [f"{d}_{k}k" for d in DEVICES for k in FREQUENCIES]
 DEAD_TIME = [f"buck_dead_{n}ns" for n in (0, 5, 10, 20, 40, 100)]
 PROFILES = [f"surrogate_check_{k}" for k in range(1, 9)] + ["profile_switching", "profile_surrogate"]
+VARIANTS = ["hot_sic_16k", "hot_igbt_16k", "igbt_5k", "sic_13_2k", "sic_13_4k", "low_Lq_20", "low_Lq_30", "speed_1500", "speed_4500", "speed_5500"]
 runs = []
-for n in ["averaged_10k"] + CASES + ["loop_10k", "margins", "buck", "recovery", "gate_charge", "surrogate"] + DEAD_TIME + PROFILES:
+for n in ["averaged_10k"] + CASES + ["loop_10k", "margins", "buck", "recovery", "gate_charge", "surrogate"] + DEAD_TIME + PROFILES + VARIANTS:
     r = load(n)
     r["model"] = r.pop("component").split(".")[-1]
     r["model_hash"] = hashes[r["model"]]
@@ -40,57 +38,21 @@ difference = 100 * abs(value(switching, "mean_torque") / value(averaged, "mean_t
 runs.append({"id": "comparison", "model": "SwitchingMotorDrive", "model_hash": hashes["SwitchingMotorDrive"], "csv": "sic_10k.csv",
              "inputs": {"f_sw": 10e3}, "metrics": {"mean_torque_difference_percent": {"value": difference, "unit": "%"},
              "step_peak_difference": {"value": abs(value(by_id["loop_10k"], "peak_i_q_sampled") - value(by_id["loop_10k"], "peak_i_q_continuous")), "unit": "A"}}})
-for d in DEVICES:
-    for k in FREQUENCIES:
-        ref, run = reference.simulate(k * 1e3, d), by_id[f"{d}_{k}k"]
-        percent = lambda name: {"value": 100 * abs(value(run, name) / ref[name] - 1), "unit": "%"}
-        runs.append({"id": f"reference_{d}_{k}k", "kind": "reference", "source": "scripts/reference.py", "inputs": {"f_sw": k * 1e3}, "metrics": {
-            "torque_ripple": {"value": ref["torque_ripple"], "unit": "N m"}, "mean_torque": {"value": ref["mean_torque"], "unit": "N m"},
-            "inverter_loss": {"value": ref["inverter_loss"], "unit": "W"},
-            "ripple_difference_percent": percent("torque_ripple"), "loss_difference_percent": percent("inverter_loss")}})
-        # Datasheet values for a hot device. A check in Python only, not a Dyad run
-        hot = reference.simulate(k * 1e3, d + "_hot")
-        runs.append({"id": f"hot_{d}_{k}k", "kind": "reference", "source": "scripts/reference.py --hot", "inputs": {"f_sw": k * 1e3},
-                     "metrics": {"inverter_loss": {"value": hot["inverter_loss"], "unit": "W"}}})
 by_id = {r["id"]: r for r in runs}
 
 # One table for the device and frequency decision. It also holds the runs that have no curve of their own
 with open(RUNS / "frequency.csv", "w") as f:
-    print("f_khz,sic_ripple_percent,igbt_ripple_percent,sic_loss_w,igbt_loss_w,sic_loss_python_w,igbt_loss_python_w,phase_margin_deg", file=f)
+    print("f_khz,sic_ripple_percent,igbt_ripple_percent,sic_loss_w,igbt_loss_w,phase_margin_deg", file=f)
     for k in FREQUENCIES:
         row = [k] + [value(by_id[f"{d}_{k}k"], m) for m in ("torque_ripple_percent", "inverter_loss") for d in DEVICES]
-        row += [value(by_id[f"reference_{d}_{k}k"], "inverter_loss") for d in DEVICES] + [value(by_id["margins"], f"phase_margin_{k}k")]
+        row += [value(by_id["margins"], f"phase_margin_{k}k")]
         print(*(round(v, 4) for v in row), sep=",", file=f)
-# The Python loss of both devices in one list, for the chart in the deck
-with open(RUNS / "loss_check.csv", "w") as f:
-    print("f_khz,inverter_loss_w", file=f)
-    for n in CASES:
-        print(n.split("_")[1][:-1], round(value(by_id[f"reference_{n}"], "inverter_loss"), 4), sep=",", file=f)
-runs.append({"id": "loss_check", "kind": "reference", "source": "scripts/reference.py", "csv": "loss_check.csv", "inputs": {}, "metrics": {}})
-curve = []
-low, _ = buck_reference.load_step(curve=curve)
-# The load step at a larger scale, from both models
-with open(RUNS / "buck_reference.csv", "w") as f:
-    print("t_ms,v_out", file=f)
-    for t, v in curve[::100]:
-        if 1.45e-3 <= t <= 1.8e-3:
-            print(round(1e3 * t, 5), round(v, 6), sep=",", file=f)
-lines = (RUNS / "buck.csv").read_text().splitlines()
-(RUNS / "buck_step.csv").write_text("\n".join(lines[:1] + [l for l in lines[1:] if 1.45 <= float(l.split(",")[0]) <= 1.8]) + "\n")
-runs.append({**by_id["buck"], "id": "buck_step", "csv": "buck_step.csv"})
-runs.append({"id": "buck_reference", "kind": "reference", "source": "scripts/buck_reference.py", "csv": "buck_reference.csv", "inputs": {}, "metrics": {
-    "lowest_mean_after_step": {"value": low, "unit": "V"},
-    "dip_difference_percent": {"value": 100 * abs((12 - value(by_id["buck"], "lowest_mean_after_step")) / (12 - low) - 1), "unit": "%"},
-    "phase_margin": {"value": buck_reference.margin()[1], "unit": "deg"}, "crossover": {"value": buck_reference.margin()[0] / 1e3, "unit": "kHz"}}})
 with open(RUNS / "dead_time.csv", "w") as f:
     print("t_dead_ns,loss_w,channel_heat_w,diode_heat_w", file=f)
     for n in DEAD_TIME:
         print(round(1e9 * by_id[n]["inputs"]["t_dead"]), *(round(value(by_id[n], m), 4) for m in ("loss_10A", "channel_heat_10A", "diode_heat_10A")), sep=",", file=f)
-worst = lambda name: {"value": max(value(by_id[f"reference_{n}"], name) for n in CASES), "unit": "%"}
 runs.append({"id": "frequency", "model": "SwitchingMotorDrive", "model_hash": hashes["SwitchingMotorDrive"], "csv": "frequency.csv",
-             "inputs": {"f_sw": [1e3 * k for k in FREQUENCIES]}, "metrics": {
-                 "worst_ripple_difference_percent": worst("ripple_difference_percent"),
-                 "worst_loss_difference_percent": worst("loss_difference_percent")}})
+             "inputs": {"f_sw": [1e3 * k for k in FREQUENCIES]}, "metrics": {}})
 runs.append({"id": "dead_time", "model": "SynchronousBuck", "model_hash": hashes["SynchronousBuck"], "csv": "dead_time.csv",
              "inputs": {"t_dead": [by_id[n]["inputs"]["t_dead"] for n in DEAD_TIME]}, "metrics": {
                  "best_dead_time_10A": {"value": 1e9 * min((by_id[n] for n in DEAD_TIME), key=lambda r: value(r, "loss_10A"))["inputs"]["t_dead"], "unit": "ns"},
@@ -98,6 +60,7 @@ runs.append({"id": "dead_time", "model": "SynchronousBuck", "model_hash": hashes
                  "worst_step_error_percent": {"value": max(value(by_id[n], "largest_step_error_percent") for n in DEAD_TIME), "unit": "%"},
                  "worst_final_error_percent": {"value": max(value(by_id[n], "final_error_percent") for n in DEAD_TIME), "unit": "%"}}})
 by_id["profile_surrogate"]["metrics"]["speedup"] = {"value": value(by_id["profile_switching"], "solve_time_ms") / value(by_id["profile_surrogate"], "solve_time_ms"), "unit": "-"}
+runs.append({"id": "datasheet_gate", "kind": "reference", "source": "Datasheet of the onsemi NTMFS4D2N10MD, typical total gate charge at 10 V", "csv": "datasheet_gate.csv", "inputs": {}, "metrics": {}})
 for r in runs:
     r.setdefault("csv", "frequency.csv")
 # A close look at the ripple: the first 2 ms of the last electrical period
