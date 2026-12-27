@@ -1,9 +1,9 @@
-"""Independent check of the torque ripple: a switching drive written in plain Python.
+"""Independent check of the torque ripple and the inverter loss: a switching drive written in plain Python.
 
 It shares no code with the Dyad model. The gate edges are calculated exactly from the duty
 cycles, and the motor equations are integrated from one edge to the next.
 
-    python scripts/reference.py [f_sw in Hz ...]
+    python scripts/reference.py [--hot] [f_sw in Hz ...]
 """
 import cmath
 import json
@@ -12,7 +12,11 @@ import sys
 from math import cos, pi, sin, sqrt
 
 P, RS, LD, LQ, PSI = 4, 0.05, 0.2e-3, 0.4e-3, 0.08
-VDC, RON, VF, TDEAD = 400.0, 20e-3, 1.5, 0.5e-6
+VDC, TDEAD = 400.0, 0.5e-6
+# Forward voltage and resistance of the switch, then of the diode; reverse conduction; J per ampere at 400 V
+DEVICES = {"sic": (0.0, 19e-3, 4.7, 0.0, True, 177e-6 / 45), "igbt": (1.04, 7.4e-3, 1.05, 10e-3, False, 2.62e-3 / 75),
+           # Hot values, used only by --hot. The switching energy of the SiC device is given at 25 °C only
+           "sic_hot": (0.0, 24e-3, 4.7, 0.0, True, 177e-6 / 45), "igbt_hot": (1.015, 16.9e-3, 0.75, 12.7e-3, False, 4.15e-3 / 75)}
 WE = P * 3000 * 2 * pi / 60
 SHIFT = (0.0, -2 * pi / 3, 2 * pi / 3)
 
@@ -33,13 +37,22 @@ def least_current(tau):
     return best[1:]
 
 
-def simulate(f_sw, tau_ref=32.0, t_step=2e-3, t_end=0.02, t_from=0.015, h=2e-7):
+def drop(i, on, device):
+    """Voltage across the part that carries a phase current of size |i|: `on` is "switch", "reverse" or "diode"."""
+    v_on, r_on, v_f, r_f, channel, _ = device
+    if on == "switch":
+        return v_on + r_on * i
+    return r_on * i if on == "reverse" and channel else v_f + r_f * i
+
+
+def simulate(f_sw, device="sic", tau_ref=32.0, t_step=2e-3, t_end=0.02, t_from=0.015, h=2e-7):
+    device = DEVICES[device]
     ts, w_bw = 1 / f_sw, 2 * pi * 500
     w_dist = 0.2 * w_bw
     target = least_current(tau_ref)
     i_d = i_q = x_d = x_q = 0.0
     u_applied = (0.0, 0.0)
-    trace = []
+    trace, loss, time_in_loss = [], 0.0, 0.0
 
     def slopes(t, d, q, upper):
         """Upper gate per phase: 1 upper on, 0 lower on, None both off."""
@@ -47,10 +60,13 @@ def simulate(f_sw, tau_ref=32.0, t_step=2e-3, t_end=0.02, t_from=0.015, h=2e-7):
         for k in range(3):
             a = WE * t + SHIFT[k]
             i = d * cos(a) - q * sin(a)
+            out = i > 0
             if upper[k] is None:
-                v = -VF if i > 0 else VDC + VF
+                v = -drop(i, "diode", device) if out else VDC + drop(-i, "diode", device)
             else:
-                v = upper[k] * VDC - RON * i
+                # Current out of the leg runs forward through the upper switch, or in reverse through the lower one
+                part = "switch" if out == bool(upper[k]) else "reverse"
+                v = upper[k] * VDC - (drop(i, part, device) if out else -drop(-i, part, device))
             v_d += 2 / 3 * v * cos(a)
             v_q -= 2 / 3 * v * sin(a)
         return (v_d - RS * d + WE * LQ * q) / LD, (v_q - RS * q - WE * (LD * d + PSI)) / LQ
@@ -91,16 +107,25 @@ def simulate(f_sw, tau_ref=32.0, t_step=2e-3, t_end=0.02, t_from=0.015, h=2e-7):
                 k4 = slopes(t + dt, i_d + dt * k3[0], i_q + dt * k3[1], up)
                 i_d += dt / 6 * (k1[0] + 2 * k2[0] + 2 * k3[0] + k4[0])
                 i_q += dt / 6 * (k1[1] + 2 * k2[1] + 2 * k3[1] + k4[1])
+                if t + dt >= t_from:
+                    for s in SHIFT:
+                        a = WE * (t + dt) + s
+                        i = i_d * cos(a) - i_q * sin(a)
+                        up_k = up[SHIFT.index(s)]
+                        part = "diode" if up_k is None else "switch" if (i > 0) == bool(up_k) else "reverse"
+                        loss += dt * (abs(i) * drop(abs(i), part, device) + f_sw * device[5] * abs(i))
+                    time_in_loss += dt
                 trace.append((t + dt, dt, torque(i_d, i_q), sqrt(i_d**2 + i_q**2)))
     steady = [r for r in trace if r[0] >= t_from]
     taus = [r[2] for r in steady]
     mean = sum(r[1] * r[2] for r in steady) / sum(r[1] for r in steady)
-    return {"mean_torque": mean, "torque_ripple": max(taus) - min(taus), "peak_current": max(r[3] for r in trace)}
+    return {"mean_torque": mean, "torque_ripple": max(taus) - min(taus), "peak_current": max(r[3] for r in trace),
+            "inverter_loss": loss / time_in_loss}
 
 
 def phase_margin(f_sw):
     """Phase margin of the q-axis current loop in degrees, with an exact delay of 1.5 samples."""
-    Rs, Ld, Lq, w = 0.05 + 0.02, 0.2e-3, 0.4e-3, 4 * 3000 * 2 * math.pi / 60
+    Rs, Ld, Lq, w = 0.05 + 0.019, 0.2e-3, 0.4e-3, 4 * 3000 * 2 * math.pi / 60
     w_bw = 2 * math.pi * 500
     w_dist = 0.2 * w_bw
 
@@ -120,5 +145,7 @@ def phase_margin(f_sw):
 
 
 if __name__ == "__main__":
-    out = {f: {**simulate(float(f)), "phase_margin": phase_margin(float(f))} for f in (sys.argv[1:] or ["10000", "12000", "16000", "20000"])}
+    hot = "_hot" if "--hot" in sys.argv else ""
+    out = {f: {**{d: simulate(float(f), d + hot) for d in ("sic", "igbt")}, "phase_margin": phase_margin(float(f))}
+           for f in ([a for a in sys.argv[1:] if a != "--hot"] or ["10000", "12000", "16000", "20000"])}
     print(json.dumps(out, indent=1))

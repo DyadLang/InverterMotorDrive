@@ -185,11 +185,13 @@ export AveragedTransient__System
   var"maxiters"::Int = 0
   # Solve the model's linear algebraic loops inline during compilation. Turn this off if compilation fails because the equations have a cycle.
   var"inline_linear_sccs"::Bool = true
+  # Switching frequency in Hz
   var"f_sw"::Float64 = 10000.0
   # Motor drive on a test bench that holds the speed.
   # 
   # A torque step goes through the current reference to the field-oriented controller, the bridge
-  # and the motor. To see the switching, replace `AveragedBridge` with `SwitchingBridge`.
+  # and the motor. To see the switching, replace `AveragedBridge` with `SiCBridge`
+  # or `IGBTBridge`.
   # The controller applies no voltage in its first period, so the first milliseconds show a
   # short start-up dip. The torque step comes after it.
   var"model"::Union{Nothing, System} = InverterMotorDrive.MotorDrive(; name=:MotorDrive, f_sw=f_sw)

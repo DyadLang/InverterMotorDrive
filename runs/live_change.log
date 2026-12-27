@@ -1,4 +1,9 @@
-averaged: ripple 0.007166956884972819 N m
-switching: ripple 4.194626506405253 N m
-Dyad compile: 3.9 s
-from the edit to the result: 31.0 s
+averaged, 10 kHz: mean torque 31.998685747223053 N m, ripple 0.007162324333418013 N m, inverter loss 128.35032916431396 W
+IGBT, 10 kHz: mean torque 32.0037619284074 N m, ripple 4.255693085310369 N m, inverter loss 227.82425744400499 W
+  Dyad compile 3.6 s, from the edit to the result 21.9 s
+IGBT, 16 kHz: mean torque 32.00150047901656 N m, ripple 2.726816437419629 N m, inverter loss 253.77039136029063 W
+  Dyad compile 3.6 s, from the edit to the result 18.2 s
+SiC, 16 kHz: mean torque 32.001638198333055 N m, ripple 2.670108167047104 N m, inverter loss 138.9268337745014 W
+  Dyad compile 3.5 s, from the edit to the result 19.4 s
+SiC, 10 kHz: mean torque 32.003962873719615 N m, ripple 4.195408756368423 N m, inverter loss 133.38146659059566 W
+  Dyad compile 3.6 s, from the edit to the result 18.1 s

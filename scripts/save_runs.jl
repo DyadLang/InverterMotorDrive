@@ -1,9 +1,10 @@
 # Runs one case and saves its curves and metrics in ../runs. Cases are independent, so they can
 # run at the same time:
 #
-#     julia +dyad-3.6.0 --project=. scripts/save_runs.jl switching_10k
+#     julia +dyad-3.6.0 --project=. scripts/save_runs.jl sic_10k
 #
-# Cases: averaged_10k, switching_10k, switching_12k, switching_16k, switching_20k, loop_10k, margins
+# Cases: averaged_10k, sic_10k, sic_12k, sic_16k, sic_20k, igbt_10k, igbt_12k, igbt_16k, igbt_20k,
+# loop_10k, margins
 using InverterMotorDrive, JSON
 const IMD = InverterMotorDrive
 include("margins.jl")
@@ -34,7 +35,7 @@ the switching drive after an averaged run in the same session. Both are already 
 `live_change.jl` times the whole change, from the edited line to the result.
 """
 function torque_step(id, analysis, component, f_sw)
-    startswith(id, "switching") && IMD.AveragedTransient()
+    !startswith(id, "averaged") && IMD.AveragedTransient()
     wait_time = @elapsed analysis(; f_sw)
     repeat_time = @elapsed r = analysis(; f_sw)
     sol = r.sol
@@ -56,7 +57,7 @@ function torque_step(id, analysis, component, f_sw)
         "solver_steps" => metric(sol.stats.naccept, "-"),
         "wait_time_s" => metric(wait_time, "s"),
         "repeat_time_s" => metric(repeat_time, "s"))
-    if startswith(id, "switching")
+    if !startswith(id, "averaged")
         edges = sum(count(!iszero, diff(at(g))) for leg in (m.bridge.leg_a, m.bridge.leg_b, m.bridge.leg_c) for g in (leg.g_up, leg.g_low))
         metrics["gate_edges"] = metric(edges, "-")
         metrics["gate_edges_expected"] = metric(12 * round(Int, 0.005 * f_sw), "-")
@@ -91,8 +92,9 @@ function run_case(id)
     else
         kind, f = split(id, "_")
         f_sw = 1e3 * parse(Float64, chop(f))
-        kind == "averaged" ? torque_step(id, IMD.AveragedTransient, "MotorDrive", f_sw) :
-                             torque_step(id, IMD.SwitchingTransient, "SwitchingMotorDrive", f_sw)
+        analysis, component = Dict("averaged" => (IMD.AveragedTransient, "MotorDrive"),
+            "sic" => (IMD.SwitchingTransient, "SwitchingMotorDrive"), "igbt" => (IMD.IGBTTransient, "IGBTMotorDrive"))[kind]
+        torque_step(id, analysis, component, f_sw)
     end
 end
 

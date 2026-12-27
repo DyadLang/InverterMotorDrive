@@ -102,6 +102,7 @@ export QLoopMargins__System
   var"wl"::Float64 = 10
   var"wu"::Float64 = 1000000.0
   var"t"::Float64 = 0.024
+  # Switching frequency in Hz
   var"f_sw"::Float64 = 10000.0
   # Continuous version of the current loop, for the phase margin.
   # 

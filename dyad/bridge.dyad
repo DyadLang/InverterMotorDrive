@@ -26,9 +26,9 @@ partial component ThreePhaseBridge
   "Switching frequency"
   parameter f_sw::Frequency = 10e3
   "On-resistance of one switch"
-  parameter R_on::Resistance = 20e-3
+  parameter R_on::Resistance
   "Energy lost per ampere switched on and off once, at `V_ref`"
-  parameter E_sw::Real(units = "J/A") = 30e-6
+  parameter E_sw::Real(units = "J/A")
   "DC voltage at which `E_sw` holds"
   parameter V_ref::Voltage = 400
   "Conduction loss"
@@ -64,7 +64,7 @@ Bridge averaged over each switching period: a phase voltage is the duty cycle ti
 voltage. It has no ripple and no dead time.
 """
 component AveragedBridge
-  extends ThreePhaseBridge()
+  extends ThreePhaseBridge(R_on = 19e-3, E_sw = 3.93e-6)
 relations
   a.v = dc_n.v + duty_a * (dc_p.v - dc_n.v) + R_on * a.i
   b.v = dc_n.v + duty_b * (dc_p.v - dc_n.v) + R_on * b.i
@@ -79,17 +79,26 @@ metadata {
 }
 end
 
-"Bridge with six switches, driven by triangle PWM with dead time."
+"""
+Bridge with six switches, driven by triangle PWM with dead time. The device data are parameters.
+`SiCBridge` and `IGBTBridge` set them for two real devices.
+"""
 component SwitchingBridge
   extends ThreePhaseBridge()
+  "Voltage across a conducting switch at zero current. 0 for a MOSFET"
+  parameter V_on::Voltage
+  "True if the switch also conducts in reverse, like a MOSFET. An IGBT leaves that to its diode"
+  parameter reverse_channel::Boolean
   "Time in which both switches of a leg are off"
   parameter t_dead::Time = 0.5e-6
-  "Forward voltage of the body diodes"
-  parameter V_f::Voltage = 1.5
+  "Diode voltage at zero current"
+  parameter V_f::Voltage
+  "Diode resistance"
+  parameter R_f::Resistance
   carrier = TriangleCarrier(f_sw = f_sw) {^carrier}
-  leg_a = SwitchingLeg(R_on = R_on, V_f = V_f, d_dead = t_dead * f_sw) {^leg_a}
-  leg_b = SwitchingLeg(R_on = R_on, V_f = V_f, d_dead = t_dead * f_sw) {^leg_b}
-  leg_c = SwitchingLeg(R_on = R_on, V_f = V_f, d_dead = t_dead * f_sw) {^leg_c}
+  leg_a = SwitchingLeg(V_on = V_on, R_on = R_on, V_f = V_f, R_f = R_f, reverse_channel = reverse_channel, d_dead = t_dead * f_sw) {^leg_a}
+  leg_b = SwitchingLeg(V_on = V_on, R_on = R_on, V_f = V_f, R_f = R_f, reverse_channel = reverse_channel, d_dead = t_dead * f_sw) {^leg_b}
+  leg_c = SwitchingLeg(V_on = V_on, R_on = R_on, V_f = V_f, R_f = R_f, reverse_channel = reverse_channel, d_dead = t_dead * f_sw) {^leg_c}
 relations
   connect(dc_p, leg_a.dc_p, leg_b.dc_p, leg_c.dc_p) {^c1}
   connect(dc_n, leg_a.dc_n, leg_b.dc_n, leg_c.dc_n) {^c2}
@@ -123,6 +132,39 @@ metadata {
 }
 end
 
+"""
+Switching bridge with a 650 V silicon carbide MOSFET, onsemi NTH4L025N065SC1.
+
+Typical datasheet values at 25 °C: 19 mΩ at 18 V gate voltage, 4.7 V body diode voltage at 45 A, and
+177 µJ for one turn-on and one turn-off at 45 A and 400 V. The body diode conducts only in the dead time.
+"""
+component SiCBridge
+  extends SwitchingBridge(V_on = 0, R_on = 19e-3, reverse_channel = true, V_f = 4.7, R_f = 0, E_sw = 3.93e-6)
+metadata {
+  "Dyad": {
+    "icons": {"default": "dyad://InverterMotorDrive/SiCBridge.svg"},
+    "labels": [{"label": "$(instance)", "x": 500, "y": -120, "rot": 0}]
+  }
+}
+end
+
+"""
+Switching bridge with a 650 V, 75 A silicon IGBT and its diode, onsemi FGH75T65SHDTL4.
+
+Typical datasheet values at 25 °C. The straight line for the IGBT goes through 1.34 V at 40 A and
+1.60 V at 75 A. The line for the diode goes through 1.25 V at 20 A and 1.80 V at 75 A. The switching
+energy is 2.62 mJ for one turn-on and one turn-off at 75 A and 400 V.
+"""
+component IGBTBridge
+  extends SwitchingBridge(V_on = 1.04, R_on = 7.4e-3, reverse_channel = false, V_f = 1.05, R_f = 10e-3, E_sw = 34.9e-6)
+metadata {
+  "Dyad": {
+    "icons": {"default": "dyad://InverterMotorDrive/IGBTBridge.svg"},
+    "labels": [{"label": "$(instance)", "x": 500, "y": -120, "rot": 0}]
+  }
+}
+end
+
 "Triangle wave between 0 and 1 for pulse-width modulation. It starts at 0."
 component TriangleCarrier
   "Carrier signal"
@@ -143,11 +185,12 @@ metadata {
 end
 
 """
-One bridge leg: two MOSFETs with their body diodes.
+One bridge leg: two switches, each with a diode across it.
 
 The upper switch is on while the duty cycle is above the carrier, and the lower one while it is
 below. In the dead time between them both are off, and the direction of the current decides
-which diode conducts.
+which diode conducts. A MOSFET that is on conducts in both directions. An IGBT conducts in one, and
+its diode carries the reverse current.
 
 Not included: switching edges of finite slope, diode recovery and device capacitance.
 """
@@ -162,13 +205,19 @@ component SwitchingLeg
   duty = RealInput() {^duty}
   "PWM carrier"
   carrier = RealInput() {^carrier}
+  "Voltage across a conducting switch at zero current"
+  parameter V_on::Voltage
   "On-resistance of one switch"
   parameter R_on::Resistance
-  "Forward voltage of the body diodes"
+  "Diode voltage at zero current"
   parameter V_f::Voltage
+  "Diode resistance"
+  parameter R_f::Resistance
+  "True if the switch also conducts in reverse"
+  parameter reverse_channel::Boolean
   "Dead time as a fraction of the switching period"
   parameter d_dead::Real
-  "Current range over which the diodes hand over"
+  "Current range over which the switches and diodes hand over"
   parameter i_eps::Current = 0.5
   "Upper gate signal"
   variable g_up::Real
@@ -176,17 +225,26 @@ component SwitchingLeg
   variable g_low::Real
   "Current out of the leg"
   variable i_out::Current
-  "Share of the current that the lower diode carries in the dead time"
-  variable s_low::Real
+  "1 while the current flows out of the leg, 0 while it flows in"
+  variable s_out::Real
+  "Voltage across a switch that conducts forward"
+  variable v_switch::Voltage
+  "Voltage across a diode that conducts"
+  variable v_diode::Voltage
+  "Voltage across a switch and its diode in reverse, with the gate on"
+  variable v_reverse::Voltage
   "Current through the upper switch and diode"
   variable i_up::Current
 relations
   i_out = -ac.i
   g_up = ifelse(duty - d_dead > carrier, 1.0, 0.0)
   g_low = ifelse(duty + d_dead < carrier, 1.0, 0.0)
-  s_low = 0.5 + 0.5 * tanh(i_out / i_eps)
-  ac.v = g_up * dc_p.v + g_low * dc_n.v - (g_up + g_low) * R_on * i_out + (1 - g_up - g_low) * (s_low * (dc_n.v - V_f) + (1 - s_low) * (dc_p.v + V_f))
-  i_up = (g_up + (1 - g_up - g_low) * (1 - s_low)) * i_out
+  s_out = 0.5 + 0.5 * tanh(i_out / i_eps)
+  v_switch = V_on + R_on * abs(i_out)
+  v_diode = V_f + R_f * abs(i_out)
+  v_reverse = ifelse(reverse_channel, R_on * abs(i_out), v_diode)
+  ac.v = g_up * (dc_p.v - s_out * v_switch + (1 - s_out) * v_reverse) + g_low * (dc_n.v - s_out * v_reverse + (1 - s_out) * v_switch) + (1 - g_up - g_low) * (s_out * (dc_n.v - v_diode) + (1 - s_out) * (dc_p.v + v_diode))
+  i_up = (g_up + (1 - g_up - g_low) * (1 - s_out)) * i_out
   dc_p.i = i_up
   dc_n.i = i_out - i_up
 metadata {

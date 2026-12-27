@@ -15,8 +15,8 @@ voltage. It has no ripple and no dead time.
 | Name         | Description                         | Units  |   Default value |
 | ------------ | ----------------------------------- | ------ | --------------- |
 | `f_sw`         | Switching frequency                         | Hz  |   10e3 |
-| `R_on`         | On-resistance of one switch                         | Ω  |   20e-3 |
-| `E_sw`         | Energy lost per ampere switched on and off once, at `V_ref`                         | J/A  |   30e-6 |
+| `R_on`         | On-resistance of one switch                         | Ω  |   19e-3 |
+| `E_sw`         | Energy lost per ampere switched on and off once, at `V_ref`                         | J/A  |   3.93e-6 |
 | `V_ref`         | DC voltage at which `E_sw` holds                         | V  |   400 |
 
 ## Connectors
@@ -38,7 +38,7 @@ voltage. It has no ripple and no dead time.
 | `P_sw`         | Switching loss, estimated                         | W  |
 | `P_loss`         | Total loss                         | W  |
 """
-@component function AveragedBridge(; name = nothing, var"f_sw"=Float64(10000.0), var"R_on"=0.02, var"E_sw"=0.00003, var"V_ref"=Float64(400), __overrides = Dict{String, Any}())
+@component function AveragedBridge(; name = nothing, var"f_sw"=Float64(10000.0), var"R_on"=0.019, var"E_sw"=0.00000393, var"V_ref"=Float64(400), __overrides = Dict{String, Any}())
   isnothing(name) && throw(ArgumentError("""
     The `name` keyword must be provided. Please consider using the `@named` macro,
     like so:

@@ -1,57 +1,57 @@
 {
  "component": "InverterMotorDrive.SwitchingMotorDrive",
- "id": "switching_16k",
+ "id": "sic_20k",
  "inputs": {
-  "f_sw": 16000.0
+  "f_sw": 20000.0
  },
  "metrics": {
   "conduction_loss": {
    "unit": "W",
-   "value": 130.99080650331376
+   "value": 132.85225350975307
   },
   "gate_edges": {
    "unit": "-",
-   "value": 960
+   "value": 1200
   },
   "gate_edges_expected": {
    "unit": "-",
-   "value": 960
+   "value": 1200
   },
   "inverter_loss": {
    "unit": "W",
-   "value": 191.24695105068986
+   "value": 142.71308431289506
   },
   "mean_torque": {
    "unit": "N m",
-   "value": 32.001616521828055
+   "value": 32.000994315973145
   },
   "peak_current": {
    "unit": "A",
-   "value": 68.45776085050636
+   "value": 67.98789480049996
   },
   "repeat_time_s": {
    "unit": "s",
-   "value": 17.348919424
+   "value": 12.859209787
   },
   "solver_steps": {
    "unit": "-",
-   "value": 60639
+   "value": 81501
   },
   "switching_loss": {
    "unit": "W",
-   "value": 60.25614454737605
+   "value": 9.860830803141996
   },
   "torque_ripple": {
    "unit": "N m",
-   "value": 2.665913162680493
+   "value": 2.171716404969068
   },
   "torque_ripple_percent": {
    "unit": "%",
-   "value": 8.330557804359959
+   "value": 6.786402895878351
   },
   "wait_time_s": {
    "unit": "s",
-   "value": 22.837139979
+   "value": 14.231171815
   }
  }
 }

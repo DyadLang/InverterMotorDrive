@@ -1,0 +1,57 @@
+{
+ "component": "InverterMotorDrive.SwitchingMotorDrive",
+ "id": "sic_16k",
+ "inputs": {
+  "f_sw": 16000.0
+ },
+ "metrics": {
+  "conduction_loss": {
+   "unit": "W",
+   "value": 131.03362310542826
+  },
+  "gate_edges": {
+   "unit": "-",
+   "value": 960
+  },
+  "gate_edges_expected": {
+   "unit": "-",
+   "value": 960
+  },
+  "inverter_loss": {
+   "unit": "W",
+   "value": 138.92697950962074
+  },
+  "mean_torque": {
+   "unit": "N m",
+   "value": 32.00163693491151
+  },
+  "peak_current": {
+   "unit": "A",
+   "value": 68.46392683198835
+  },
+  "repeat_time_s": {
+   "unit": "s",
+   "value": 12.710308357
+  },
+  "solver_steps": {
+   "unit": "-",
+   "value": 67149
+  },
+  "switching_loss": {
+   "unit": "W",
+   "value": 7.893356404192479
+  },
+  "torque_ripple": {
+   "unit": "N m",
+   "value": 2.670108167047104
+  },
+  "torque_ripple_percent": {
+   "unit": "%",
+   "value": 8.343661208574634
+  },
+  "wait_time_s": {
+   "unit": "s",
+   "value": 13.322996024
+  }
+ }
+}

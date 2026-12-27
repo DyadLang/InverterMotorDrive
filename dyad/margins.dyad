@@ -7,6 +7,8 @@ sampling. It works in the d/q frame, where a turning motor has a steady operatin
 """
 component CurrentLoop
   extends DriveData()
+  "On-resistance of one switch. The value of `SiCBridge`"
+  parameter R_on::Resistance = 19e-3
   voltage = BlockComponents.Sources.Constant(k = V_dc) {^voltage}
   request = BlockComponents.Sources.Step(height = torque, start_time = t_step) {^request}
   reference = ElectricDriveComponents.CurrentReference(i_max = i_max, p = p, Rs = Rs, Ld = Ld, Lq = Lq, psi_m = psi_m) {^reference}

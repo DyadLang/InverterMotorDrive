@@ -1,9 +1,9 @@
 """
-Data of the drive, entered once. The motor, the controller, the bridge and the margin model all
-use these values.
+Data of the drive, entered once. The motor, the controller and the margin model all use these
+values. The data of the power device are in the bridge: `SiCBridge`, `IGBTBridge` or `AveragedBridge`.
 """
 partial component DriveData
-  "Switching frequency. The controller samples once per switching period"
+  "Switching frequency in Hz. The controller samples once per switching period"
   structural parameter f_sw::Real = 10e3
   "DC supply voltage"
   parameter V_dc::Voltage = 400
@@ -27,10 +27,6 @@ partial component DriveData
   parameter Lq::Inductance = 0.4e-3
   "Magnet flux linkage, peak"
   parameter psi_m::MagneticFlux = 0.08
-  "On-resistance of one inverter switch at its operating temperature"
-  parameter R_on::Resistance = 20e-3
-  "Energy that one switch loses per ampere in each switching period, at 400 V. An assumed value"
-  parameter E_sw::Real(units = "J/A") = 30e-6
 end
 
 "DC supply with a voltage measurement. Its negative terminal is grounded."
@@ -77,7 +73,8 @@ end
 Motor drive on a test bench that holds the speed.
 
 A torque step goes through the current reference to the field-oriented controller, the bridge
-and the motor. To see the switching, replace `AveragedBridge` with `SwitchingBridge`.
+and the motor. To see the switching, replace `AveragedBridge` with `SiCBridge`
+or `IGBTBridge`.
 The controller applies no voltage in its first period, so the first milliseconds show a
 short start-up dip. The torque step comes after it.
 """
@@ -87,7 +84,7 @@ component MotorDrive
   request = BlockComponents.Sources.Step(height = torque, start_time = t_step) {^request}
   reference = ElectricDriveComponents.CurrentReference(i_max = i_max, p = p, Rs = Rs, Ld = Ld, Lq = Lq, psi_m = psi_m) {^reference}
   controller = FieldOrientedController(Ts = 1 / f_sw, w_bw = w_bw, p = p, Rs = Rs, Ld = Ld, Lq = Lq, psi_m = psi_m) {^controller}
-  bridge::ThreePhaseBridge = AveragedBridge(f_sw = f_sw, R_on = R_on, E_sw = E_sw) {^bridge}
+  bridge::ThreePhaseBridge = AveragedBridge(f_sw = f_sw) {^bridge}
   current_sensor = PhaseCurrentSensor() {^current_sensor}
   motor = ThreePhasePMSM(i_d = initial 0, i_q = initial 0, p = p, Rs = Rs, Ld = Ld, Lq = Lq, psi_m = psi_m) {^motor}
   bench = RotationalComponents.Sources.ConstantVelocity(w_fixed = w_bench) {^bench}
@@ -157,9 +154,20 @@ metadata {
 }
 end
 
-"The same drive with real switching. The bridge is the only difference."
+"The same drive with silicon carbide MOSFETs that switch. The bridge is the only difference."
 component SwitchingMotorDrive
-  extends MotorDrive(bridge = SwitchingBridge(f_sw = f_sw, R_on = R_on, E_sw = E_sw))
+  extends MotorDrive(bridge = SiCBridge(f_sw = f_sw))
+metadata {
+  "Dyad": {
+    "icons": {"default": "dyad://InverterMotorDrive/SwitchingMotorDrive.svg"},
+    "labels": [{"label": "$(instance)", "x": 500, "y": 1100, "rot": 0}]
+  }
+}
+end
+
+"The same drive with silicon IGBTs. The bridge is the only difference."
+component IGBTMotorDrive
+  extends MotorDrive(bridge = IGBTBridge(f_sw = f_sw))
 metadata {
   "Dyad": {
     "icons": {"default": "dyad://InverterMotorDrive/SwitchingMotorDrive.svg"},

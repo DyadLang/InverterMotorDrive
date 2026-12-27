@@ -13,8 +13,7 @@
   "12 kHz": "input of the runs",
   "16 kHz": "input of the runs",
   "20 kHz": "input of the runs",
-  "31 s": "measured, runs/live_change.log",
-  "7 %": "21.3 against 20 mOhm, from the saved losses, README",
+  "22 s": "measured, runs/live_change.log",
   "0.5 %": "tolerance in test/runtests.jl, Settings",
   "1e-8": "test/runtests.jl",
   "1 µs": "test/runtests.jl",
@@ -22,13 +21,18 @@
   "25 ms": "simulated time, dyad/analyses.dyad",
   "10 to 20 kHz": "inputs of the runs",
   "1.5": "delay in sample periods, dyad/margins.dyad",
-  "30 µJ": "loss estimate, dyad/bridge.dyad",
-  "10, 12, 16 and 20 kHz": "inputs of the runs"
+  "10, 12, 16 and 20 kHz": "inputs of the runs",
+  "25 °C": "condition of the datasheet values",
+  "12 A": "largest difference in runs/loop_10k.csv",
+  "175 °C": "condition of the datasheet values",
+  "16e3": "input of the run",
+  "650 V": "rating, both datasheets",
+  "20 ms": "start of the last electrical period, dyad/analyses.dyad"
  },
  "slides": [
   {
    "type": "title",
-   "title": "Switching Frequency Analysis of an Inverter Motor Drive",
+   "title": "Device and Switching Frequency Analysis of an Inverter Motor Drive",
    "subtitle": "System simulation of torque ripple, inverter loss and control margin at 10 kW",
    "presenter": "Dyad technical demonstration",
    "model": "SwitchingMotorDrive",
@@ -38,11 +42,11 @@
   {
    "type": "problem",
    "eyebrow": "Motivation",
-   "title": "Selection of the switching frequency for a motor drive",
-   "problem": "A three-phase inverter supplies a 10 kW motor from a 400 V DC supply. A low switching frequency increases the torque ripple and the control delay. A high switching frequency increases the switching loss.",
+   "title": "Selection of the power device and the switching frequency",
+   "problem": "A three-phase inverter supplies a 10 kW motor from a 400 V DC supply. The switching frequency changes the torque ripple and the control delay. The power device and the frequency together set the inverter loss.",
    "relation": {
-    "expr": "Δi ∝ V_dc / (L f_sw),  P_sw ∝ f_sw",
-    "say": "Ripple current Δi, supply voltage V_dc, motor inductance L, switching frequency f_sw and switching loss P_sw."
+    "expr": "Δi ∝ V_dc / (L f_sw),  P_sw ∝ f_sw E_sw",
+    "say": "Ripple current Δi, supply voltage V_dc, motor inductance L, switching frequency f_sw, switching loss P_sw and switching energy E_sw."
    },
    "requirement": "At 32 N·m and 3000 rpm, the example limits are 10 % torque ripple, 200 W inverter loss and 45° phase margin.",
    "why": [
@@ -73,11 +77,18 @@
      "alt": "The motor drive with the averaged bridge"
     },
     {
-     "name": "Switching bridge",
+     "name": "SiC bridge",
      "model": "SwitchingMotorDrive",
      "image": "media/diagrams/SwitchingMotorDrive.png",
-     "say": "The same motor drive with six switches and pulse-width modulation (PWM).",
-     "alt": "The motor drive with the switching bridge"
+     "say": "The same motor drive with pulse-width modulation (PWM) and six silicon carbide (SiC) MOSFETs, type NTH4L025N065SC1.",
+     "alt": "The motor drive with the SiC bridge"
+    },
+    {
+     "name": "IGBT bridge",
+     "model": "IGBTMotorDrive",
+     "image": "media/diagrams/IGBTMotorDrive.png",
+     "say": "The same motor drive with six silicon IGBTs and their diodes, type FGH75T65SHDTL4.",
+     "alt": "The motor drive with the IGBT bridge"
     },
     {
      "name": "Current loop",
@@ -93,23 +104,34 @@
      "say": "Torque step to 32 N·m at 3000 rpm and 10 kHz.",
      "runs": [
       "averaged_10k",
-      "switching_10k",
+      "sic_10k",
       "comparison",
       "averaged_10k_close",
-      "switching_10k_close"
+      "sic_10k_close"
      ]
     },
     {
-     "name": "Comparison of switching frequencies",
-     "say": "Ripple and loss at 10, 12, 16 and 20 kHz.",
+     "name": "Comparison of two power devices",
+     "say": "Ripple and loss at 10, 12, 16 and 20 kHz, with data from public datasheets.",
      "runs": [
-      "switching_12k",
-      "switching_16k",
-      "switching_20k",
-      "switching_12k_close",
-      "switching_16k_close",
-      "switching_20k_close",
-      "frequency"
+      "sic_12k",
+      "sic_12k_close",
+      "sic_16k",
+      "sic_16k_close",
+      "sic_20k",
+      "sic_20k_close",
+      "igbt_10k",
+      "igbt_10k_close",
+      "igbt_12k",
+      "igbt_12k_close",
+      "igbt_16k",
+      "igbt_16k_close",
+      "igbt_20k",
+      "igbt_20k_close",
+      "frequency",
+      "hot_sic_16k",
+      "hot_igbt_16k",
+      "loss_check"
      ]
     },
     {
@@ -138,9 +160,9 @@
       15,
       19
      ],
-     "say": "Converts the DC supply voltage to three phase voltages. The averaged bridge and the switching bridge have the same connections.",
-     "code": "bridge::ThreePhaseBridge = AveragedBridge(f_sw = f_sw, R_on = R_on, E_sw = E_sw) {^bridge}",
-     "ask": "Replace the averaged bridge with the switching bridge."
+     "say": "Converts the DC supply voltage to three phase voltages. The averaged bridge and the two switching bridges have the same connections.",
+     "code": "bridge::ThreePhaseBridge = AveragedBridge(f_sw = f_sw) {^bridge}",
+     "ask": "Replace the averaged bridge with the SiC bridge."
     },
     {
      "name": "Controller",
@@ -209,90 +231,94 @@
     {
      "name": "Replace the bridge",
      "feature": "Replaceable components",
-     "say": "One source line replaces the bridge. The motor, the controller and the solver settings do not change.",
-     "do": "bridge = SwitchingBridge(f_sw = f_sw, R_on = R_on, E_sw = E_sw)",
+     "say": "One source line replaces the bridge. At 10 kHz, the torque ripple is {{sic_10k.torque_ripple_percent|0}} %. The averaged bridge does not show it.",
+     "do": "bridge = SiCBridge(f_sw = f_sw)",
      "image": "media/diagrams/SwitchingMotorDrive.png",
-     "alt": "The motor drive with the switching bridge"
+     "alt": "The motor drive with the SiC bridge"
     }
    ]
   },
   {
    "type": "live",
    "eyebrow": "Live demonstration",
-   "title": "Replacement of the averaged bridge",
+   "title": "Replacement of the power device",
    "chart": {
     "xlabel": "Time (ms)",
-    "ylabel": "Motor torque (N·m)",
-    "ymin": -5,
-    "ymax": 40,
+    "ylabel": "Inverter loss, mean of two switching periods (W)",
+    "ymin": 0,
+    "ymax": 300,
     "variants": [
      {
       "label": "Before",
-      "say": "The averaged model calculates the mean torque. It does not contain the switching ripple.",
+      "say": "With the IGBT, the mean loss exceeds the 200 W example limit.",
       "metrics": [
        {
-        "value": "{{averaged_10k.mean_torque|1}}",
-        "unit": "N·m",
-        "label": "Mean torque"
+        "value": "{{igbt_16k.inverter_loss|0}}",
+        "unit": "W",
+        "label": "Mean inverter loss"
        },
        {
-        "value": "{{averaged_10k.torque_ripple|1}}",
-        "unit": "N·m",
-        "label": "Ripple of the air-gap torque"
+        "value": "{{igbt_16k.torque_ripple_percent|1}}",
+        "unit": "%",
+        "label": "Torque ripple"
        }
       ],
       "series": [
        {
-        "run": "averaged_10k",
+        "run": "igbt_16k_close",
         "x": "t_ms",
-        "y": "torque",
-        "label": "Averaged bridge"
+        "y": "inverter_loss_mean",
+        "label": "IGBT"
        }
       ]
      },
      {
       "label": "After",
-      "say": "The mean torque is the same. At 10 kHz, the ripple is {{switching_10k.torque_ripple_percent|0}} %. The example limit is 10 %.",
+      "say": "With the SiC MOSFET, the mean loss meets the limit. The ripple is almost the same.",
       "metrics": [
        {
-        "value": "{{switching_10k.mean_torque|1}}",
-        "unit": "N·m",
-        "label": "Mean torque"
+        "value": "{{sic_16k.inverter_loss|0}}",
+        "unit": "W",
+        "label": "Mean inverter loss"
        },
        {
-        "value": "{{switching_10k.torque_ripple|1}}",
-        "unit": "N·m",
-        "label": "Ripple of the air-gap torque"
+        "value": "{{sic_16k.torque_ripple_percent|1}}",
+        "unit": "%",
+        "label": "Torque ripple"
        }
       ],
       "series": [
        {
-        "run": "switching_10k",
+        "run": "sic_16k_close",
         "x": "t_ms",
-        "y": "torque",
-        "label": "Switching bridge"
+        "y": "inverter_loss_mean",
+        "label": "SiC MOSFET"
        },
        {
-        "run": "averaged_10k",
+        "run": "igbt_16k_close",
         "x": "t_ms",
-        "y": "torque",
-        "label": "Averaged bridge",
+        "y": "inverter_loss_mean",
+        "label": "IGBT",
         "muted": true
        }
       ]
      }
-    ]
+    ],
+    "target": {
+     "value": 200,
+     "label": "Limit"
+    }
    },
-   "form": "diagram",
-   "action": "In MotorDrive, replace AveragedBridge with SwitchingBridge. Run the analysis AveragedTransient again."
+   "form": "agent",
+   "action": "In InverterMotorDrive, replace IGBTBridge with SiCBridge in IGBTMotorDrive. Compile the model and run IGBTTransient with f_sw = 16e3. Report the mean inverter loss and the torque ripple from 20 ms to 25 ms."
   },
   {
    "type": "explore",
-   "eyebrow": "Switching frequency comparison",
-   "title": "16 kHz meets the ripple, loss and margin limits",
+   "eyebrow": "Device and frequency comparison",
+   "title": "The SiC MOSFET meets the three limits at 16 kHz and 20 kHz",
    "knob": "Switching frequency",
    "start": 2,
-   "say": "32 N·m at 3000 rpm, with example limits and device data. Pale lines show the other frequencies.",
+   "say": "32 N·m at 3000 rpm. The curves show the SiC MOSFET. The two 650 V parts are not a matched pair. A larger IGBT can change the result.",
    "chart": {
     "xlabel": "Time (ms)",
     "ylabel": "Motor torque (N·m)",
@@ -301,30 +327,30 @@
     "variants": [
      {
       "label": "10 kHz",
-      "say": "The ripple exceeds the limit.",
+      "say": "The ripple exceeds the limit with the two devices. The phase margin is {{margins.phase_margin_10k|0}}°.",
       "metrics": [
        {
-        "value": "{{switching_10k.torque_ripple_percent|1}}",
+        "value": "{{sic_10k.torque_ripple_percent|1}}",
         "unit": "%",
-        "label": "Ripple: exceeds the 10 % limit"
+        "label": "SiC ripple: exceeds the 10 % limit"
        },
        {
-        "value": "{{switching_10k.inverter_loss|0}}",
+        "value": "{{sic_10k.inverter_loss|0}}",
         "unit": "W",
-        "label": "Loss: meets the 200 W limit"
+        "label": "SiC loss: meets the 200 W limit"
        },
        {
-        "value": "{{margins.phase_margin_10k|0}}",
-        "unit": "°",
-        "label": "Margin: meets the 45° limit"
+        "value": "{{igbt_10k.inverter_loss|0}}",
+        "unit": "W",
+        "label": "IGBT loss: exceeds the 200 W limit"
        }
       ],
       "series": [
        {
-        "run": "switching_10k_close",
+        "run": "sic_10k_close",
         "x": "t_ms",
         "y": "torque",
-        "label": "Switching bridge"
+        "label": "SiC MOSFET"
        },
        {
         "run": "averaged_10k_close",
@@ -337,30 +363,30 @@
      },
      {
       "label": "12 kHz",
-      "say": "The ripple exceeds the limit.",
+      "say": "The ripple exceeds the limit with the two devices. The phase margin is {{margins.phase_margin_12k|0}}°.",
       "metrics": [
        {
-        "value": "{{switching_12k.torque_ripple_percent|1}}",
+        "value": "{{sic_12k.torque_ripple_percent|1}}",
         "unit": "%",
-        "label": "Ripple: exceeds the 10 % limit"
+        "label": "SiC ripple: exceeds the 10 % limit"
        },
        {
-        "value": "{{switching_12k.inverter_loss|0}}",
+        "value": "{{sic_12k.inverter_loss|0}}",
         "unit": "W",
-        "label": "Loss: meets the 200 W limit"
+        "label": "SiC loss: meets the 200 W limit"
        },
        {
-        "value": "{{margins.phase_margin_12k|0}}",
-        "unit": "°",
-        "label": "Margin: meets the 45° limit"
+        "value": "{{igbt_12k.inverter_loss|0}}",
+        "unit": "W",
+        "label": "IGBT loss: exceeds the 200 W limit"
        }
       ],
       "series": [
        {
-        "run": "switching_12k_close",
+        "run": "sic_12k_close",
         "x": "t_ms",
         "y": "torque",
-        "label": "Switching bridge"
+        "label": "SiC MOSFET"
        },
        {
         "run": "averaged_10k_close",
@@ -373,30 +399,30 @@
      },
      {
       "label": "16 kHz",
-      "say": "The result meets the three limits.",
+      "say": "Only the SiC MOSFET meets the three limits. The phase margin is {{margins.phase_margin_16k|0}}°.",
       "metrics": [
        {
-        "value": "{{switching_16k.torque_ripple_percent|1}}",
+        "value": "{{sic_16k.torque_ripple_percent|1}}",
         "unit": "%",
-        "label": "Ripple: meets the 10 % limit"
+        "label": "SiC ripple: meets the 10 % limit"
        },
        {
-        "value": "{{switching_16k.inverter_loss|0}}",
+        "value": "{{sic_16k.inverter_loss|0}}",
         "unit": "W",
-        "label": "Loss: meets the 200 W limit"
+        "label": "SiC loss: meets the 200 W limit"
        },
        {
-        "value": "{{margins.phase_margin_16k|0}}",
-        "unit": "°",
-        "label": "Margin: meets the 45° limit"
+        "value": "{{igbt_16k.inverter_loss|0}}",
+        "unit": "W",
+        "label": "IGBT loss: exceeds the 200 W limit"
        }
       ],
       "series": [
        {
-        "run": "switching_16k_close",
+        "run": "sic_16k_close",
         "x": "t_ms",
         "y": "torque",
-        "label": "Switching bridge"
+        "label": "SiC MOSFET"
        },
        {
         "run": "averaged_10k_close",
@@ -409,30 +435,30 @@
      },
      {
       "label": "20 kHz",
-      "say": "The loss exceeds the limit.",
+      "say": "Only the SiC MOSFET meets the three limits. The phase margin is {{margins.phase_margin_20k|0}}°.",
       "metrics": [
        {
-        "value": "{{switching_20k.torque_ripple_percent|1}}",
+        "value": "{{sic_20k.torque_ripple_percent|1}}",
         "unit": "%",
-        "label": "Ripple: meets the 10 % limit"
+        "label": "SiC ripple: meets the 10 % limit"
        },
        {
-        "value": "{{switching_20k.inverter_loss|0}}",
+        "value": "{{sic_20k.inverter_loss|0}}",
         "unit": "W",
-        "label": "Loss: exceeds the 200 W limit"
+        "label": "SiC loss: meets the 200 W limit"
        },
        {
-        "value": "{{margins.phase_margin_20k|0}}",
-        "unit": "°",
-        "label": "Margin: meets the 45° limit"
+        "value": "{{igbt_20k.inverter_loss|0}}",
+        "unit": "W",
+        "label": "IGBT loss: exceeds the 200 W limit"
        }
       ],
       "series": [
        {
-        "run": "switching_20k_close",
+        "run": "sic_20k_close",
         "x": "t_ms",
         "y": "torque",
-        "label": "Switching bridge"
+        "label": "SiC MOSFET"
        },
        {
         "run": "averaged_10k_close",
@@ -453,9 +479,9 @@
    "items": [
     {
      "name": "Component replacement",
-     "claim": "One source line replaces the averaged bridge with the switching bridge",
-     "say": "The two bridges have the same connections. The motor data and the controller data are common to both models.",
-     "proof": "The mean torque of the two models differs by {{comparison.mean_torque_difference_percent|2}} %."
+     "claim": "One source line replaces the bridge or the power device",
+     "say": "The three bridges have the same connections. The motor data and the controller data are common to all models.",
+     "proof": "The mean torque with the averaged bridge and with the SiC bridge differs by {{comparison.mean_torque_difference_percent|2}} %."
     },
     {
      "name": "Switching simulation",
@@ -466,12 +492,12 @@
        "label": "Upper limit of the change in ripple with the tighter solver settings"
       },
       {
-       "value": "31 s",
-       "label": "Time from the source change to the result, in a scripted session"
+       "value": "22 s",
+       "label": "Longest time from a source change to the result, for four changes in a scripted session"
       }
      ],
-     "say": "Changes to the solver, the tolerances and the step limit were not necessary.",
-     "proof": "A test repeats the simulation at two frequencies, with tolerances of 1e-8 and a step limit of 1 µs."
+     "say": "Changes to the solver, the tolerances and the step limit were not necessary. The bridge has ideal switching edges.",
+     "proof": "A test repeats the simulation for the two devices, with tolerances of 1e-8 and a step limit of 1 µs."
     },
     {
      "name": "Common parameters",
@@ -482,11 +508,11 @@
        "label": "Phase margin at 16 kHz"
       },
       {
-       "value": "{{loop_10k.step_rms_difference|1}} A",
-       "label": "RMS difference from the drive in a {{loop_10k.peak_i_q_sampled|0}} A step, at 10 kHz"
+       "value": "12 A",
+       "label": "Maximum difference from the drive in a {{loop_10k.peak_i_q_sampled|0}} A step, at 10 kHz"
       }
      ],
-     "say": "A change in switching frequency applies to the controller, the carrier, the loss and the phase margin.",
+     "say": "A change in switching frequency applies to the controller, the carrier, the loss and the phase margin. The margin model has its own motor part.",
      "proof": "A test compares the current step of the margin model with the current step of the drive."
     }
    ]
@@ -494,35 +520,45 @@
   {
    "type": "proof",
    "eyebrow": "Verification",
-   "title": "Independent calculation of the torque ripple",
+   "title": "Independent calculation of loss and ripple",
    "metrics": [
     {
-     "value": "{{frequency.worst_ripple_difference_percent|1}} %",
-     "label": "Maximum difference in ripple, 10 to 20 kHz"
+     "value": "{{frequency.worst_loss_difference_percent|2}} %",
+     "label": "Maximum difference in loss, two devices, 10 to 20 kHz"
+    },
+    {
+     "value": "{{frequency.worst_ripple_difference_percent|2}} %",
+     "label": "Maximum difference in ripple"
     }
    ],
    "reference": "A Python program that uses no Dyad code.",
-   "limits": "The loss is an estimate. At 16 kHz, the loss exceeds the limit if the on-resistance is 7 % higher. The model has no magnetic saturation and no switching transients. No hardware test data.",
+   "limits": "Typical datasheet values at 25 °C, with fast switching edges. Slower edges increase the loss. With 175 °C conduction data, the Python program gives {{hot_sic_16k.inverter_loss|0}} W for SiC at 16 kHz. No thermal model or hardware test data.",
    "chart": {
     "xlabel": "Switching frequency (kHz)",
-    "ylabel": "Torque ripple (% of torque)",
+    "ylabel": "Inverter loss (W)",
     "ymin": 0,
-    "ymax": 15,
+    "ymax": 300,
     "target": {
-     "value": 10,
+     "value": 200,
      "label": "Limit"
     },
     "series": [
      {
       "run": "frequency",
       "x": "f_khz",
-      "y": "ripple_percent",
-      "label": "Dyad"
+      "y": "igbt_loss_w",
+      "label": "IGBT, Dyad"
      },
      {
       "run": "frequency",
       "x": "f_khz",
-      "y": "reference_ripple_percent",
+      "y": "sic_loss_w",
+      "label": "SiC, Dyad"
+     },
+     {
+      "run": "loss_check",
+      "x": "f_khz",
+      "y": "inverter_loss_w",
       "label": "Python check",
       "points_only": true
      }
@@ -531,24 +567,24 @@
   },
   {
    "type": "conclusion",
-   "title": "A switching frequency of 16 kHz meets the ripple, loss and margin limits",
+   "title": "At 32 N·m and 3000 rpm, the SiC MOSFET at 16 kHz meets the ripple, loss and margin limits",
    "findings": [
     {
-     "value": "{{switching_16k.torque_ripple_percent|1}}",
-     "label": "Torque ripple. The limit is 10 %",
-     "unit": "%"
+     "value": "{{sic_16k.torque_ripple_percent|1}}",
+     "unit": "%",
+     "label": "Torque ripple. The limit is 10 %"
     },
     {
-     "value": "{{switching_16k.inverter_loss|0}}",
-     "label": "Inverter loss. The limit is 200 W",
-     "unit": "W"
+     "value": "{{sic_16k.inverter_loss|0}}",
+     "unit": "W",
+     "label": "Inverter loss. The limit is 200 W"
     },
     {
      "value": "{{margins.phase_margin_16k|0}}°",
      "label": "Phase margin. The limit is 45°"
     }
    ],
-   "meaning": "At 10 kHz and 12 kHz, the ripple exceeds the limit. At 20 kHz, the loss exceeds the limit. The loss uses example device data. Other device data can change the selected frequency."
+   "meaning": "The power device has the larger effect on the loss. The switching frequency sets the ripple. The SiC MOSFET also meets the example limits at 20 kHz. With the IGBT, the inverter loss is {{igbt_10k.inverter_loss|0}} W or more at the four frequencies. The two results use typical datasheet values at 25 °C."
   }
  ]
 }

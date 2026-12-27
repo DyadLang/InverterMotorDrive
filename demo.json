@@ -6,11 +6,11 @@
  "tier": "2h",
  "audience_role": "Power electronics or motor drive engineer who designs the inverter and its control",
  "problem": "The drive's control is designed on an averaged inverter model, which has no switching ripple. Ripple, dead time and the effect of the switching frequency show up in a second model, or on the bench.",
- "why_it_matters": "A frequency that is too low gives torque ripple above the limit, more motor loss and less phase margin. A frequency that is too high gives more switching loss than the heat sink can remove.",
+ "why_it_matters": "A frequency that is too low gives torque ripple above the limit and less phase margin. A device with too much loss exceeds the limit of the heat sink at every useful frequency.",
  "problem_source": "",
  "today": "Two models: a fast averaged one for control and system studies, and a detailed switching one for the inverter. People copy motor data and controller settings between them by hand, and the two drift apart.",
- "point": "Choose a switching frequency that you can defend on ripple, loss and control margin, by swapping one part in the model that you already used to design the control.",
- "payoff": "Find a ripple problem in the control model you already have, before hardware, and settle the switching frequency without a second set of motor data to maintain.",
+ "point": "Choose a power device and a switching frequency that you can defend on ripple, loss and control margin, in the model that you already used to design the control.",
+ "payoff": "Find a ripple or loss problem in the control model you already have, before hardware, and compare real devices without a second set of motor data to maintain.",
  "question": "Which of your drives has an averaged model and a switching model that no longer agree?",
  "discovery_questions": [
   "How do you choose the switching frequency today, and when do you learn that it was wrong?",
@@ -26,7 +26,7 @@
  "differences": [
   {
    "claim": "Swap one part, keep the rest",
-   "proof": "One line changes AveragedBridge to SwitchingBridge. The motor, controller and test are the same source, so a change to the motor data reaches both versions. Both runs are shown side by side."
+   "proof": "One line changes the bridge: averaged, SiC MOSFET or IGBT. The motor, controller and test are the same source, so a change to the motor data reaches all versions. The runs are shown side by side."
   },
   {
    "claim": "The switching model runs with the default solver settings",
@@ -53,11 +53,14 @@
   ],
   "phase margin": [
    "stability margin"
+  ],
+  "SiC MOSFET": [
+   "silicon carbide transistor"
   ]
  },
  "clean_idea": "Connect a battery, averaged bridge, three-phase motor and digital field-oriented controller. Run a torque step to 32 N m at 3000 rpm and read the phase margin.",
- "exciting_idea": "Change one line, AveragedBridge to SwitchingBridge, and run the same torque step. The mean torque stays the same, but at 10 kHz a ripple above the 10 % limit appears. Then compare 10, 12, 16 and 20 kHz: ripple must stay below 10 % of the torque and inverter loss below 200 W (2 % of 10 kW). Go back to the averaged version at the chosen frequency and confirm the phase margin.",
- "model_plan": "400 V DC supply, three-phase bridge, phase current sensors, three-phase permanent-magnet motor (4 pole pairs, 10 kW at 3000 rpm), test bench at constant speed. A digital controller samples once per switching period: Clarke and Park transforms, d/q current control, inverse transforms, space-vector modulation to three duty cycles. AveragedBridge and SwitchingBridge share one interface. SwitchingBridge has a carrier and three legs; each leg has two MOSFETs, body diodes and dead time. Input: torque request and switching frequency. Outputs: phase currents, torque, inverter loss. Leaves out: switching edges of finite slope, reverse recovery, capacitances, magnetic saturation, iron loss from the ripple, EMC and sensor noise. The controller samples at the switching frequency, so a higher frequency also shortens its delay. Switching loss is an estimate from energy per ampere. Dyad features: replaceable components, clocked controllers next to continuous circuits, linear analysis for margins.",
+ "exciting_idea": "Change one line, IGBTBridge to SiCBridge, and run the same torque step at 16 kHz. The ripple stays the same and the inverter loss falls from above the 200 W budget to below it. Before that, AveragedBridge to SiCBridge shows a ripple that the averaged model hides. Then compare 10, 12, 16 and 20 kHz for both devices, and confirm the phase margin.",
+ "model_plan": "400 V DC supply, three-phase bridge, phase current sensors, three-phase permanent-magnet motor (4 pole pairs, 10 kW at 3000 rpm), test bench at constant speed. A digital controller samples once per switching period: Clarke and Park transforms, d/q current control, inverse transforms, space-vector modulation to three duty cycles. AveragedBridge and SwitchingBridge share one interface. SwitchingBridge has a carrier and three legs; each leg has two switches, a diode across each and dead time. SiCBridge and IGBTBridge set the data of two real 650 V devices from public datasheets. Input: torque request and switching frequency. Outputs: phase currents, torque, inverter loss. Leaves out: switching edges of finite slope, reverse recovery, capacitances, magnetic saturation, iron loss from the ripple, EMC and sensor noise. The controller samples at the switching frequency, so a higher frequency also shortens its delay. Switching loss is an estimate from energy per ampere. Dyad features: replaceable components, clocked controllers next to continuous circuits, linear analysis for margins.",
  "same_model": true,
  "critics": [
   "working_engineer",
@@ -73,7 +76,7 @@
   },
   {
    "text": "At 10 kHz the switching version shows a torque ripple above the 10 % limit",
-   "run": "switching_10k",
+   "run": "sic_10k",
    "metric": "torque_ripple_percent",
    "op": ">",
    "value": 10
@@ -86,22 +89,29 @@
    "value": 1
   },
   {
-   "text": "At the chosen frequency the ripple is at most 10 % of the torque",
-   "run": "switching_16k",
+   "text": "SiC at 16 kHz: the ripple is at most 10 % of the torque",
+   "run": "sic_16k",
    "metric": "torque_ripple_percent",
    "op": "<=",
    "value": 10
   },
   {
-   "text": "At the chosen frequency the inverter loss is at most 200 W",
-   "run": "switching_16k",
+   "text": "SiC at 16 kHz: the inverter loss is at most 200 W",
+   "run": "sic_16k",
    "metric": "inverter_loss",
    "op": "<=",
    "value": 200
   },
   {
-   "text": "At 20 kHz the loss passes the 200 W budget, so the choice has two sides",
-   "run": "switching_20k",
+   "text": "SiC at 20 kHz: the inverter loss is at most 200 W",
+   "run": "sic_20k",
+   "metric": "inverter_loss",
+   "op": "<=",
+   "value": 200
+  },
+  {
+   "text": "IGBT at 10 kHz: the loss exceeds 200 W already at the lowest frequency, so the device decides",
+   "run": "igbt_10k",
    "metric": "inverter_loss",
    "op": ">",
    "value": 200
@@ -114,29 +124,36 @@
    "value": 45
   },
   {
-   "text": "Phase margin is at least 45 degrees at the chosen frequency",
+   "text": "Phase margin is at least 45 degrees at 16 kHz",
    "run": "margins",
    "metric": "phase_margin_16k",
    "op": ">=",
    "value": 45
   },
   {
-   "text": "Torque ripple agrees with an independent event-by-event calculation within 3 %",
-   "run": "reference_10k",
-   "metric": "ripple_difference_percent",
+   "text": "Torque ripple agrees with an independent calculation within 3 %",
+   "run": "frequency",
+   "metric": "worst_ripple_difference_percent",
+   "op": "<=",
+   "value": 3
+  },
+  {
+   "text": "Inverter loss of both devices agrees with an independent calculation within 3 %",
+   "run": "frequency",
+   "metric": "worst_loss_difference_percent",
    "op": "<=",
    "value": 3
   },
   {
    "text": "The torque step never passes the 90 A current limit",
-   "run": "switching_10k",
+   "run": "sic_10k",
    "metric": "peak_current",
    "op": "<=",
    "value": 90
   },
   {
    "text": "A new switching run is ready within 60 s of the change",
-   "run": "switching_10k",
+   "run": "sic_10k",
    "metric": "wait_time_s",
    "op": "<=",
    "value": 60
@@ -196,7 +213,7 @@
   },
   "by_hand_steps": {
    "pass": true,
-   "evidence": "Copied the text from by-hand.md into a clean copy and ran all three versions: 32.00 N m with 0.007, 4.195 and 2.666 N m ripple, the same as the saved runs."
+   "evidence": "Copied the text from by-hand.md into a clean copy and ran every step: averaged, SiC and IGBT at 10 and 16 kHz gave the same torque, ripple and loss as the saved runs."
   },
   "recording_tested": {
    "pass": false,
@@ -218,16 +235,16 @@
  },
  "live": {
   "purpose": "design",
-  "form": "diagram",
+  "form": "agent",
   "why_this_form": "",
-  "action": "In MotorDrive, replace AveragedBridge with SwitchingBridge. Run the analysis AveragedTransient again.",
-  "analysis": "AveragedTransient",
-  "shows": "The mean torque stays the same and the torque ripple exceeds the 10 % limit",
+  "action": "In InverterMotorDrive, replace IGBTBridge with SiCBridge in IGBTMotorDrive. Compile the model and run IGBTTransient with f_sw = 16e3. Report the mean inverter loss and the torque ripple from 20 ms to 25 ms.",
+  "analysis": "IGBTTransient",
+  "shows": "The inverter loss falls below the 200 W limit and the torque ripple stays almost the same",
   "sciml": "",
-  "before": "averaged_10k",
-  "after": "switching_10k",
-  "metric": "torque_ripple",
+  "before": "igbt_16k",
+  "after": "sic_16k",
+  "metric": "inverter_loss",
   "tries": [],
-  "later": "Dyad Studio is not available on this computer. The presenter practices the edit on the call computer. A script made the same source edit; see runs/live_change.log."
+  "later": "The Dyad Agent is not available on this computer. The presenter practices the request three times on the call computer. A script made the same source change in 19 s; see runs/live_change.log."
  }
 }

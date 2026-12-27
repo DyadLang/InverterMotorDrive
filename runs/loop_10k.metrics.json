@@ -7,19 +7,19 @@
  "metrics": {
   "final_difference": {
    "unit": "A",
-   "value": 7.109467276222858e-6
+   "value": 6.8582615000423175e-6
   },
   "peak_i_q_continuous": {
    "unit": "A",
-   "value": 67.4231306544239
+   "value": 67.46494456810116
   },
   "peak_i_q_sampled": {
    "unit": "A",
-   "value": 67.88773371361765
+   "value": 67.92666390451613
   },
   "step_rms_difference": {
    "unit": "A",
-   "value": 2.621263418994174
+   "value": 2.622434004861538
   }
  }
 }

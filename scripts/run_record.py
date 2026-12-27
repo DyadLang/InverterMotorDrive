@@ -18,8 +18,11 @@ import reference
 
 load = lambda n: json.loads((RUNS / f"{n}.metrics.json").read_text())
 value = lambda r, k: r["metrics"][k]["value"]
+DEVICES, FREQUENCIES = ("sic", "igbt"), (10, 12, 16, 20)
+MODELS = {"sic": "SwitchingMotorDrive", "igbt": "IGBTMotorDrive"}
+CASES = [f"{d}_{k}k" for d in DEVICES for k in FREQUENCIES]
 runs = []
-for n in ["averaged_10k", "switching_10k", "switching_12k", "switching_16k", "switching_20k", "loop_10k", "margins"]:
+for n in ["averaged_10k"] + CASES + ["loop_10k", "margins"]:
     r = load(n)
     r["model"] = r.pop("component").split(".")[-1]
     r["model_hash"] = hashes[r["model"]]
@@ -28,40 +31,60 @@ for n in ["averaged_10k", "switching_10k", "switching_12k", "switching_16k", "sw
     runs.append(r)
 by_id = {r["id"]: r for r in runs}
 
-averaged, switching = by_id["averaged_10k"], by_id["switching_10k"]
+averaged, switching = by_id["averaged_10k"], by_id["sic_10k"]
 difference = 100 * abs(value(switching, "mean_torque") / value(averaged, "mean_torque") - 1)
-runs.append({"id": "comparison", "model": "SwitchingMotorDrive", "model_hash": hashes["SwitchingMotorDrive"], "csv": "switching_10k.csv",
+runs.append({"id": "comparison", "model": "SwitchingMotorDrive", "model_hash": hashes["SwitchingMotorDrive"], "csv": "sic_10k.csv",
              "inputs": {"f_sw": 10e3}, "metrics": {"mean_torque_difference_percent": {"value": difference, "unit": "%"},
              "step_peak_difference": {"value": abs(value(by_id["loop_10k"], "peak_i_q_sampled") - value(by_id["loop_10k"], "peak_i_q_continuous")), "unit": "A"}}})
-for k in (10, 12, 16, 20):
-    ref = reference.simulate(k * 1e3)
-    ripple = value(by_id[f"switching_{k}k"], "torque_ripple")
-    runs.append({"id": f"reference_{k}k", "kind": "reference", "source": "scripts/reference.py", "inputs": {"f_sw": k * 1e3}, "metrics": {
-        "torque_ripple": {"value": ref["torque_ripple"], "unit": "N m"}, "mean_torque": {"value": ref["mean_torque"], "unit": "N m"},
-        "ripple_difference_percent": {"value": 100 * abs(ripple / ref["torque_ripple"] - 1), "unit": "%"}}})
+for d in DEVICES:
+    for k in FREQUENCIES:
+        ref, run = reference.simulate(k * 1e3, d), by_id[f"{d}_{k}k"]
+        percent = lambda name: {"value": 100 * abs(value(run, name) / ref[name] - 1), "unit": "%"}
+        runs.append({"id": f"reference_{d}_{k}k", "kind": "reference", "source": "scripts/reference.py", "inputs": {"f_sw": k * 1e3}, "metrics": {
+            "torque_ripple": {"value": ref["torque_ripple"], "unit": "N m"}, "mean_torque": {"value": ref["mean_torque"], "unit": "N m"},
+            "inverter_loss": {"value": ref["inverter_loss"], "unit": "W"},
+            "ripple_difference_percent": percent("torque_ripple"), "loss_difference_percent": percent("inverter_loss")}})
+        # Datasheet values for a hot device. A check in Python only, not a Dyad run
+        hot = reference.simulate(k * 1e3, d + "_hot")
+        runs.append({"id": f"hot_{d}_{k}k", "kind": "reference", "source": "scripts/reference.py --hot", "inputs": {"f_sw": k * 1e3},
+                     "metrics": {"inverter_loss": {"value": hot["inverter_loss"], "unit": "W"}}})
 by_id = {r["id"]: r for r in runs}
 
-# One table for the frequency decision. It also holds the runs that have no curve of their own
-table = [[k, value(by_id[f"switching_{k}k"], "torque_ripple_percent"),
-          100 * value(by_id[f"reference_{k}k"], "torque_ripple") / value(by_id[f"reference_{k}k"], "mean_torque"),
-          value(by_id[f"switching_{k}k"], "conduction_loss"), value(by_id[f"switching_{k}k"], "inverter_loss"),
-          value(by_id["margins"], f"phase_margin_{k}k")] for k in (10, 12, 16, 20)]
+# One table for the device and frequency decision. It also holds the runs that have no curve of their own
 with open(RUNS / "frequency.csv", "w") as f:
-    print("f_khz,ripple_percent,reference_ripple_percent,conduction_loss_w,inverter_loss_w,phase_margin_deg", file=f)
-    for row in table:
+    print("f_khz,sic_ripple_percent,igbt_ripple_percent,sic_loss_w,igbt_loss_w,sic_loss_python_w,igbt_loss_python_w,phase_margin_deg", file=f)
+    for k in FREQUENCIES:
+        row = [k] + [value(by_id[f"{d}_{k}k"], m) for m in ("torque_ripple_percent", "inverter_loss") for d in DEVICES]
+        row += [value(by_id[f"reference_{d}_{k}k"], "inverter_loss") for d in DEVICES] + [value(by_id["margins"], f"phase_margin_{k}k")]
         print(*(round(v, 4) for v in row), sep=",", file=f)
-worst = max(value(by_id[f"reference_{k}k"], "ripple_difference_percent") for k in (10, 12, 16, 20))
+# The Python loss of both devices in one list, for the chart in the deck
+with open(RUNS / "loss_check.csv", "w") as f:
+    print("f_khz,inverter_loss_w", file=f)
+    for n in CASES:
+        print(n.split("_")[1][:-1], round(value(by_id[f"reference_{n}"], "inverter_loss"), 4), sep=",", file=f)
+runs.append({"id": "loss_check", "kind": "reference", "source": "scripts/reference.py", "csv": "loss_check.csv", "inputs": {}, "metrics": {}})
+worst = lambda name: {"value": max(value(by_id[f"reference_{n}"], name) for n in CASES), "unit": "%"}
 runs.append({"id": "frequency", "model": "SwitchingMotorDrive", "model_hash": hashes["SwitchingMotorDrive"], "csv": "frequency.csv",
-             "inputs": {"f_sw": [10e3, 12e3, 16e3, 20e3]}, "metrics": {"worst_ripple_difference_percent": {"value": worst, "unit": "%"},
-                         # Switching energies between which 16 kHz is within the loss budget and 20 kHz isn't
-                         "e_sw_low": {"value": 30 * (200 - table[3][3]) / (table[3][4] - table[3][3]), "unit": "uJ/A"},
-                         "e_sw_high": {"value": 30 * (200 - table[2][3]) / (table[2][4] - table[2][3]), "unit": "uJ/A"}}})
+             "inputs": {"f_sw": [1e3 * k for k in FREQUENCIES]}, "metrics": {
+                 "worst_ripple_difference_percent": worst("ripple_difference_percent"),
+                 "worst_loss_difference_percent": worst("loss_difference_percent")}})
 for r in runs:
     r.setdefault("csv", "frequency.csv")
 # A close look at the ripple: the first 2 ms of the last electrical period
-for n in ["averaged_10k"] + [f"switching_{k}k" for k in (10, 12, 16, 20)]:
+for n in ["averaged_10k"] + CASES:
     lines = (RUNS / f"{n}_steady.csv").read_text().splitlines()
-    (RUNS / f"{n}_close.csv").write_text("\n".join([lines[0]] + [l for l in lines[1:] if float(l.split(",")[0]) <= 22]) + "\n")
+    rows = [[float(x) for x in l.split(",")] for l in lines[1:]]
+    # The loss has a short pulse in each dead time, so its average over two switching periods is also saved
+    t, p = [r[0] for r in rows], [r[-1] for r in rows]
+    window, total = 2 / by_id[n]["inputs"]["f_sw"] * 1e3, [0.0]
+    for k in range(1, len(t)):
+        total.append(total[-1] + (t[k] - t[k - 1]) * (p[k] + p[k - 1]) / 2)
+    step = t[1] - t[0]
+    def integral(x):
+        k = min(int((x - t[0]) / step), len(t) - 2)
+        return total[k] + (total[k + 1] - total[k]) * (x - t[k]) / step
+    kept = [r + [(integral(r[0] + window / 2) - integral(r[0] - window / 2)) / window] for r in rows if 20.1 <= r[0] <= 22.1]
+    (RUNS / f"{n}_close.csv").write_text("\n".join([lines[0] + ",inverter_loss_mean"] + [",".join(f"{x:.7g}" for x in r) for r in kept]) + "\n")
     runs.append({**by_id[n], "id": f"{n}_close", "csv": f"{n}_close.csv"})
 by_id = {r["id"]: r for r in runs}
 
@@ -78,7 +101,7 @@ record = {"dyad_version": kernel, "platform": platform.system(), "date": datetim
           "library_commit": git("rev-parse", "HEAD"), "library_clean": not git("status", "--porcelain"),
           "tests": {"passed": "--tests-passed" in sys.argv, "log": "runs/tests.log"}, "runs": runs,
           "models": [{"id": n, "component": f"InverterMotorDrive.{n}", "library": ".", "screenshots": []}
-                     for n in ("MotorDrive", "SwitchingMotorDrive", "CurrentLoop")]}
+                     for n in ("MotorDrive", "SwitchingMotorDrive", "IGBTMotorDrive", "CurrentLoop")]}
 old = json.loads((RUNS / "run_record.json").read_text()) if (RUNS / "run_record.json").exists() else {}
 for m in record["models"]:
     m["screenshots"] = next((o["screenshots"] for o in old.get("models", []) if o["id"] == m["id"]), [])

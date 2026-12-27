@@ -1,1 +1,3 @@
-1a508f4b8c140164322e18023fb6c779b0f9bab738d543cf92776d3a5655e31f
+7b1e274cf192a7ec6377dc1e43d975e23c8e533afbefa74a28b18bd07e47c2d9
+relocked: Wording only: 'exceeds' in place of 'passes' in one criterion.
+relocked: The placeholder device was replaced by two real devices from public datasheets, as the owner asked. The criterion that 20 kHz passes the loss budget belonged to the placeholder. The new loss criteria were written before any run, after a rough hand estimate.

@@ -1,10 +1,16 @@
+TEST_GROUP=Swap
 Test Summary:                                  | Pass  Total     Time
-Swap the averaged bridge for the switching one |   12     12  1m59.4s
-Test Summary:                                          | Pass  Total     Time
-Only 16 kHz meets the ripple limit and the loss budget |   12     12  2m01.8s
+Swap the averaged bridge for the switching one |   12     12  1m18.4s
+TEST_GROUP=Devices
+Test Summary:                                  | Pass  Total     Time
+Two real devices at four switching frequencies |   48     48  2m44.7s
+Test Summary:                                              | Pass  Total   Time
+Conduction voltage of each device at the simulated current |    4      4  26.5s
+TEST_GROUP=Settings
 Test Summary:                                    | Pass  Total     Time
-The ripple doesn't depend on the solver settings |    8      8  2m00.7s
+The ripple doesn't depend on the solver settings |   12     12  2m02.2s
+TEST_GROUP=Loop
 Test Summary:                      | Pass  Total   Time
-Phase margin of both current loops |    8      8  47.1s
+Phase margin of both current loops |    8      8  28.0s
 Test Summary:                                                        | Pass  Total     Time
-The sampled controller and the margin model agree on the torque step |    6      6  1m55.6s
+The sampled controller and the margin model agree on the torque step |    6      6  1m11.5s

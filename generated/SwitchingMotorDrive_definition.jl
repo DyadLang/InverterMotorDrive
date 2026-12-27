@@ -5,15 +5,15 @@
 
 
 @doc Markdown.doc"""
-   SwitchingMotorDrive(; name, f_sw, V_dc, torque, t_step, w_bench, w_bw, i_max, p, Rs, Ld, Lq, psi_m, R_on, E_sw, __overrides)
+   SwitchingMotorDrive(; name, f_sw, V_dc, torque, t_step, w_bench, w_bw, i_max, p, Rs, Ld, Lq, psi_m, __overrides)
 
-The same drive with real switching. The bridge is the only difference.
+The same drive with silicon carbide MOSFETs that switch. The bridge is the only difference.
 
 ## Parameters:
 
 | Name         | Description                         | Units  |   Default value |
 | ------------ | ----------------------------------- | ------ | --------------- |
-| `f_sw`         | Switching frequency. The controller samples once per switching period                         | --  |   10e3 |
+| `f_sw`         | Switching frequency in Hz. The controller samples once per switching period                         | --  |   10e3 |
 | `V_dc`         | DC supply voltage                         | V  |   400 |
 | `torque`         | Requested torque after the step                         | N.m  |   32 |
 | `t_step`         | Time of the torque step                         | s  |   5e-3 |
@@ -25,10 +25,8 @@ The same drive with real switching. The bridge is the only difference.
 | `Ld`         | Direct-axis inductance                         | H  |   0.2e-3 |
 | `Lq`         | Quadrature-axis inductance                         | H  |   0.4e-3 |
 | `psi_m`         | Magnet flux linkage, peak                         | Wb  |   0.08 |
-| `R_on`         | On-resistance of one inverter switch at its operating temperature                         | Ω  |   20e-3 |
-| `E_sw`         | Energy that one switch loses per ampere in each switching period, at 400 V. An assumed value                         | J/A  |   30e-6 |
 """
-@component function SwitchingMotorDrive(; name = nothing, var"f_sw"=Float64(10000.0), var"V_dc"=Float64(400), var"torque"=Float64(32), var"t_step"=0.005, var"w_bench"=3000 * 2 * pi / 60, var"w_bw"=2 * pi * 500, var"i_max"=Float64(90), var"p"=Float64(4), var"Rs"=0.05, var"Ld"=0.0002, var"Lq"=0.0004, var"psi_m"=0.08, var"R_on"=0.02, var"E_sw"=0.00003, __overrides = Dict{String, Any}())
+@component function SwitchingMotorDrive(; name = nothing, var"f_sw"=Float64(10000.0), var"V_dc"=Float64(400), var"torque"=Float64(32), var"t_step"=0.005, var"w_bench"=3000 * 2 * pi / 60, var"w_bw"=2 * pi * 500, var"i_max"=Float64(90), var"p"=Float64(4), var"Rs"=0.05, var"Ld"=0.0002, var"Lq"=0.0004, var"psi_m"=0.08, __overrides = Dict{String, Any}())
   isnothing(name) && throw(ArgumentError("""
     The `name` keyword must be provided. Please consider using the `@named` macro,
     like so:
@@ -59,8 +57,6 @@ The same drive with real switching. The bridge is the only difference.
   haskey(__overrides, "Ld") && (Ld = pop!(__overrides, "Ld"))
   haskey(__overrides, "Lq") && (Lq = pop!(__overrides, "Lq"))
   haskey(__overrides, "psi_m") && (psi_m = pop!(__overrides, "psi_m"))
-  haskey(__overrides, "R_on") && (R_on = pop!(__overrides, "R_on"))
-  haskey(__overrides, "E_sw") && (E_sw = pop!(__overrides, "E_sw"))
 
   ### Structural Parameters (functions)
 
@@ -108,12 +104,6 @@ The same drive with real switching. The bridge is the only difference.
   __local__psi_m = psi_m
   append!(__params, @parameters (psi_m::Real), [description = "Magnet flux linkage, peak"])
   __dyad_seed_parameter!(__initial_conditions, __bindings, psi_m, __local__psi_m)
-  __local__R_on = R_on
-  append!(__params, @parameters (R_on::Real), [description = "On-resistance of one inverter switch at its operating temperature"])
-  __dyad_seed_parameter!(__initial_conditions, __bindings, R_on, __local__R_on)
-  __local__E_sw = E_sw
-  append!(__params, @parameters (E_sw::Real), [description = "Energy that one switch loses per ampere in each switching period, at 400 V. An assumed value"])
-  __dyad_seed_parameter!(__initial_conditions, __bindings, E_sw, __local__E_sw)
 
   ### Final Parameters (assignments)
 
@@ -139,9 +129,9 @@ The same drive with real switching. The bridge is the only difference.
   # Subcomponent controller of type InverterMotorDrive.FieldOrientedController
   __sub_controller_overrides = __pop_subcomponent_overrides!(__overrides, "controller")
   push!(__systems, @named controller = InverterMotorDrive.FieldOrientedController(; Ts=1 / f_sw, w_bw=w_bw, p=p, Rs=Rs, Ld=Ld, Lq=Lq, psi_m=psi_m, __overrides = __sub_controller_overrides))
-  # Subcomponent bridge of type InverterMotorDrive.SwitchingBridge
+  # Subcomponent bridge of type InverterMotorDrive.SiCBridge
   __sub_bridge_overrides = __pop_subcomponent_overrides!(__overrides, "bridge")
-  push!(__systems, @named bridge = InverterMotorDrive.SwitchingBridge(; f_sw=f_sw, R_on=R_on, E_sw=E_sw, __overrides = __sub_bridge_overrides))
+  push!(__systems, @named bridge = InverterMotorDrive.SiCBridge(; f_sw=f_sw, __overrides = __sub_bridge_overrides))
   # Subcomponent current_sensor of type InverterMotorDrive.PhaseCurrentSensor
   __sub_current_sensor_overrides = __pop_subcomponent_overrides!(__overrides, "current_sensor")
   push!(__systems, @named current_sensor = InverterMotorDrive.PhaseCurrentSensor(; __overrides = __sub_current_sensor_overrides))

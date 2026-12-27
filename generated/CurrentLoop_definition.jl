@@ -5,7 +5,7 @@
 
 
 @doc Markdown.doc"""
-   CurrentLoop(; name, f_sw, V_dc, torque, t_step, w_bench, w_bw, i_max, p, Rs, Ld, Lq, psi_m, R_on, E_sw, __overrides)
+   CurrentLoop(; name, f_sw, V_dc, torque, t_step, w_bench, w_bw, i_max, p, Rs, Ld, Lq, psi_m, R_on, __overrides)
 
 Continuous version of the current loop, for the phase margin.
 
@@ -17,7 +17,7 @@ sampling. It works in the d/q frame, where a turning motor has a steady operatin
 
 | Name         | Description                         | Units  |   Default value |
 | ------------ | ----------------------------------- | ------ | --------------- |
-| `f_sw`         | Switching frequency. The controller samples once per switching period                         | --  |   10e3 |
+| `f_sw`         | Switching frequency in Hz. The controller samples once per switching period                         | --  |   10e3 |
 | `V_dc`         | DC supply voltage                         | V  |   400 |
 | `torque`         | Requested torque after the step                         | N.m  |   32 |
 | `t_step`         | Time of the torque step                         | s  |   5e-3 |
@@ -29,10 +29,9 @@ sampling. It works in the d/q frame, where a turning motor has a steady operatin
 | `Ld`         | Direct-axis inductance                         | H  |   0.2e-3 |
 | `Lq`         | Quadrature-axis inductance                         | H  |   0.4e-3 |
 | `psi_m`         | Magnet flux linkage, peak                         | Wb  |   0.08 |
-| `R_on`         | On-resistance of one inverter switch at its operating temperature                         | Ω  |   20e-3 |
-| `E_sw`         | Energy that one switch loses per ampere in each switching period, at 400 V. An assumed value                         | J/A  |   30e-6 |
+| `R_on`         | On-resistance of one switch. The value of `SiCBridge`                         | Ω  |   19e-3 |
 """
-@component function CurrentLoop(; name = nothing, var"f_sw"=Float64(10000.0), var"V_dc"=Float64(400), var"torque"=Float64(32), var"t_step"=0.005, var"w_bench"=3000 * 2 * pi / 60, var"w_bw"=2 * pi * 500, var"i_max"=Float64(90), var"p"=Float64(4), var"Rs"=0.05, var"Ld"=0.0002, var"Lq"=0.0004, var"psi_m"=0.08, var"R_on"=0.02, var"E_sw"=0.00003, __overrides = Dict{String, Any}())
+@component function CurrentLoop(; name = nothing, var"f_sw"=Float64(10000.0), var"V_dc"=Float64(400), var"torque"=Float64(32), var"t_step"=0.005, var"w_bench"=3000 * 2 * pi / 60, var"w_bw"=2 * pi * 500, var"i_max"=Float64(90), var"p"=Float64(4), var"Rs"=0.05, var"Ld"=0.0002, var"Lq"=0.0004, var"psi_m"=0.08, var"R_on"=0.019, __overrides = Dict{String, Any}())
   isnothing(name) && throw(ArgumentError("""
     The `name` keyword must be provided. Please consider using the `@named` macro,
     like so:
@@ -64,7 +63,6 @@ sampling. It works in the d/q frame, where a turning motor has a steady operatin
   haskey(__overrides, "Lq") && (Lq = pop!(__overrides, "Lq"))
   haskey(__overrides, "psi_m") && (psi_m = pop!(__overrides, "psi_m"))
   haskey(__overrides, "R_on") && (R_on = pop!(__overrides, "R_on"))
-  haskey(__overrides, "E_sw") && (E_sw = pop!(__overrides, "E_sw"))
 
   ### Structural Parameters (functions)
 
@@ -113,11 +111,8 @@ sampling. It works in the d/q frame, where a turning motor has a steady operatin
   append!(__params, @parameters (psi_m::Real), [description = "Magnet flux linkage, peak"])
   __dyad_seed_parameter!(__initial_conditions, __bindings, psi_m, __local__psi_m)
   __local__R_on = R_on
-  append!(__params, @parameters (R_on::Real), [description = "On-resistance of one inverter switch at its operating temperature"])
+  append!(__params, @parameters (R_on::Real), [description = "On-resistance of one switch. The value of `SiCBridge`"])
   __dyad_seed_parameter!(__initial_conditions, __bindings, R_on, __local__R_on)
-  __local__E_sw = E_sw
-  append!(__params, @parameters (E_sw::Real), [description = "Energy that one switch loses per ampere in each switching period, at 400 V. An assumed value"])
-  __dyad_seed_parameter!(__initial_conditions, __bindings, E_sw, __local__E_sw)
 
   ### Final Parameters (assignments)
 

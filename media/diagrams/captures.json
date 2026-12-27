@@ -3,35 +3,42 @@
   "model": "MotorDrive",
   "component": "InverterMotorDrive.MotorDrive",
   "how": "dyad render",
-  "source_hash": "23ba73f68124760eba3aec23f7c7f42f2650850ceb322e07d044d3ffa64b05be",
+  "source_hash": "b8fd4625cb68bc3089740afaef1e2fec92ae7e89ac1cc1a80e3ab537905b75e4",
   "sha256": "3ab8d3580f8801e7c5d183102dc29c2729f9062b53ffdda251ba72e7e9bc4462"
  },
  "media/diagrams/SwitchingBridge.png": {
   "model": "MotorDrive",
   "component": "InverterMotorDrive.SwitchingBridge",
   "how": "dyad render",
-  "source_hash": "23ba73f68124760eba3aec23f7c7f42f2650850ceb322e07d044d3ffa64b05be",
+  "source_hash": "b8fd4625cb68bc3089740afaef1e2fec92ae7e89ac1cc1a80e3ab537905b75e4",
   "sha256": "56efbbaf635c33d20a1455b384c6217d3ac9f8a9aeb044b95ad4fd87bf258159"
  },
  "media/diagrams/FieldOrientedController.png": {
   "model": "MotorDrive",
   "component": "InverterMotorDrive.FieldOrientedController",
   "how": "dyad render",
-  "source_hash": "23ba73f68124760eba3aec23f7c7f42f2650850ceb322e07d044d3ffa64b05be",
+  "source_hash": "b8fd4625cb68bc3089740afaef1e2fec92ae7e89ac1cc1a80e3ab537905b75e4",
   "sha256": "0fe26ec69b73db794100deddc2e408dfe87c8b9948ee713a9d6ab340cf58d567"
  },
  "media/diagrams/CurrentLoop.png": {
   "model": "CurrentLoop",
   "component": "InverterMotorDrive.CurrentLoop",
   "how": "dyad render",
-  "source_hash": "23ba73f68124760eba3aec23f7c7f42f2650850ceb322e07d044d3ffa64b05be",
+  "source_hash": "b8fd4625cb68bc3089740afaef1e2fec92ae7e89ac1cc1a80e3ab537905b75e4",
   "sha256": "f364e18f4143bb5bebe5f876f1cc16e18ed9d389f43c716a52e6bc68026a880d"
  },
  "media/diagrams/SwitchingMotorDrive.png": {
   "model": "SwitchingMotorDrive",
   "component": "InverterMotorDrive.SwitchingMotorDrive",
   "how": "dyad render",
-  "source_hash": "23ba73f68124760eba3aec23f7c7f42f2650850ceb322e07d044d3ffa64b05be",
-  "sha256": "7cf0913b8c4a98aac7e98fbdeec4b1937d1e856cb768a89314c8bff91fe4f96f"
+  "source_hash": "b8fd4625cb68bc3089740afaef1e2fec92ae7e89ac1cc1a80e3ab537905b75e4",
+  "sha256": "a178a14f20eb8eb6a87d88ea4662663cd6b18fedfcca15eb155e1d5a498e860e"
+ },
+ "media/diagrams/IGBTMotorDrive.png": {
+  "model": "IGBTMotorDrive",
+  "component": "InverterMotorDrive.IGBTMotorDrive",
+  "how": "dyad render",
+  "source_hash": "b8fd4625cb68bc3089740afaef1e2fec92ae7e89ac1cc1a80e3ab537905b75e4",
+  "sha256": "a5b187d9b521203d2498035680bad06e18f14639411520f8e268f061444334a7"
  }
 }

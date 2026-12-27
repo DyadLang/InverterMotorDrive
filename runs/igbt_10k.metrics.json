@@ -1,0 +1,57 @@
+{
+ "component": "InverterMotorDrive.IGBTMotorDrive",
+ "id": "igbt_10k",
+ "inputs": {
+  "f_sw": 10000.0
+ },
+ "metrics": {
+  "conduction_loss": {
+   "unit": "W",
+   "value": 183.97985087739602
+  },
+  "gate_edges": {
+   "unit": "-",
+   "value": 600
+  },
+  "gate_edges_expected": {
+   "unit": "-",
+   "value": 600
+  },
+  "inverter_loss": {
+   "unit": "W",
+   "value": 227.82426295393498
+  },
+  "mean_torque": {
+   "unit": "N m",
+   "value": 32.00375955119058
+  },
+  "peak_current": {
+   "unit": "A",
+   "value": 70.06019268091904
+  },
+  "repeat_time_s": {
+   "unit": "s",
+   "value": 12.750368795
+  },
+  "solver_steps": {
+   "unit": "-",
+   "value": 39739
+  },
+  "switching_loss": {
+   "unit": "W",
+   "value": 43.84441207653898
+  },
+  "torque_ripple": {
+   "unit": "N m",
+   "value": 4.255693085310369
+  },
+  "torque_ripple_percent": {
+   "unit": "%",
+   "value": 13.297478624357593
+  },
+  "wait_time_s": {
+   "unit": "s",
+   "value": 13.341818726
+  }
+ }
+}

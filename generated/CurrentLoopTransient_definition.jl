@@ -185,6 +185,7 @@ export CurrentLoopTransient__System
   var"maxiters"::Int = 0
   # Solve the model's linear algebraic loops inline during compilation. Turn this off if compilation fails because the equations have a cycle.
   var"inline_linear_sccs"::Bool = true
+  # Switching frequency in Hz
   var"f_sw"::Float64 = 10000.0
   # Continuous version of the current loop, for the phase margin.
   # 

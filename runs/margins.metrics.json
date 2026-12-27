@@ -12,35 +12,35 @@
  "metrics": {
   "gain_margin_10k": {
    "unit": "dB",
-   "value": 9.853997762628751
+   "value": 9.853412042585484
   },
   "gain_margin_12k": {
    "unit": "dB",
-   "value": 11.293461426680869
+   "value": 11.293125108108919
   },
   "gain_margin_16k": {
    "unit": "dB",
-   "value": 13.638884538528888
+   "value": 13.638734578335727
   },
   "gain_margin_20k": {
    "unit": "dB",
-   "value": 15.495381069997908
+   "value": 15.495297165935787
   },
   "phase_margin_10k": {
    "unit": "deg",
-   "value": 53.37414540302413
+   "value": 53.33462904069975
   },
   "phase_margin_12k": {
    "unit": "deg",
-   "value": 58.28841915142135
+   "value": 58.24946940651219
   },
   "phase_margin_16k": {
    "unit": "deg",
-   "value": 64.57182609732945
+   "value": 64.53317394631736
   },
   "phase_margin_20k": {
    "unit": "deg",
-   "value": 68.41337390420671
+   "value": 68.37478742453187
   }
  }
 }

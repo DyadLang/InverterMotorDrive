@@ -5,20 +5,24 @@
 
 
 @doc Markdown.doc"""
-   SwitchingBridge(; name, f_sw, R_on, E_sw, V_ref, t_dead, V_f, __overrides)
+   SwitchingBridge(; name, f_sw, R_on, E_sw, V_ref, V_on, reverse_channel, t_dead, V_f, R_f, __overrides)
 
-Bridge with six switches, driven by triangle PWM with dead time.
+Bridge with six switches, driven by triangle PWM with dead time. The device data are parameters.
+`SiCBridge` and `IGBTBridge` set them for two real devices.
 
 ## Parameters:
 
 | Name         | Description                         | Units  |   Default value |
 | ------------ | ----------------------------------- | ------ | --------------- |
 | `f_sw`         | Switching frequency                         | Hz  |   10e3 |
-| `R_on`         | On-resistance of one switch                         | Ω  |   20e-3 |
-| `E_sw`         | Energy lost per ampere switched on and off once, at `V_ref`                         | J/A  |   30e-6 |
+| `R_on`         | On-resistance of one switch                         | Ω  |    |
+| `E_sw`         | Energy lost per ampere switched on and off once, at `V_ref`                         | J/A  |    |
 | `V_ref`         | DC voltage at which `E_sw` holds                         | V  |   400 |
+| `V_on`         | Voltage across a conducting switch at zero current. 0 for a MOSFET                         | V  |    |
+| `reverse_channel`         | True if the switch also conducts in reverse, like a MOSFET. An IGBT leaves that to its diode                         | --  |    |
 | `t_dead`         | Time in which both switches of a leg are off                         | s  |   0.5e-6 |
-| `V_f`         | Forward voltage of the body diodes                         | V  |   1.5 |
+| `V_f`         | Diode voltage at zero current                         | V  |    |
+| `R_f`         | Diode resistance                         | Ω  |    |
 
 ## Connectors
 
@@ -39,7 +43,7 @@ Bridge with six switches, driven by triangle PWM with dead time.
 | `P_sw`         | Switching loss, estimated                         | W  |
 | `P_loss`         | Total loss                         | W  |
 """
-@component function SwitchingBridge(; name = nothing, var"f_sw"=Float64(10000.0), var"R_on"=0.02, var"E_sw"=0.00003, var"V_ref"=Float64(400), var"t_dead"=5e-7, var"V_f"=1.5, __overrides = Dict{String, Any}())
+@component function SwitchingBridge(; name = nothing, var"f_sw"=Float64(10000.0), var"R_on"=nothing, var"E_sw"=nothing, var"V_ref"=Float64(400), var"V_on"=nothing, var"reverse_channel"=nothing, var"t_dead"=5e-7, var"V_f"=nothing, var"R_f"=nothing, __overrides = Dict{String, Any}())
   isnothing(name) && throw(ArgumentError("""
     The `name` keyword must be provided. Please consider using the `@named` macro,
     like so:
@@ -62,8 +66,11 @@ Bridge with six switches, driven by triangle PWM with dead time.
   haskey(__overrides, "R_on") && (R_on = pop!(__overrides, "R_on"))
   haskey(__overrides, "E_sw") && (E_sw = pop!(__overrides, "E_sw"))
   haskey(__overrides, "V_ref") && (V_ref = pop!(__overrides, "V_ref"))
+  haskey(__overrides, "V_on") && (V_on = pop!(__overrides, "V_on"))
+  haskey(__overrides, "reverse_channel") && (reverse_channel = pop!(__overrides, "reverse_channel"))
   haskey(__overrides, "t_dead") && (t_dead = pop!(__overrides, "t_dead"))
   haskey(__overrides, "V_f") && (V_f = pop!(__overrides, "V_f"))
+  haskey(__overrides, "R_f") && (R_f = pop!(__overrides, "R_f"))
 
   ### Structural Parameters (functions)
 
@@ -90,12 +97,21 @@ Bridge with six switches, driven by triangle PWM with dead time.
   __local__V_ref = V_ref
   append!(__params, @parameters (V_ref::Real), [description = "DC voltage at which `E_sw` holds"])
   __dyad_seed_parameter!(__initial_conditions, __bindings, V_ref, __local__V_ref)
+  __local__V_on = V_on
+  append!(__params, @parameters (V_on::Real), [description = "Voltage across a conducting switch at zero current. 0 for a MOSFET"])
+  __dyad_seed_parameter!(__initial_conditions, __bindings, V_on, __local__V_on)
+  __local__reverse_channel = reverse_channel
+  append!(__params, @parameters (reverse_channel::Bool), [description = "True if the switch also conducts in reverse, like a MOSFET. An IGBT leaves that to its diode"])
+  __dyad_seed_parameter!(__initial_conditions, __bindings, reverse_channel, __local__reverse_channel)
   __local__t_dead = t_dead
   append!(__params, @parameters (t_dead::Real), [description = "Time in which both switches of a leg are off"])
   __dyad_seed_parameter!(__initial_conditions, __bindings, t_dead, __local__t_dead)
   __local__V_f = V_f
-  append!(__params, @parameters (V_f::Real), [description = "Forward voltage of the body diodes"])
+  append!(__params, @parameters (V_f::Real), [description = "Diode voltage at zero current"])
   __dyad_seed_parameter!(__initial_conditions, __bindings, V_f, __local__V_f)
+  __local__R_f = R_f
+  append!(__params, @parameters (R_f::Real), [description = "Diode resistance"])
+  __dyad_seed_parameter!(__initial_conditions, __bindings, R_f, __local__R_f)
 
   ### Final Parameters (assignments)
 
@@ -134,13 +150,13 @@ Bridge with six switches, driven by triangle PWM with dead time.
   push!(__systems, @named carrier = InverterMotorDrive.TriangleCarrier(; f_sw=f_sw, __overrides = __sub_carrier_overrides))
   # Subcomponent leg_a of type InverterMotorDrive.SwitchingLeg
   __sub_leg_a_overrides = __pop_subcomponent_overrides!(__overrides, "leg_a")
-  push!(__systems, @named leg_a = InverterMotorDrive.SwitchingLeg(; R_on=R_on, V_f=V_f, d_dead=t_dead * f_sw, __overrides = __sub_leg_a_overrides))
+  push!(__systems, @named leg_a = InverterMotorDrive.SwitchingLeg(; V_on=V_on, R_on=R_on, V_f=V_f, R_f=R_f, reverse_channel=reverse_channel, d_dead=t_dead * f_sw, __overrides = __sub_leg_a_overrides))
   # Subcomponent leg_b of type InverterMotorDrive.SwitchingLeg
   __sub_leg_b_overrides = __pop_subcomponent_overrides!(__overrides, "leg_b")
-  push!(__systems, @named leg_b = InverterMotorDrive.SwitchingLeg(; R_on=R_on, V_f=V_f, d_dead=t_dead * f_sw, __overrides = __sub_leg_b_overrides))
+  push!(__systems, @named leg_b = InverterMotorDrive.SwitchingLeg(; V_on=V_on, R_on=R_on, V_f=V_f, R_f=R_f, reverse_channel=reverse_channel, d_dead=t_dead * f_sw, __overrides = __sub_leg_b_overrides))
   # Subcomponent leg_c of type InverterMotorDrive.SwitchingLeg
   __sub_leg_c_overrides = __pop_subcomponent_overrides!(__overrides, "leg_c")
-  push!(__systems, @named leg_c = InverterMotorDrive.SwitchingLeg(; R_on=R_on, V_f=V_f, d_dead=t_dead * f_sw, __overrides = __sub_leg_c_overrides))
+  push!(__systems, @named leg_c = InverterMotorDrive.SwitchingLeg(; V_on=V_on, R_on=R_on, V_f=V_f, R_f=R_f, reverse_channel=reverse_channel, d_dead=t_dead * f_sw, __overrides = __sub_leg_c_overrides))
 
   ### Check there are no unmatched overrides
   isempty(__overrides) || throw(ArgumentError("overrides: [$(join(keys(__overrides), ", "))] don't match names found in model. These names may exist in the model but could have been conditionally excluded. Override keys are dotted paths as written in Dyad source (e.g. inner.rate)."))

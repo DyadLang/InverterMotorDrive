@@ -6,19 +6,33 @@ using InverterMotorDrive
 const IMD = InverterMotorDrive
 const ROOT = pkgdir(IMD)
 const SOURCE = joinpath(ROOT, "dyad", "my_drive.dyad")
-occursin("AveragedBridge", read(SOURCE, String)) || error("Start with the averaged bridge in $SOURCE")
 
-ripple(sol) = (x = sol(0.02:1e-7:0.025, idxs = sol.prob.f.sys.motor.tau_em).u; maximum(x) - minimum(x))
-println("averaged: ripple ", ripple(IMD.MyTorqueStep().sol), " N m")
+average(x) = sum(x) / length(x)
+function report(name, sol)
+    m, t = sol.prob.f.sys, range(0.02, 0.025; length = 50_001)
+    x = sol(t, idxs = m.motor.tau_em).u
+    println(name, ": mean torque ", average(x), " N m, ripple ", maximum(x) - minimum(x), " N m, inverter loss ",
+        average(sol(t, idxs = m.bridge.P_loss).u), " W")
+end
 
-edit = time()
-write(SOURCE, replace(read(SOURCE, String), "AveragedBridge" => "SwitchingBridge"))
-run(pipeline(Cmd([split(ENV["DYAD"]); "compile"; ROOT]); stdout = devnull, stderr = devnull))
-compiled = time()
-Base.include(IMD, joinpath(ROOT, "generated", "MyDrive_definition.jl"))
-Base.include(IMD, joinpath(ROOT, "generated", "MyTorqueStep_definition.jl"))
-sol = Base.invokelatest(() -> IMD.MyTorqueStep().sol)
-done = time()
-println("switching: ripple ", Base.invokelatest(ripple, sol), " N m")
-println("Dyad compile: ", round(compiled - edit; digits = 1), " s")
-println("from the edit to the result: ", round(done - edit; digits = 1), " s")
+"Changes `from` to `to` in the source, compiles, loads and runs the result."
+function change(name, from, to)
+    text = read(SOURCE, String)
+    occursin(from, text) || error("No $from in $SOURCE")
+    start = time()
+    write(SOURCE, replace(text, from => to))
+    run(pipeline(Cmd([split(ENV["DYAD"]); "compile"; ROOT]); stdout = devnull, stderr = devnull))
+    compiled = time()
+    Base.include(IMD, joinpath(ROOT, "generated", "MyDrive_definition.jl"))
+    Base.include(IMD, joinpath(ROOT, "generated", "MyTorqueStep_definition.jl"))
+    sol = Base.invokelatest(() -> IMD.MyTorqueStep().sol)
+    done = time()
+    Base.invokelatest(report, name, sol)
+    println("  Dyad compile ", round(compiled - start; digits = 1), " s, from the edit to the result ", round(done - start; digits = 1), " s")
+end
+
+report("averaged, 10 kHz", IMD.MyTorqueStep().sol)
+change("IGBT, 10 kHz", "AveragedBridge", "IGBTBridge")
+change("IGBT, 16 kHz", "extends DriveData()", "extends DriveData(f_sw = 16e3)")
+change("SiC, 16 kHz", "IGBTBridge", "SiCBridge")
+change("SiC, 10 kHz", "extends DriveData(f_sw = 16e3)", "extends DriveData()")

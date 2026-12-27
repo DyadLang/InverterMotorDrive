@@ -4,20 +4,31 @@
 "Torque step with the averaged bridge."
 analysis AveragedTransient
   extends TransientAnalysis(stop = 0.025)
+  "Switching frequency in Hz"
   structural parameter f_sw::Real = 10e3
   model = MotorDrive(f_sw = f_sw)
 end
 
-"The same torque step with the switching bridge."
+"The same torque step with silicon carbide MOSFETs that switch."
 analysis SwitchingTransient
   extends TransientAnalysis(stop = 0.025)
+  "Switching frequency in Hz"
   structural parameter f_sw::Real = 10e3
   model = SwitchingMotorDrive(f_sw = f_sw)
+end
+
+"The same torque step with silicon IGBTs."
+analysis IGBTTransient
+  extends TransientAnalysis(stop = 0.025)
+  "Switching frequency in Hz"
+  structural parameter f_sw::Real = 10e3
+  model = IGBTMotorDrive(f_sw = f_sw)
 end
 
 "The same torque step with the continuous current loop."
 analysis CurrentLoopTransient
   extends TransientAnalysis(stop = 0.025)
+  "Switching frequency in Hz"
   structural parameter f_sw::Real = 10e3
   model = CurrentLoop(f_sw = f_sw)
 end
@@ -25,6 +36,7 @@ end
 "Sensitivity and margins of the q-axis current loop at 32 N m and 3000 rpm."
 analysis QLoopMargins
   extends DyadControlSystems.ClosedLoopSensitivityAnalysis(analysis_points = ["current_q"], t = 0.024, wl = 10, wu = 1e6)
+  "Switching frequency in Hz"
   structural parameter f_sw::Real = 10e3
   model = CurrentLoop(f_sw = f_sw)
 end
@@ -32,6 +44,7 @@ end
 "Sensitivity and margins of the d-axis current loop at the same point."
 analysis DLoopMargins
   extends DyadControlSystems.ClosedLoopSensitivityAnalysis(analysis_points = ["current_d"], t = 0.024, wl = 10, wu = 1e6)
+  "Switching frequency in Hz"
   structural parameter f_sw::Real = 10e3
   model = CurrentLoop(f_sw = f_sw)
 end
