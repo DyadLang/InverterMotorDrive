@@ -1,0 +1,45 @@
+{
+ "component": "InverterMotorDrive.SynchronousBuck",
+ "id": "buck_dead_0ns",
+ "inputs": {
+  "t_dead": 0.0
+ },
+ "metrics": {
+  "channel_heat_10A": {
+   "unit": "W",
+   "value": 9.070062250415315
+  },
+  "diode_heat_10A": {
+   "unit": "W",
+   "value": 2.2603378058931204e-8
+  },
+  "efficiency_10A": {
+   "unit": "%",
+   "value": 92.49172599395341
+  },
+  "energy_difference_percent": {
+   "unit": "%",
+   "value": 0.014963681936388437
+  },
+  "final_error_percent": {
+   "unit": "%",
+   "value": 0.17422072179316866
+  },
+  "largest_step_error_percent": {
+   "unit": "%",
+   "value": 2.750822906352675
+  },
+  "loss_10A": {
+   "unit": "W",
+   "value": 9.741424924319745
+  },
+  "loss_5A": {
+   "unit": "W",
+   "value": 9.07167829076765
+  },
+  "peak_current_high": {
+   "unit": "A",
+   "value": 121.49874828536261
+  }
+ }
+}

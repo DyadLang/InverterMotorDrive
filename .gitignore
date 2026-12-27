@@ -15,7 +15,7 @@ __pycache__/
 
 # Presenter and planning files stay local
 /by-hand.md
-/talk-track.md
+talk-track.md
 /reviews/
 /ideas.md
 /clock.json

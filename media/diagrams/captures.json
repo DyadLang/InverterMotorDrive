@@ -82,5 +82,12 @@
   "how": "dyad render",
   "source_hash": "45aefad6a217870a050f57e7e462172e2eeafba5e94fcee92bb01439e53631fb",
   "sha256": "eecdbef808d708b543c6b2265e49fa243a6db7efc547a1b9b277175a3b0b1a4a"
+ },
+ "media/diagrams/ProfileDrive.png": {
+  "model": "ProfileDrive",
+  "component": "InverterMotorDrive.ProfileDrive",
+  "how": "dyad render",
+  "source_hash": "45aefad6a217870a050f57e7e462172e2eeafba5e94fcee92bb01439e53631fb",
+  "sha256": "d0096b25a0a85e73cbc4ff613df14bc9dae11c627f60825efe81e869aaed526f"
  }
 }

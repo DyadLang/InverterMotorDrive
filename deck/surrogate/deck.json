@@ -1,0 +1,528 @@
+{
+ "domain": "industrial",
+ "call": "discovery",
+ "forbidden_words": [],
+ "typed_numbers": {
+  "400 V": "supply, dyad/drive.dyad",
+  "16 kHz": "frequency of the fit runs",
+  "40 N·m": "range of the fit",
+  "3000 rpm": "range of the fit",
+  "25 °C": "condition of the device data",
+  "2 %": "error limit, demo.json acceptance",
+  "100 times": "speed limit, demo.json acceptance",
+  "24": "fit runs, runs/surrogate/profiles.json",
+  "44": "count of the values in dyad/surrogate_data.dyad",
+  "40 ms": "stop time of ProfileTransient",
+  "0.5 µs": "dtmax of ProfileTransient",
+  "5 ms": "scripts/save_surrogate.jl",
+  "62.5 µs": "1 / 16 kHz",
+  "eight": "check runs",
+  "32": "24 fit runs and 8 check runs"
+ },
+ "slides": [
+  {
+   "type": "title",
+   "title": "Surrogate Model of an Inverter Motor Drive for System Simulation",
+   "subtitle": "Torque, phase current and inverter loss from a model fitted to switching simulations",
+   "presenter": "Dyad technical demonstration",
+   "model": "DriveSurrogate",
+   "image": "media/diagrams/DriveSurrogate.png",
+   "alt": "Dyad diagram of the surrogate of the motor drive"
+  },
+  {
+   "type": "problem",
+   "eyebrow": "Motivation",
+   "title": "Simulation time of a switching motor drive in system studies",
+   "problem": "A switching model gives the torque and the loss of a motor drive with the effects of the devices and the dead time. The solver must calculate each switching edge. Thus, long profiles and studies with many runs need too much solve time.",
+   "relation": {
+    "expr": "N_edges ∝ f_sw t_sim",
+    "say": "Number of switching edges N_edges, switching frequency f_sw and simulated time t_sim. The solve time increases with the number of edges."
+   },
+   "requirement": "Within 40 N·m and 3000 rpm, the current error over all check runs must stay below 2 % RMS. The solve must be at least 100 times faster than that of the switching model.",
+   "why": [
+    {
+     "name": "Ideal models can hide device effects",
+     "say": "An averaged bridge can omit the dead time and the device loss. These effects change the current and the efficiency."
+    },
+    {
+     "name": "The loss depends on the profile",
+     "say": "The thermal load of the inverter needs the loss over a complete torque and speed profile."
+    },
+    {
+     "name": "System models contain many components",
+     "say": "The component with the smallest time step sets the solve time of the complete system."
+    }
+   ]
+  },
+  {
+   "type": "intro",
+   "eyebrow": "Model and analyses",
+   "title": "System models and scope of analysis",
+   "views": [
+    {
+     "name": "Switching drive",
+     "model": "ProfileDrive",
+     "image": "media/diagrams/ProfileDrive.png",
+     "say": "The motor drive with six silicon carbide MOSFETs at 16 kHz and 400 V. It follows a torque profile and a speed ramp.",
+     "alt": "The switching motor drive with a torque profile"
+    },
+    {
+     "name": "Surrogate",
+     "model": "DriveSurrogate",
+     "image": "media/diagrams/DriveSurrogate.png",
+     "say": "A recurrent linear model with a polynomial at the input. It calculates the mean currents of each switching period, then the torque and the loss.",
+     "alt": "The surrogate of the motor drive"
+    },
+    {
+     "name": "Surrogate test",
+     "model": "SurrogateBench",
+     "image": "media/diagrams/SurrogateBench.png",
+     "say": "The surrogate with the same torque profile and speed ramp as the switching drive.",
+     "alt": "The test of the surrogate"
+    }
+   ],
+   "analyses": [
+    {
+     "name": "Fit and check",
+     "say": "The switching drive gives 24 runs for the fit and eight other runs for the check. The torque levels and speeds are random.",
+     "runs": [
+      "surrogate",
+      "surrogate_check_8",
+      "surrogate_check_1",
+      "surrogate_check_2",
+      "surrogate_check_7"
+     ]
+    },
+    {
+     "name": "New profile",
+     "say": "One profile that is not in the fit or in the check, simulated with the two models.",
+     "runs": [
+      "profile_switching",
+      "profile_surrogate"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "product",
+   "eyebrow": "Model representation",
+   "title": "The surrogate is a Dyad component with the same source format",
+   "model": "DriveSurrogate",
+   "source": "dyad/surrogate.dyad",
+   "alt": "Dyad diagram of the surrogate",
+   "parts": [
+    {
+     "name": "Core",
+     "box": [
+      29.5,
+      23,
+      18,
+      37
+     ],
+     "say": "Calculates the next mean currents from the last two currents, the last two references and the current error.",
+     "code": "core = DriveSurrogateCore() {^core}",
+     "ask": "Show the equation for the quadrature-axis current."
+    },
+    {
+     "name": "Outputs",
+     "box": [
+      67,
+      21.5,
+      19.5,
+      42
+     ],
+     "say": "Calculates the torque, the inverter loss and the three phase currents from the two mean currents and the speed.",
+     "code": "P_loss = a * (k_loss[1] + k_loss[3] * w / 314.16) + a ^ 2 * (k_loss[2] + k_loss[4] * w / 314.16)",
+     "ask": "Plot the inverter loss as a function of the current."
+    },
+    {
+     "name": "Clock",
+     "box": [
+      13.5,
+      9,
+      9.5,
+      19
+     ],
+     "say": "Operates the core one time in each switching period of 62.5 µs. The other parts of a system can use a different step.",
+     "code": "clock = DiscreteComponents.PeriodicClock(dt = 1 / 16e3) {^clock}",
+     "ask": "List the signals that the clock samples."
+    }
+   ]
+  },
+  {
+   "type": "workflow",
+   "eyebrow": "Modeling workflow",
+   "title": "From the switching model to a component for system studies",
+   "steps": [
+    {
+     "name": "Set the test profile",
+     "feature": "Replaceable components",
+     "say": "The switching drive accepts a new torque request and a new speed ramp. The bridge, the motor and the controller do not change.",
+     "image": "media/diagrams/ProfileDrive.png",
+     "alt": "The switching drive with a torque profile"
+    },
+    {
+     "name": "Generate the data",
+     "feature": "Transient analysis",
+     "say": "The analysis runs with 32 different profiles of 40 ms. The figure shows one of the check runs.",
+     "chart": {
+      "xlabel": "Time (ms)",
+      "ylabel": "Motor torque (N·m)",
+      "ymin": -45,
+      "ymax": 45,
+      "series": [
+       {
+        "run": "surrogate_check_1",
+        "x": "t_ms",
+        "y": "torque_switching",
+        "label": "Switching model"
+       }
+      ]
+     }
+    },
+    {
+     "name": "Fit the model",
+     "feature": "Julia scripts",
+     "say": "A Julia script calculates 44 coefficients by least squares and writes them to a Dyad source file.",
+     "image": "media/diagrams/DriveSurrogate.png",
+     "alt": "The surrogate of the motor drive"
+    },
+    {
+     "name": "Use the component",
+     "feature": "Component libraries",
+     "say": "The surrogate has inputs for torque request and speed. It connects to other Dyad components like each other block.",
+     "do": "drive = DriveSurrogate()",
+     "image": "media/diagrams/SurrogateBench.png",
+     "alt": "The surrogate in its test"
+    }
+   ]
+  },
+  {
+   "type": "live",
+   "eyebrow": "Live demonstration",
+   "title": "Simulation of a new torque profile with the two models",
+   "form": "agent",
+   "action": "In InverterMotorDrive, run ProfileTransient and SurrogateTransient with their default torque levels and speeds. Report the solve time and the mean inverter loss of each run. Plot the motor torque of the two runs.",
+   "chart": {
+    "xlabel": "Time (ms)",
+    "ylabel": "Motor torque, mean of each switching period (N·m)",
+    "ymin": -45,
+    "ymax": 45,
+    "variants": [
+     {
+      "label": "Before",
+      "say": "The model calculates each edge of the six MOSFETs.",
+      "metrics": [
+       {
+        "value": "{{profile_switching.solve_time_ms|0}}",
+        "unit": "ms",
+        "label": "Solve time"
+       },
+       {
+        "value": "{{profile_switching.mean_loss|1}}",
+        "unit": "W",
+        "label": "Mean inverter loss"
+       }
+      ],
+      "series": [
+       {
+        "run": "profile_switching",
+        "x": "t_ms",
+        "y": "torque",
+        "label": "Switching model"
+       }
+      ]
+     },
+     {
+      "label": "After",
+      "say": "The torque and the loss are almost the same, {{profile_surrogate.speedup|0}} times faster.",
+      "metrics": [
+       {
+        "value": "{{profile_surrogate.solve_time_ms|0}}",
+        "unit": "ms",
+        "label": "Solve time"
+       },
+       {
+        "value": "{{profile_surrogate.mean_loss|1}}",
+        "unit": "W",
+        "label": "Mean inverter loss"
+       }
+      ],
+      "series": [
+       {
+        "run": "profile_surrogate",
+        "x": "t_ms",
+        "y": "torque",
+        "label": "Surrogate"
+       },
+       {
+        "run": "profile_switching",
+        "x": "t_ms",
+        "y": "torque",
+        "label": "Switching model",
+        "muted": true
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "type": "explore",
+   "eyebrow": "Comparison on check runs",
+   "title": "Current error below 2 % in seven of eight check runs",
+   "knob": "Check run",
+   "start": 1,
+   "say": "Four of the eight check runs, from the lowest to the largest current error. The run with the largest error starts at {{surrogate_check_7.speed_start|0}} rpm, near the maximum speed. The fit did not use these runs.",
+   "chart": {
+    "xlabel": "Time (ms)",
+    "ylabel": "Motor torque, mean of each switching period (N·m)",
+    "ymin": -45,
+    "ymax": 45,
+    "variants": [
+     {
+      "label": "Lowest error",
+      "metrics": [
+       {
+        "value": "{{surrogate_check_8.current_error_percent|1}}",
+        "unit": "%",
+        "label": "RMS current error"
+       },
+       {
+        "value": "{{surrogate_check_8.torque_error|2}}",
+        "unit": "N·m",
+        "label": "RMS torque error"
+       },
+       {
+        "value": "{{surrogate_check_8.energy_error_percent|2}}",
+        "unit": "%",
+        "label": "Error of the loss energy"
+       }
+      ],
+      "series": [
+       {
+        "run": "surrogate_check_8",
+        "x": "t_ms",
+        "y": "torque_surrogate",
+        "label": "Surrogate"
+       },
+       {
+        "run": "surrogate_check_8",
+        "x": "t_ms",
+        "y": "torque_switching",
+        "label": "Switching model",
+        "muted": true
+       }
+      ]
+     },
+     {
+      "label": "Middle",
+      "metrics": [
+       {
+        "value": "{{surrogate_check_1.current_error_percent|1}}",
+        "unit": "%",
+        "label": "RMS current error"
+       },
+       {
+        "value": "{{surrogate_check_1.torque_error|2}}",
+        "unit": "N·m",
+        "label": "RMS torque error"
+       },
+       {
+        "value": "{{surrogate_check_1.energy_error_percent|2}}",
+        "unit": "%",
+        "label": "Error of the loss energy"
+       }
+      ],
+      "series": [
+       {
+        "run": "surrogate_check_1",
+        "x": "t_ms",
+        "y": "torque_surrogate",
+        "label": "Surrogate"
+       },
+       {
+        "run": "surrogate_check_1",
+        "x": "t_ms",
+        "y": "torque_switching",
+        "label": "Switching model",
+        "muted": true
+       }
+      ]
+     },
+     {
+      "label": "Second-largest",
+      "metrics": [
+       {
+        "value": "{{surrogate_check_2.current_error_percent|1}}",
+        "unit": "%",
+        "label": "RMS current error"
+       },
+       {
+        "value": "{{surrogate_check_2.torque_error|2}}",
+        "unit": "N·m",
+        "label": "RMS torque error"
+       },
+       {
+        "value": "{{surrogate_check_2.energy_error_percent|2}}",
+        "unit": "%",
+        "label": "Error of the loss energy"
+       }
+      ],
+      "series": [
+       {
+        "run": "surrogate_check_2",
+        "x": "t_ms",
+        "y": "torque_surrogate",
+        "label": "Surrogate"
+       },
+       {
+        "run": "surrogate_check_2",
+        "x": "t_ms",
+        "y": "torque_switching",
+        "label": "Switching model",
+        "muted": true
+       }
+      ]
+     },
+     {
+      "label": "Largest error",
+      "metrics": [
+       {
+        "value": "{{surrogate_check_7.current_error_percent|1}}",
+        "unit": "%",
+        "label": "RMS current error"
+       },
+       {
+        "value": "{{surrogate_check_7.torque_error|2}}",
+        "unit": "N·m",
+        "label": "RMS torque error"
+       },
+       {
+        "value": "{{surrogate_check_7.energy_error_percent|2}}",
+        "unit": "%",
+        "label": "Error of the loss energy"
+       }
+      ],
+      "series": [
+       {
+        "run": "surrogate_check_7",
+        "x": "t_ms",
+        "y": "torque_surrogate",
+        "label": "Surrogate"
+       },
+       {
+        "run": "surrogate_check_7",
+        "x": "t_ms",
+        "y": "torque_switching",
+        "label": "Switching model",
+        "muted": true
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "type": "usp",
+   "eyebrow": "Dyad capabilities",
+   "title": "Dyad capabilities applied in this analysis",
+   "items": [
+    {
+     "name": "Readable surrogate",
+     "claim": "The equations and the coefficients are in the source code",
+     "metrics": [
+      {
+       "value": "44",
+       "unit": "coefficients",
+       "label": "In one Dyad source file"
+      }
+     ],
+     "say": "An engineer can read each equation of the surrogate. The motor and controller structure sets the form of the equations.",
+     "proof": "The surrogate runs in the same analysis type as the switching drive, and a test compares the two on the check runs."
+    },
+    {
+     "name": "One source for data and use",
+     "claim": "The switching model and its surrogate are in one library",
+     "say": "After a change to the motor or the device, the same scripts generate the data and the coefficients again.",
+     "proof": "The data come from the drive model that also gives the ripple and the loss of the switching analysis."
+    },
+    {
+     "name": "Sampled and continuous models",
+     "claim": "Discrete and continuous equations operate in one system",
+     "metrics": [
+      {
+       "value": "16 kHz",
+       "unit": "",
+       "label": "Sample frequency of the surrogate"
+      }
+     ],
+     "say": "The clock is part of the model. The solver selects its own steps for the continuous components.",
+     "proof": "The surrogate solves {{surrogate.speedup_averaged|1}} times faster than the averaged drive, which has the full controller."
+    }
+   ]
+  },
+  {
+   "type": "proof",
+   "eyebrow": "Verification",
+   "title": "Comparison with switching simulations",
+   "metrics": [
+    {
+     "value": "{{surrogate.current_error_percent|1}}",
+     "unit": "%",
+     "label": "RMS current error, all check runs"
+    },
+    {
+     "value": "{{surrogate.worst_profile_percent|1}}",
+     "unit": "%",
+     "label": "RMS current error, worst check run"
+    }
+   ],
+   "reference": "Eight switching simulations that the fit did not use. The figure shows the worst run.",
+   "limits": "Peak current error {{surrogate.peak_error_percent|0}} % at the start, {{surrogate.peak_after_start_percent|0}} % after 5 ms. No switching ripple. One drive design at 16 kHz, 400 V and 25 °C.",
+   "chart": {
+    "xlabel": "Time (ms)",
+    "ylabel": "Inverter loss, mean of each switching period (W)",
+    "ymin": 0,
+    "ymax": 250,
+    "series": [
+     {
+      "run": "surrogate_check_7",
+      "x": "t_ms",
+      "y": "loss_surrogate",
+      "label": "Surrogate"
+     },
+     {
+      "run": "surrogate_check_7",
+      "x": "t_ms",
+      "y": "loss_switching",
+      "label": "Switching model",
+      "muted": true
+     }
+    ]
+   }
+  },
+  {
+   "type": "conclusion",
+   "title": "Within 40 N·m and 3000 rpm, the surrogate meets the limits for current error and solve time",
+   "findings": [
+    {
+     "value": "{{surrogate.current_error_percent|1}}",
+     "unit": "%",
+     "label": "RMS current error over all check runs. The limit is 2 %"
+    },
+    {
+     "value": "{{profile_surrogate.speedup|0}}",
+     "unit": "times",
+     "label": "Faster solve on the new profile. The limit is 100 times"
+    },
+    {
+     "value": "{{surrogate.energy_error_percent|1}}",
+     "unit": "%",
+     "label": "Largest error of the loss energy in a check run"
+    }
+   ],
+   "meaning": "The surrogate keeps the effects of the dead time and the device loss, and it removes the switching edges from the simulation. Thus, the surrogate is applicable to long profiles and studies with many runs. The surrogate does not replace the switching model for ripple, for peak current or for a different drive design."
+  }
+ ]
+}

@@ -1,0 +1,653 @@
+{
+ "domain": "industrial",
+ "call": "discovery",
+ "forbidden_words": [],
+ "typed_numbers": {
+  "≈ 2 V_F": "two dead times in each period",
+  "5 V": "reference level, scripts/save_dead_time.jl",
+  "48 V": "supply, dyad/buck.dyad",
+  "12 V": "output, dyad/buck.dyad",
+  "200 kHz": "switching frequency, dyad/buck.dyad",
+  "5 A to 10 A": "load step, dyad/buck.dyad",
+  "5 A": "load, dyad/buck.dyad",
+  "10 A": "load, dyad/buck.dyad",
+  "5 %": "step limit, demo.json acceptance",
+  "1 %": "final limit, demo.json acceptance",
+  "0 ns": "input of the run",
+  "5 ns": "input of the run",
+  "10 ns": "input of the run",
+  "20 ns": "input of the run",
+  "40 ns": "input of the run",
+  "100 ns": "input of the run",
+  "0 to 100 ns": "inputs of the runs",
+  "100 V": "rating, datasheet",
+  "40 nC": "typical gate charge, datasheet",
+  "3.8 mΩ": "typical on-resistance, datasheet",
+  "196 nC": "typical recovery charge, datasheet",
+  "25 °C": "condition of the datasheet values",
+  "1.9 ms to 2 ms": "scripts/buck_metrics.jl",
+  "1000 A/µs": "condition of the datasheet recovery test",
+  "20,000 A/µs": "README.md, Limits of the buck converter",
+  "10e-9": "input of the run",
+  "t_dead = 0": "input of the run",
+  "46 A": "condition of the datasheet gate charge",
+  "1.9": "action",
+  "2 ms": "stop time",
+  "0.1 %": "tolerance in test/runtests.jl"
+ },
+ "slides": [
+  {
+   "type": "title",
+   "title": "Dead Time and Loss Analysis of a Synchronous Buck Converter",
+   "subtitle": "Device-level simulation of load response, switching transients and loss at 48 V to 12 V",
+   "presenter": "Dyad technical demonstration",
+   "model": "SynchronousBuck",
+   "image": "media/diagrams/SynchronousBuck.png",
+   "alt": "Dyad model of a synchronous buck converter"
+  },
+  {
+   "type": "problem",
+   "eyebrow": "Motivation",
+   "title": "Selection of the dead time in a synchronous converter",
+   "problem": "A synchronous buck converter supplies 12 V from 48 V at 200 kHz. One MOSFET must be off before the other MOSFET turns on. A short dead time causes shoot-through. A long dead time increases the diode loss.",
+   "relation": {
+    "expr": "P_diode ≈ 2 V_F I_out t_dead f_sw",
+    "say": "Diode loss P_diode, diode forward voltage V_F, output current I_out, dead time t_dead and switching frequency f_sw."
+   },
+   "requirement": "For a load step from 5 A to 10 A, the voltage error limits are 5 % in the step and 1 % at the end. The dead time must give the lowest loss at 10 A.",
+   "why": [
+    {
+     "name": "Shoot-through increases the device stress",
+     "say": "The two MOSFETs connect the supply to ground. The current pulse heats the two channels in each period."
+    },
+    {
+     "name": "The body diode has a high voltage drop",
+     "say": "In the dead time, the output current flows through the body diode. Its voltage drop is much higher than that of the channel."
+    },
+    {
+     "name": "The load step sets the output filter and the control",
+     "say": "A voltage dip outside the limit can reset the electronic loads that the converter supplies."
+    }
+   ]
+  },
+  {
+   "type": "intro",
+   "eyebrow": "Model and analyses",
+   "title": "System models and scope of analysis",
+   "views": [
+    {
+     "name": "Buck converter",
+     "model": "SynchronousBuck",
+     "image": "media/diagrams/SynchronousBuck.png",
+     "say": "Two MOSFETs with gate drivers, an output filter, a load step and a voltage controller. The MOSFET data are for the 100 V type NTMFS4D2N10MD.",
+     "alt": "The synchronous buck converter"
+    },
+    {
+     "name": "Gate charge test",
+     "model": "GateChargeBench",
+     "image": "media/diagrams/GateChargeBench.png",
+     "say": "One MOSFET with a constant gate current and a load. The test has the same conditions as the datasheet.",
+     "alt": "The gate charge test"
+    },
+    {
+     "name": "Recovery test",
+     "model": "RecoveryBench",
+     "image": "media/diagrams/RecoveryBench.png",
+     "say": "The body diode of the same MOSFET during a constant decrease of the current.",
+     "alt": "The reverse recovery test"
+    }
+   ],
+   "analyses": [
+    {
+     "name": "Device tests",
+     "say": "Gate charge and reverse recovery, for comparison with the datasheet.",
+     "runs": [
+      "gate_charge",
+      "recovery"
+     ]
+    },
+    {
+     "name": "Soft start and load step",
+     "say": "Output voltage during the start and during a load step from 5 A to 10 A.",
+     "runs": [
+      "buck",
+      "buck_step",
+      "buck_reference"
+     ]
+    },
+    {
+     "name": "Dead time",
+     "say": "Switching transient and loss at 10 A for six settings from 0 to 100 ns.",
+     "runs": [
+      "buck_dead_0ns",
+      "buck_dead_5ns",
+      "buck_dead_10ns",
+      "buck_dead_20ns",
+      "buck_dead_40ns",
+      "buck_dead_100ns",
+      "dead_time"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "product",
+   "eyebrow": "Model representation",
+   "title": "The diagram and the source code define the same model",
+   "model": "SynchronousBuck",
+   "source": "dyad/buck.dyad",
+   "alt": "Dyad model of a synchronous buck converter",
+   "parts": [
+    {
+     "name": "Upper MOSFET",
+     "box": [
+      42,
+      12.5,
+      15,
+      18
+     ],
+     "say": "The model has the channel, the variable capacitances, the gate resistance and the body diode with reverse recovery.",
+     "code": "high = PowerMOSFET(v_start = V_in) {^high}",
+     "ask": "Show the parts of the loss in the upper MOSFET."
+    },
+    {
+     "name": "Modulator",
+     "box": [
+      23,
+      73.5,
+      14.5,
+      22
+     ],
+     "say": "Compares the duty cycle with a carrier signal and adds the dead time to each turn-on.",
+     "code": "modulator = BuckModulator(f_sw = f_sw, t_dead = t_dead) {^modulator}",
+     "ask": "Decrease the dead time to 10 ns and repeat the load step."
+    },
+    {
+     "name": "Output filter",
+     "box": [
+      61,
+      19.5,
+      17,
+      25.5
+     ],
+     "say": "An inductor and a capacitor with their resistances. The filter gives the output voltage to the controller.",
+     "code": "filter = OutputFilter() {^filter}",
+     "ask": "Double the output capacitance and compare the voltage dip."
+    }
+   ]
+  },
+  {
+   "type": "workflow",
+   "eyebrow": "Modeling workflow",
+   "title": "From the device data to the converter loss",
+   "steps": [
+    {
+     "name": "Test the device",
+     "feature": "Test models",
+     "say": "A test model repeats the datasheet test. The gate charge is {{gate_charge.total|0}} nC, and the typical datasheet value is 40 nC.",
+     "chart": {
+      "xlabel": "Gate charge (nC)",
+      "ylabel": "Gate voltage (V)",
+      "ymin": 0,
+      "ymax": 14,
+      "series": [
+       {
+        "run": "gate_charge",
+        "x": "charge_nC",
+        "y": "gate_voltage",
+        "label": "Gate voltage"
+       }
+      ]
+     }
+    },
+    {
+     "name": "Assemble the converter",
+     "feature": "Component libraries",
+     "say": "Connect the MOSFETs, gate drivers, filter, load and controller. The test and the converter use the same MOSFET component.",
+     "image": "media/diagrams/SynchronousBuck.png",
+     "alt": "The assembled buck converter"
+    },
+    {
+     "name": "Simulate the load step",
+     "feature": "Transient analysis",
+     "say": "The lowest output voltage is {{buck.lowest_after_step|2}} V. The largest error is {{buck.largest_step_error_percent|1}} %, and the limit is 5 %.",
+     "chart": {
+      "xlabel": "Time (ms)",
+      "ylabel": "Output voltage (V)",
+      "ymin": 0,
+      "ymax": 14,
+      "series": [
+       {
+        "run": "buck",
+        "x": "t_ms",
+        "y": "v_out",
+        "label": "Output voltage"
+       }
+      ]
+     }
+    },
+    {
+     "name": "Compare the dead times",
+     "feature": "Analysis parameters",
+     "say": "The dead time is a parameter of the analysis. Each setting is a complete simulation from the start of the converter.",
+     "do": "BuckTransient(t_dead = 10e-9)",
+     "chart": {
+      "xlabel": "Dead time (ns)",
+      "ylabel": "Loss at 10 A (W)",
+      "ymin": 0,
+      "ymax": 10,
+      "series": [
+       {
+        "run": "dead_time",
+        "x": "t_dead_ns",
+        "y": "loss_w",
+        "label": "Total loss"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "live",
+   "eyebrow": "Live demonstration",
+   "title": "Shoot-through without a dead time",
+   "form": "agent",
+   "action": "In InverterMotorDrive, run BuckTransient with t_dead = 0 and with t_dead = 10e-9. For each run, report the mean loss from 1.9 ms to 2 ms and the peak current of the upper MOSFET at turn-on.",
+   "chart": {
+    "xlabel": "Time after the lower gate voltage decreases to 5 V (ns)",
+    "ylabel": "Current of the upper MOSFET (A)",
+    "ymin": -10,
+    "ymax": 130,
+    "variants": [
+     {
+      "label": "Before",
+      "say": "Without a dead time, the two MOSFETs conduct at the same time.",
+      "metrics": [
+       {
+        "value": "{{buck_dead_0ns.loss_10A|1}}",
+        "unit": "W",
+        "label": "Mean loss at 10 A"
+       },
+       {
+        "value": "{{buck_dead_0ns.peak_current_high|0}}",
+        "unit": "A",
+        "label": "Peak current"
+       }
+      ],
+      "series": [
+       {
+        "run": "buck_dead_0ns",
+        "x": "t_ns",
+        "y": "current_high",
+        "label": "Dead time 0 ns"
+       }
+      ]
+     },
+     {
+      "label": "After",
+      "say": "With 10 ns, the current pulse and the loss decrease. The remaining pulse is mostly diode recovery.",
+      "metrics": [
+       {
+        "value": "{{buck_dead_10ns.loss_10A|1}}",
+        "unit": "W",
+        "label": "Mean loss at 10 A"
+       },
+       {
+        "value": "{{buck_dead_10ns.peak_current_high|0}}",
+        "unit": "A",
+        "label": "Peak current"
+       }
+      ],
+      "series": [
+       {
+        "run": "buck_dead_10ns",
+        "x": "t_ns",
+        "y": "current_high",
+        "label": "Dead time 10 ns"
+       },
+       {
+        "run": "buck_dead_0ns",
+        "x": "t_ns",
+        "y": "current_high",
+        "label": "Dead time 0 ns",
+        "muted": true
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "type": "explore",
+   "eyebrow": "Dead time comparison",
+   "title": "A dead time of 10 ns gives the lowest loss at 10 A",
+   "knob": "Dead time",
+   "start": 2,
+   "say": "Gate voltages at the turn-on of the upper MOSFET, at 10 A. At 0 ns and 5 ns, the gate voltages overlap. At more than 10 ns, the diode loss increases. At 5 A, 20 ns gives the lowest loss.",
+   "chart": {
+    "xlabel": "Time after the lower gate voltage decreases to 5 V (ns)",
+    "ylabel": "Gate voltage (V)",
+    "ymin": -2,
+    "ymax": 12,
+    "variants": [
+     {
+      "label": "0 ns",
+      "metrics": [
+       {
+        "value": "{{buck_dead_0ns.loss_10A|2}}",
+        "unit": "W",
+        "label": "Total loss at 10 A"
+       },
+       {
+        "value": "{{buck_dead_0ns.channel_heat_10A|2}}",
+        "unit": "W",
+        "label": "Channel loss"
+       },
+       {
+        "value": "{{buck_dead_0ns.diode_heat_10A|2}}",
+        "unit": "W",
+        "label": "Diode loss"
+       }
+      ],
+      "series": [
+       {
+        "run": "buck_dead_0ns",
+        "x": "t_ns",
+        "y": "gate_low",
+        "label": "Lower MOSFET"
+       },
+       {
+        "run": "buck_dead_0ns",
+        "x": "t_ns",
+        "y": "gate_high",
+        "label": "Upper MOSFET"
+       }
+      ]
+     },
+     {
+      "label": "5 ns",
+      "metrics": [
+       {
+        "value": "{{buck_dead_5ns.loss_10A|2}}",
+        "unit": "W",
+        "label": "Total loss at 10 A"
+       },
+       {
+        "value": "{{buck_dead_5ns.channel_heat_10A|2}}",
+        "unit": "W",
+        "label": "Channel loss"
+       },
+       {
+        "value": "{{buck_dead_5ns.diode_heat_10A|2}}",
+        "unit": "W",
+        "label": "Diode loss"
+       }
+      ],
+      "series": [
+       {
+        "run": "buck_dead_5ns",
+        "x": "t_ns",
+        "y": "gate_low",
+        "label": "Lower MOSFET"
+       },
+       {
+        "run": "buck_dead_5ns",
+        "x": "t_ns",
+        "y": "gate_high",
+        "label": "Upper MOSFET"
+       }
+      ]
+     },
+     {
+      "label": "10 ns",
+      "metrics": [
+       {
+        "value": "{{buck_dead_10ns.loss_10A|2}}",
+        "unit": "W",
+        "label": "Total loss at 10 A"
+       },
+       {
+        "value": "{{buck_dead_10ns.channel_heat_10A|2}}",
+        "unit": "W",
+        "label": "Channel loss"
+       },
+       {
+        "value": "{{buck_dead_10ns.diode_heat_10A|2}}",
+        "unit": "W",
+        "label": "Diode loss"
+       }
+      ],
+      "series": [
+       {
+        "run": "buck_dead_10ns",
+        "x": "t_ns",
+        "y": "gate_low",
+        "label": "Lower MOSFET"
+       },
+       {
+        "run": "buck_dead_10ns",
+        "x": "t_ns",
+        "y": "gate_high",
+        "label": "Upper MOSFET"
+       }
+      ]
+     },
+     {
+      "label": "20 ns",
+      "metrics": [
+       {
+        "value": "{{buck_dead_20ns.loss_10A|2}}",
+        "unit": "W",
+        "label": "Total loss at 10 A"
+       },
+       {
+        "value": "{{buck_dead_20ns.channel_heat_10A|2}}",
+        "unit": "W",
+        "label": "Channel loss"
+       },
+       {
+        "value": "{{buck_dead_20ns.diode_heat_10A|2}}",
+        "unit": "W",
+        "label": "Diode loss"
+       }
+      ],
+      "series": [
+       {
+        "run": "buck_dead_20ns",
+        "x": "t_ns",
+        "y": "gate_low",
+        "label": "Lower MOSFET"
+       },
+       {
+        "run": "buck_dead_20ns",
+        "x": "t_ns",
+        "y": "gate_high",
+        "label": "Upper MOSFET"
+       }
+      ]
+     },
+     {
+      "label": "40 ns",
+      "metrics": [
+       {
+        "value": "{{buck_dead_40ns.loss_10A|2}}",
+        "unit": "W",
+        "label": "Total loss at 10 A"
+       },
+       {
+        "value": "{{buck_dead_40ns.channel_heat_10A|2}}",
+        "unit": "W",
+        "label": "Channel loss"
+       },
+       {
+        "value": "{{buck_dead_40ns.diode_heat_10A|2}}",
+        "unit": "W",
+        "label": "Diode loss"
+       }
+      ],
+      "series": [
+       {
+        "run": "buck_dead_40ns",
+        "x": "t_ns",
+        "y": "gate_low",
+        "label": "Lower MOSFET"
+       },
+       {
+        "run": "buck_dead_40ns",
+        "x": "t_ns",
+        "y": "gate_high",
+        "label": "Upper MOSFET"
+       }
+      ]
+     },
+     {
+      "label": "100 ns",
+      "metrics": [
+       {
+        "value": "{{buck_dead_100ns.loss_10A|2}}",
+        "unit": "W",
+        "label": "Total loss at 10 A"
+       },
+       {
+        "value": "{{buck_dead_100ns.channel_heat_10A|2}}",
+        "unit": "W",
+        "label": "Channel loss"
+       },
+       {
+        "value": "{{buck_dead_100ns.diode_heat_10A|2}}",
+        "unit": "W",
+        "label": "Diode loss"
+       }
+      ],
+      "series": [
+       {
+        "run": "buck_dead_100ns",
+        "x": "t_ns",
+        "y": "gate_low",
+        "label": "Lower MOSFET"
+       },
+       {
+        "run": "buck_dead_100ns",
+        "x": "t_ns",
+        "y": "gate_high",
+        "label": "Upper MOSFET"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "type": "usp",
+   "eyebrow": "Dyad capabilities",
+   "title": "Dyad capabilities applied in this analysis",
+   "items": [
+    {
+     "name": "Physical device model",
+     "claim": "The loss comes from the device equations",
+     "metrics": [
+      {
+       "value": "{{buck.channel_heat_10A|2}}",
+       "unit": "W",
+       "label": "Channel loss at 10 A and 40 ns"
+      },
+      {
+       "value": "{{buck.diode_heat_10A|2}}",
+       "unit": "W",
+       "label": "Diode loss at 10 A and 40 ns"
+      }
+     ],
+     "say": "The source code of the MOSFET is open for inspection and change. No table of switching energies is necessary.",
+     "proof": "The heat of all parts agrees with the net input power within {{buck.energy_difference_percent|2}} % of the loss."
+    },
+    {
+     "name": "One model for two time scales",
+     "claim": "One simulation contains the switching edges and the load response",
+     "metrics": [
+      {
+       "value": "{{buck.solver_steps_thousand|0}}",
+       "unit": "thousand",
+       "label": "Accepted solver steps in 2 ms"
+      },
+      {
+       "value": "{{buck.repeat_time_s|0}}",
+       "unit": "s",
+       "label": "Repeated analysis, on a Linux workstation"
+      }
+     ],
+     "say": "The solver decreases its step at each switching edge and increases it between the edges.",
+     "proof": "A test runs the converter with the default solver and tolerances. Only the limit on the number of steps is higher."
+    },
+    {
+     "name": "Component reuse",
+     "claim": "The device tests and the converter use the same component",
+     "say": "A change to the MOSFET data applies to the datasheet tests and to the converter.",
+     "proof": "The tests compare the on-resistance, the gate charge and the reverse recovery with the datasheet."
+    }
+   ]
+  },
+  {
+   "type": "proof",
+   "eyebrow": "Verification",
+   "title": "Comparison with datasheet and Python results",
+   "metrics": [
+    {
+     "value": "{{recovery.charge|0}}",
+     "unit": "nC",
+     "label": "Recovery charge (datasheet: 196 nC)"
+    },
+    {
+     "value": "{{buck_reference.dip_difference_percent|0}}",
+     "unit": "%",
+     "label": "Difference in voltage dip from Python"
+    }
+   ],
+   "reference": "Typical datasheet values at 25 °C, and an averaged Python model.",
+   "limits": "No circuit inductance, ringing, core loss or temperature effect. The diode data come from a fit at 1000 A/µs, and the converter exceeds 20,000 A/µs.",
+   "chart": {
+    "xlabel": "Time (ms)",
+    "ylabel": "Output voltage (V)",
+    "ymin": 11.5,
+    "ymax": 12.3,
+    "series": [
+     {
+      "run": "buck_step",
+      "x": "t_ms",
+      "y": "v_out",
+      "label": "Dyad, switching model"
+     },
+     {
+      "run": "buck_reference",
+      "x": "t_ms",
+      "y": "v_out",
+      "label": "Python, averaged model",
+      "muted": true
+     }
+    ]
+   }
+  },
+  {
+   "type": "conclusion",
+   "title": "With a dead time of 10 ns, the converter meets the voltage limits with the lowest loss at 10 A",
+   "findings": [
+    {
+     "value": "{{buck_dead_10ns.largest_step_error_percent|1}}",
+     "unit": "%",
+     "label": "Voltage error in the load step. The limit is 5 %"
+    },
+    {
+     "value": "{{buck_dead_10ns.final_error_percent|2}}",
+     "unit": "%",
+     "label": "Voltage error at the end. The limit is 1 %"
+    },
+    {
+     "value": "{{buck_dead_10ns.loss_10A|1}}",
+     "unit": "W",
+     "label": "Loss at 10 A, the lowest of six settings"
+    }
+   ],
+   "meaning": "Without a dead time, shoot-through increases the loss to {{buck_dead_0ns.loss_10A|1}} W. At 100 ns, the diode loss increases the total to {{buck_dead_100ns.loss_10A|1}} W. A dead time that is too short costs more than one that is too long. A real driver has a timing tolerance, so 20 ns is the safer setting, with {{buck_dead_20ns.loss_10A|1}} W."
+  }
+ ]
+}

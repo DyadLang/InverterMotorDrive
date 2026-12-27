@@ -3,7 +3,7 @@ using Test
 
 const IMD = InverterMotorDrive
 
-# TEST_GROUP selects "Swap", "Devices", "Settings", "Loop", "Buck" or "Surrogate"; the default runs all of them.
+# TEST_GROUP selects "Swap", "Devices", "Settings", "Loop", "Buck", "DeadTime", "Surrogate" or "NewProfile"; the default runs all of them.
 const GROUP = get(ENV, "TEST_GROUP", "All")
 
 average(x) = sum(x) / length(x)
@@ -192,5 +192,42 @@ if GROUP in ("All", "Surrogate")
             means = [sum(sol(range(x - 0.5 / 16e3, x + 0.5 / 16e3; length = 101)[1:end-1], idxs = b).u) / 100 for x in middle]
             @test rms(block(middle, idxs = a).u .- means) < 0.04 * 65.8
         end
+    end
+end
+
+if GROUP in ("All", "DeadTime")
+    @testset "Loss of the buck converter at six dead times" begin
+        # Each run has its own process, because two models can't be built at the same time in one process
+        function dead_time(n, limits = "")
+            code = """
+                using InverterMotorDrive
+                include(joinpath(pkgdir(InverterMotorDrive), "scripts", "buck_metrics.jl"))
+                r = buck(InverterMotorDrive.BuckTransient(; t_dead = $n * 1e-9, $limits).sol)
+                println("result ", join((r.full.loss, r.full.diode, r.full.balance, r.step_error, r.final_error), " "))"""
+            lines = readlines(`$(Base.julia_cmd()) --startup-file=no --project=$(Base.active_project()) -e $code`)
+            loss, diode, balance, step_error, final_error = parse.(Float64, split(only(filter(startswith("result "), lines)))[2:end])
+            return (; loss, diode, balance, step_error, final_error)
+        end
+        settings = [0, 5, 10, 20, 40, 100]
+        jobs = [[(n, "") for n in settings]; (10, "abstol = 1e-7, reltol = 1e-7")]
+        results = asyncmap(job -> dead_time(job...), jobs; ntasks = clamp(Sys.CPU_THREADS ÷ 2, 1, 7))
+        runs, tight = Dict(zip(settings, results)), results[end]
+        @test argmin(n -> runs[n].loss, settings) == 10
+        @test runs[0].loss > 4 * runs[10].loss
+        @test all(r -> r.step_error < 0.05 && r.final_error < 0.01 && r.balance < 1e-3, results)
+        # Extra diode loss by hand: two dead times in each period, 10 A at 0.75 V
+        @test runs[100].diode - runs[40].diode ≈ 2 * 0.75 * 10 * 60e-9 * 200e3 rtol = 0.05
+        # Tighter tolerances give the same loss
+        @test tight.loss ≈ runs[10].loss rtol = 0.01
+    end
+end
+
+if GROUP in ("All", "NewProfile")
+    include(joinpath(pkgdir(IMD), "scripts", "save_surrogate_profiles.jl"))
+    @testset "Both models on a profile that is in neither the fit nor the check" begin
+        c = new_profile()
+        @test all(p -> p.levels != [0, 20, -10, 35, 5, -30, 15, 32], [surrogate_profiles("fit"); surrogate_profiles("check")])
+        @test rms(current_error(c)) < 0.02
+        @test sum(c.block.loss) ≈ sum(c.full.loss) rtol = 0.01
     end
 end

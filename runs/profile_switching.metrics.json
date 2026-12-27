@@ -1,0 +1,15 @@
+{
+ "component": "InverterMotorDrive.ProfileDrive",
+ "id": "profile_switching",
+ "inputs": {},
+ "metrics": {
+  "mean_loss": {
+   "unit": "W",
+   "value": 60.7239782739713
+  },
+  "solve_time_ms": {
+   "unit": "ms",
+   "value": 2493.858835
+  }
+ }
+}

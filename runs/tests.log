@@ -24,3 +24,9 @@ Buck converter from a cold start, with the default solver settings |   13     13
 TEST_GROUP=Surrogate
 Test Summary:                                     | Pass  Total     Time
 The surrogate on profiles that the fit never used |    8      8  2m16.4s
+TEST_GROUP=DeadTime
+Test Summary:                                | Pass  Total     Time
+Loss of the buck converter at six dead times |    5      5  2m12.5s
+TEST_GROUP=NewProfile
+Test Summary:                                                     | Pass  Total     Time
+Both models on a profile that is in neither the fit nor the check |    3      3  1m21.2s

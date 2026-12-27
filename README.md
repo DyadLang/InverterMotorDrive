@@ -110,6 +110,21 @@ default limit of one million steps.
 | Loss at 10 A | 2.5 W with the gate drive, 97.9 % efficiency | |
 | Heat of all parts against the net input power | equal within 0.05 % of the loss | 0.1 % |
 
+**Dead time.** `BuckTransient(t_dead = 10e-9)` changes the dead time. The voltage results above stay the same for
+all six settings, and the loss at 10 A changes:
+
+| Dead time | Loss at 10 A | Loss at 5 A | Peak current of the upper MOSFET at turn-on |
+|---|---|---|---|
+| 0 ns | 9.7 W | 9.1 W | 121 A |
+| 5 ns | 2.7 W | 2.0 W | 40 A |
+| **10 ns** | **2.1 W** | 1.3 W | 39 A |
+| 20 ns | 2.4 W | 1.3 W | 45 A |
+| 40 ns (default) | 2.5 W | 1.3 W | 48 A |
+| 100 ns | 2.7 W | 1.4 W | 48 A |
+
+At 0 and 5 ns both MOSFETs conduct at the same time. Above 10 ns the body diode conducts for longer. The gate drivers here
+have no timing error. A real one does, so 20 ns is the safer choice.
+
 **Checks.** The MOSFET is fitted to the datasheet curves, and these results are compared with its tables:
 
 | | Model | Datasheet, typical |
@@ -173,6 +188,9 @@ julia +dyad-3.6.0 --project=. scripts/fit_surrogate.jl     # writes dyad/surroga
 dyad compile .
 julia +dyad-3.6.0 --project=. scripts/save_surrogate.jl    # the table above
 ```
+
+`scripts/save_surrogate_profiles.jl` runs both models on one more profile, which is in neither the fit nor the check. The current error is 0.7 %, and the
+solve takes 14 ms instead of 2.5 s: 183 times faster in this measurement.
 
 ## Simulation speed
 
@@ -238,5 +256,10 @@ tighter settings, which is the check on the solver. It also counts the gate edge
 
 ## Slides
 
-`deck/deck.html` opens in a browser and works offline. `deck/deck.pdf` is a copy. The curves and numbers
-come from `runs/`.
+| Deck | Subject |
+|---|---|
+| `deck/deck.html` | Power device and switching frequency of the inverter |
+| `deck/buck/deck.html` | Dead time and loss of the buck converter |
+| `deck/surrogate/deck.html` | Surrogate of the drive for system studies |
+
+Each one opens in a browser and works offline, with a PDF copy next to it. The curves and numbers come from `runs/`.

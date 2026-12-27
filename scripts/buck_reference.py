@@ -13,8 +13,9 @@ WI, WZ, WP = 2350.0, 2 * pi * 5.03e3, 2 * pi * 150e3
 RON, DEAD, VD = 3.8e-3, 40e-9, 0.75
 
 
-def load_step(i_step=5.0, t_step=1.5e-3, t_end=2e-3, h=5e-9):
-    """Averaged converter from a cold start. Returns the lowest and highest output voltage after the step."""
+def load_step(i_step=5.0, t_step=1.5e-3, t_end=2e-3, h=5e-9, curve=None):
+    """Averaged converter from a cold start. Returns the lowest and highest output voltage after the step.
+    A list in `curve` receives the time and the output voltage of every step."""
     def slopes(t, x):
         i, v, x1, x2, x3 = x
         i_load = lambda u: u / 2.4 + (i_step if t > t_step else 0.0)
@@ -32,6 +33,8 @@ def load_step(i_step=5.0, t_step=1.5e-3, t_end=2e-3, h=5e-9):
         k2, _ = slopes(t + h, tuple(a + h * b for a, b in zip(x, k1)))
         x = tuple(a + h / 2 * (b + c) for a, b, c in zip(x, k1, k2))
         t += h
+        if curve is not None:
+            curve.append((t, out))
         if t > t_step:
             low, high = min(low, out), max(high, out)
     return low, high

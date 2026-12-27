@@ -1,0 +1,27 @@
+{
+ "component": "InverterMotorDrive.SurrogateBench",
+ "id": "profile_surrogate",
+ "inputs": {},
+ "metrics": {
+  "current_error_percent": {
+   "unit": "%",
+   "value": 0.6900994075877248
+  },
+  "energy_error_percent": {
+   "unit": "%",
+   "value": 0.04114757886901632
+  },
+  "mean_loss": {
+   "unit": "W",
+   "value": 60.748964720823984
+  },
+  "solve_time_ms": {
+   "unit": "ms",
+   "value": 13.622413
+  },
+  "torque_error": {
+   "unit": "N m",
+   "value": 0.0660748117282756
+  }
+ }
+}

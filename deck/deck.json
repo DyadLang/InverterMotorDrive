@@ -533,7 +533,7 @@
     }
    ],
    "reference": "A Python program that uses no Dyad code.",
-   "limits": "Typical datasheet values at 25 °C, with fast switching edges. Slower edges increase the loss. With 175 °C conduction data, the Python program gives {{hot_sic_16k.inverter_loss|0}} W for SiC at 16 kHz. No thermal model or hardware test data.",
+   "limits": "Typical datasheet values at 25 °C, with fast switching edges. Slower edges increase the loss. With 175 °C conduction data, SiC has {{hot_sic_16k.inverter_loss|0}} W at 16 kHz in Python. No hardware test data.",
    "chart": {
     "xlabel": "Switching frequency (kHz)",
     "ylabel": "Inverter loss (W)",

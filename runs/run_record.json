@@ -706,6 +706,10 @@
     "winding_loss_10A": {
      "unit": "W",
      "value": 0.5085209879790289
+    },
+    "solver_steps_thousand": {
+     "value": 835.291,
+     "unit": "thousand"
     }
    },
    "model": "SynchronousBuck",
@@ -738,7 +742,7 @@
    "inputs": {},
    "metrics": {
     "on_resistance": {
-     "unit": "mΩ",
+     "unit": "m\u03a9",
      "value": 3.8505634016742705
     },
     "plateau": {
@@ -806,6 +810,570 @@
    "model": "DriveSurrogate",
    "model_hash": "8e498b6942bcac3741c9713cd41c7dc25a0174df50858c2773831bf042d26b4a",
    "csv": "surrogate.csv"
+  },
+  {
+   "id": "buck_dead_0ns",
+   "inputs": {
+    "t_dead": 0.0
+   },
+   "metrics": {
+    "channel_heat_10A": {
+     "unit": "W",
+     "value": 9.070062250415315
+    },
+    "diode_heat_10A": {
+     "unit": "W",
+     "value": 2.2603378058931204e-08
+    },
+    "efficiency_10A": {
+     "unit": "%",
+     "value": 92.49172599395341
+    },
+    "energy_difference_percent": {
+     "unit": "%",
+     "value": 0.014963681936388437
+    },
+    "final_error_percent": {
+     "unit": "%",
+     "value": 0.17422072179316866
+    },
+    "largest_step_error_percent": {
+     "unit": "%",
+     "value": 2.750822906352675
+    },
+    "loss_10A": {
+     "unit": "W",
+     "value": 9.741424924319745
+    },
+    "loss_5A": {
+     "unit": "W",
+     "value": 9.07167829076765
+    },
+    "peak_current_high": {
+     "unit": "A",
+     "value": 121.49874828536261
+    }
+   },
+   "model": "SynchronousBuck",
+   "model_hash": "8e498b6942bcac3741c9713cd41c7dc25a0174df50858c2773831bf042d26b4a",
+   "csv": "buck_dead_0ns.csv"
+  },
+  {
+   "id": "buck_dead_5ns",
+   "inputs": {
+    "t_dead": 5e-09
+   },
+   "metrics": {
+    "channel_heat_10A": {
+     "unit": "W",
+     "value": 2.0004385183568103
+    },
+    "diode_heat_10A": {
+     "unit": "W",
+     "value": 2.2064429991550794e-06
+    },
+    "efficiency_10A": {
+     "unit": "%",
+     "value": 97.82266151836127
+    },
+    "energy_difference_percent": {
+     "unit": "%",
+     "value": 0.049359435584935864
+    },
+    "final_error_percent": {
+     "unit": "%",
+     "value": 0.17422339838180828
+    },
+    "largest_step_error_percent": {
+     "unit": "%",
+     "value": 2.7508855066244413
+    },
+    "loss_10A": {
+     "unit": "W",
+     "value": 2.6709864607508536
+    },
+    "loss_5A": {
+     "unit": "W",
+     "value": 1.962527509453409
+    },
+    "peak_current_high": {
+     "unit": "A",
+     "value": 39.6491667866132
+    }
+   },
+   "model": "SynchronousBuck",
+   "model_hash": "8e498b6942bcac3741c9713cd41c7dc25a0174df50858c2773831bf042d26b4a",
+   "csv": "buck_dead_5ns.csv"
+  },
+  {
+   "id": "buck_dead_10ns",
+   "inputs": {
+    "t_dead": 1e-08
+   },
+   "metrics": {
+    "channel_heat_10A": {
+     "unit": "W",
+     "value": 1.3796599232122932
+    },
+    "diode_heat_10A": {
+     "unit": "W",
+     "value": 0.0839376777095141
+    },
+    "efficiency_10A": {
+     "unit": "%",
+     "value": 98.25358588510646
+    },
+    "energy_difference_percent": {
+     "unit": "%",
+     "value": 0.06024734587364388
+    },
+    "final_error_percent": {
+     "unit": "%",
+     "value": 0.17422896459153847
+    },
+    "largest_step_error_percent": {
+     "unit": "%",
+     "value": 2.752043552015282
+    },
+    "loss_10A": {
+     "unit": "W",
+     "value": 2.1329663641525514
+    },
+    "loss_5A": {
+     "unit": "W",
+     "value": 1.3354395620787756
+    },
+    "peak_current_high": {
+     "unit": "A",
+     "value": 39.08309607663182
+    }
+   },
+   "model": "SynchronousBuck",
+   "model_hash": "8e498b6942bcac3741c9713cd41c7dc25a0174df50858c2773831bf042d26b4a",
+   "csv": "buck_dead_10ns.csv"
+  },
+  {
+   "id": "buck_dead_20ns",
+   "inputs": {
+    "t_dead": 2e-08
+   },
+   "metrics": {
+    "channel_heat_10A": {
+     "unit": "W",
+     "value": 1.4721413731023543
+    },
+    "diode_heat_10A": {
+     "unit": "W",
+     "value": 0.20870733802150943
+    },
+    "efficiency_10A": {
+     "unit": "%",
+     "value": 98.07748755692904
+    },
+    "energy_difference_percent": {
+     "unit": "%",
+     "value": 0.04958620293033355
+    },
+    "final_error_percent": {
+     "unit": "%",
+     "value": 0.17423643456275784
+    },
+    "largest_step_error_percent": {
+     "unit": "%",
+     "value": 2.757408486480288
+    },
+    "loss_10A": {
+     "unit": "W",
+     "value": 2.3522577861122898
+    },
+    "loss_5A": {
+     "unit": "W",
+     "value": 1.251021950177389
+    },
+    "peak_current_high": {
+     "unit": "A",
+     "value": 44.59594195130305
+    }
+   },
+   "model": "SynchronousBuck",
+   "model_hash": "8e498b6942bcac3741c9713cd41c7dc25a0174df50858c2773831bf042d26b4a",
+   "csv": "buck_dead_20ns.csv"
+  },
+  {
+   "id": "buck_dead_40ns",
+   "inputs": {
+    "t_dead": 4e-08
+   },
+   "metrics": {
+    "channel_heat_10A": {
+     "unit": "W",
+     "value": 1.550073813846026
+    },
+    "diode_heat_10A": {
+     "unit": "W",
+     "value": 0.3227714482391863
+    },
+    "efficiency_10A": {
+     "unit": "%",
+     "value": 97.92818910937063
+    },
+    "energy_difference_percent": {
+     "unit": "%",
+     "value": 0.052423428602194795
+    },
+    "final_error_percent": {
+     "unit": "%",
+     "value": 0.1742439899471056
+    },
+    "largest_step_error_percent": {
+     "unit": "%",
+     "value": 2.7573967917097875
+    },
+    "loss_10A": {
+     "unit": "W",
+     "value": 2.5387938192672976
+    },
+    "loss_5A": {
+     "unit": "W",
+     "value": 1.3230485820537012
+    },
+    "peak_current_high": {
+     "unit": "A",
+     "value": 47.80857624406828
+    }
+   },
+   "model": "SynchronousBuck",
+   "model_hash": "8e498b6942bcac3741c9713cd41c7dc25a0174df50858c2773831bf042d26b4a",
+   "csv": "buck_dead_40ns.csv"
+  },
+  {
+   "id": "buck_dead_100ns",
+   "inputs": {
+    "t_dead": 1.0000000000000001e-07
+   },
+   "metrics": {
+    "channel_heat_10A": {
+     "unit": "W",
+     "value": 1.5620478532999684
+    },
+    "diode_heat_10A": {
+     "unit": "W",
+     "value": 0.5082784842999309
+    },
+    "efficiency_10A": {
+     "unit": "%",
+     "value": 97.77278060690871
+    },
+    "energy_difference_percent": {
+     "unit": "%",
+     "value": 0.05243878770583235
+    },
+    "final_error_percent": {
+     "unit": "%",
+     "value": 0.17425454168994808
+    },
+    "largest_step_error_percent": {
+     "unit": "%",
+     "value": 2.7574628912536854
+    },
+    "loss_10A": {
+     "unit": "W",
+     "value": 2.7335693119180604
+    },
+    "loss_5A": {
+     "unit": "W",
+     "value": 1.4112695002370828
+    },
+    "peak_current_high": {
+     "unit": "A",
+     "value": 48.29380372606032
+    }
+   },
+   "model": "SynchronousBuck",
+   "model_hash": "8e498b6942bcac3741c9713cd41c7dc25a0174df50858c2773831bf042d26b4a",
+   "csv": "buck_dead_100ns.csv"
+  },
+  {
+   "id": "surrogate_check_1",
+   "inputs": {},
+   "metrics": {
+    "current_error_percent": {
+     "unit": "%",
+     "value": 0.8646650508156091
+    },
+    "energy_error_percent": {
+     "unit": "%",
+     "value": 0.4035634302989699
+    },
+    "speed_end": {
+     "unit": "rpm",
+     "value": 2627.703961102218
+    },
+    "speed_start": {
+     "unit": "rpm",
+     "value": 1560.13348733784
+    },
+    "torque_error": {
+     "unit": "N m",
+     "value": 0.2104443731383184
+    }
+   },
+   "model": "SurrogateBench",
+   "model_hash": "8e498b6942bcac3741c9713cd41c7dc25a0174df50858c2773831bf042d26b4a",
+   "csv": "surrogate_check_1.csv"
+  },
+  {
+   "id": "surrogate_check_2",
+   "inputs": {},
+   "metrics": {
+    "current_error_percent": {
+     "unit": "%",
+     "value": 1.2237408926547435
+    },
+    "energy_error_percent": {
+     "unit": "%",
+     "value": 0.014678716926674884
+    },
+    "speed_end": {
+     "unit": "rpm",
+     "value": 1035.7950915848342
+    },
+    "speed_start": {
+     "unit": "rpm",
+     "value": 2467.264102367704
+    },
+    "torque_error": {
+     "unit": "N m",
+     "value": 0.3585333586635496
+    }
+   },
+   "model": "SurrogateBench",
+   "model_hash": "8e498b6942bcac3741c9713cd41c7dc25a0174df50858c2773831bf042d26b4a",
+   "csv": "surrogate_check_2.csv"
+  },
+  {
+   "id": "surrogate_check_3",
+   "inputs": {},
+   "metrics": {
+    "current_error_percent": {
+     "unit": "%",
+     "value": 0.6780718087646134
+    },
+    "energy_error_percent": {
+     "unit": "%",
+     "value": 0.031779122178487995
+    },
+    "speed_end": {
+     "unit": "rpm",
+     "value": 2049.5201283620213
+    },
+    "speed_start": {
+     "unit": "rpm",
+     "value": 64.81151297388534
+    },
+    "torque_error": {
+     "unit": "N m",
+     "value": 0.048524052121112986
+    }
+   },
+   "model": "SurrogateBench",
+   "model_hash": "8e498b6942bcac3741c9713cd41c7dc25a0174df50858c2773831bf042d26b4a",
+   "csv": "surrogate_check_3.csv"
+  },
+  {
+   "id": "surrogate_check_4",
+   "inputs": {},
+   "metrics": {
+    "current_error_percent": {
+     "unit": "%",
+     "value": 0.8718134936741271
+    },
+    "energy_error_percent": {
+     "unit": "%",
+     "value": 0.18010348240188323
+    },
+    "speed_end": {
+     "unit": "rpm",
+     "value": 2986.6861437882967
+    },
+    "speed_start": {
+     "unit": "rpm",
+     "value": 425.9566566548085
+    },
+    "torque_error": {
+     "unit": "N m",
+     "value": 0.05760183535656113
+    }
+   },
+   "model": "SurrogateBench",
+   "model_hash": "8e498b6942bcac3741c9713cd41c7dc25a0174df50858c2773831bf042d26b4a",
+   "csv": "surrogate_check_4.csv"
+  },
+  {
+   "id": "surrogate_check_5",
+   "inputs": {},
+   "metrics": {
+    "current_error_percent": {
+     "unit": "%",
+     "value": 0.7263392178796931
+    },
+    "energy_error_percent": {
+     "unit": "%",
+     "value": 0.0658280794647581
+    },
+    "speed_end": {
+     "unit": "rpm",
+     "value": 269.9663635198398
+    },
+    "speed_start": {
+     "unit": "rpm",
+     "value": 677.6478660411404
+    },
+    "torque_error": {
+     "unit": "N m",
+     "value": 0.07740649120333548
+    }
+   },
+   "model": "SurrogateBench",
+   "model_hash": "8e498b6942bcac3741c9713cd41c7dc25a0174df50858c2773831bf042d26b4a",
+   "csv": "surrogate_check_5.csv"
+  },
+  {
+   "id": "surrogate_check_6",
+   "inputs": {},
+   "metrics": {
+    "current_error_percent": {
+     "unit": "%",
+     "value": 1.1963546321553904
+    },
+    "energy_error_percent": {
+     "unit": "%",
+     "value": 0.2614221387793547
+    },
+    "speed_end": {
+     "unit": "rpm",
+     "value": 1040.4084278958114
+    },
+    "speed_start": {
+     "unit": "rpm",
+     "value": 2359.5320523022797
+    },
+    "torque_error": {
+     "unit": "N m",
+     "value": 0.34172828251761467
+    }
+   },
+   "model": "SurrogateBench",
+   "model_hash": "8e498b6942bcac3741c9713cd41c7dc25a0174df50858c2773831bf042d26b4a",
+   "csv": "surrogate_check_6.csv"
+  },
+  {
+   "id": "surrogate_check_7",
+   "inputs": {},
+   "metrics": {
+    "current_error_percent": {
+     "unit": "%",
+     "value": 2.1377987266198044
+    },
+    "energy_error_percent": {
+     "unit": "%",
+     "value": 0.8954958185673378
+    },
+    "speed_end": {
+     "unit": "rpm",
+     "value": 1759.424262804407
+    },
+    "speed_start": {
+     "unit": "rpm",
+     "value": 2889.693075384316
+    },
+    "torque_error": {
+     "unit": "N m",
+     "value": 0.6283224203659418
+    }
+   },
+   "model": "SurrogateBench",
+   "model_hash": "8e498b6942bcac3741c9713cd41c7dc25a0174df50858c2773831bf042d26b4a",
+   "csv": "surrogate_check_7.csv"
+  },
+  {
+   "id": "surrogate_check_8",
+   "inputs": {},
+   "metrics": {
+    "current_error_percent": {
+     "unit": "%",
+     "value": 0.6680099419140489
+    },
+    "energy_error_percent": {
+     "unit": "%",
+     "value": 0.15795289861118
+    },
+    "speed_end": {
+     "unit": "rpm",
+     "value": 1364.2418821693448
+    },
+    "speed_start": {
+     "unit": "rpm",
+     "value": 272.44119406333067
+    },
+    "torque_error": {
+     "unit": "N m",
+     "value": 0.07184561480596324
+    }
+   },
+   "model": "SurrogateBench",
+   "model_hash": "8e498b6942bcac3741c9713cd41c7dc25a0174df50858c2773831bf042d26b4a",
+   "csv": "surrogate_check_8.csv"
+  },
+  {
+   "id": "profile_switching",
+   "inputs": {},
+   "metrics": {
+    "mean_loss": {
+     "unit": "W",
+     "value": 60.7239782739713
+    },
+    "solve_time_ms": {
+     "unit": "ms",
+     "value": 2493.858835
+    }
+   },
+   "model": "ProfileDrive",
+   "model_hash": "8e498b6942bcac3741c9713cd41c7dc25a0174df50858c2773831bf042d26b4a",
+   "csv": "profile_switching.csv"
+  },
+  {
+   "id": "profile_surrogate",
+   "inputs": {},
+   "metrics": {
+    "current_error_percent": {
+     "unit": "%",
+     "value": 0.6900994075877248
+    },
+    "energy_error_percent": {
+     "unit": "%",
+     "value": 0.04114757886901632
+    },
+    "mean_loss": {
+     "unit": "W",
+     "value": 60.748964720823984
+    },
+    "solve_time_ms": {
+     "unit": "ms",
+     "value": 13.622413
+    },
+    "torque_error": {
+     "unit": "N m",
+     "value": 0.0660748117282756
+    },
+    "speedup": {
+     "value": 183.0702706635014,
+     "unit": "-"
+    }
+   },
+   "model": "SurrogateBench",
+   "model_hash": "8e498b6942bcac3741c9713cd41c7dc25a0174df50858c2773831bf042d26b4a",
+   "csv": "profile_surrogate.csv"
   },
   {
    "id": "comparison",
@@ -1203,10 +1771,119 @@
    "metrics": {}
   },
   {
+   "id": "buck_step",
+   "inputs": {},
+   "metrics": {
+    "channel_heat_10A": {
+     "unit": "W",
+     "value": 1.550073813846026
+    },
+    "diode_heat_10A": {
+     "unit": "W",
+     "value": 0.3227714482391863
+    },
+    "drive_power_10A": {
+     "unit": "W",
+     "value": 0.1499238681680511
+    },
+    "efficiency_10A": {
+     "unit": "%",
+     "value": 97.92818910937063
+    },
+    "efficiency_5A": {
+     "unit": "%",
+     "value": 97.84247473597001
+    },
+    "energy_difference_percent": {
+     "unit": "%",
+     "value": 0.052423428602194795
+    },
+    "final_error_percent": {
+     "unit": "%",
+     "value": 0.1742439899471056
+    },
+    "high_side_loss_10A": {
+     "unit": "W",
+     "value": 1.2668994396304363
+    },
+    "highest_after_step": {
+     "unit": "V",
+     "value": 12.114653768594387
+    },
+    "highest_at_start": {
+     "unit": "V",
+     "value": 12.013224671142185
+    },
+    "input_10A": {
+     "unit": "W",
+     "value": 122.38991945199464
+    },
+    "input_5A": {
+     "unit": "W",
+     "value": 61.17175080379717
+    },
+    "largest_step_error_percent": {
+     "unit": "%",
+     "value": 2.7573967917097875
+    },
+    "loss_10A": {
+     "unit": "W",
+     "value": 2.5387938192672976
+    },
+    "loss_5A": {
+     "unit": "W",
+     "value": 1.3230485820537012
+    },
+    "low_side_loss_10A": {
+     "unit": "W",
+     "value": 0.6425931042496501
+    },
+    "lowest_after_step": {
+     "unit": "V",
+     "value": 11.669112384994826
+    },
+    "lowest_mean_after_step": {
+     "unit": "V",
+     "value": 11.689259598217314
+    },
+    "output_ripple": {
+     "unit": "mV",
+     "value": 34.33367258695519
+    },
+    "peak_inductor_current": {
+     "unit": "A",
+     "value": 13.914392564181425
+    },
+    "repeat_time_s": {
+     "unit": "s",
+     "value": 14.668501992
+    },
+    "solver_steps": {
+     "unit": "-",
+     "value": 835291
+    },
+    "wait_time_s": {
+     "unit": "s",
+     "value": 26.991918556
+    },
+    "winding_loss_10A": {
+     "unit": "W",
+     "value": 0.5085209879790289
+    },
+    "solver_steps_thousand": {
+     "value": 835.291,
+     "unit": "thousand"
+    }
+   },
+   "model": "SynchronousBuck",
+   "model_hash": "8e498b6942bcac3741c9713cd41c7dc25a0174df50858c2773831bf042d26b4a",
+   "csv": "buck_step.csv"
+  },
+  {
    "id": "buck_reference",
    "kind": "reference",
    "source": "scripts/buck_reference.py",
-   "csv": "buck.csv",
+   "csv": "buck_reference.csv",
    "inputs": {},
    "metrics": {
     "lowest_mean_after_step": {
@@ -1247,6 +1924,40 @@
     },
     "worst_loss_difference_percent": {
      "value": 0.03546961864248077,
+     "unit": "%"
+    }
+   }
+  },
+  {
+   "id": "dead_time",
+   "model": "SynchronousBuck",
+   "model_hash": "8e498b6942bcac3741c9713cd41c7dc25a0174df50858c2773831bf042d26b4a",
+   "csv": "dead_time.csv",
+   "inputs": {
+    "t_dead": [
+     0.0,
+     5e-09,
+     1e-08,
+     2e-08,
+     4e-08,
+     1.0000000000000001e-07
+    ]
+   },
+   "metrics": {
+    "best_dead_time_10A": {
+     "value": 10.0,
+     "unit": "ns"
+    },
+    "best_dead_time_5A": {
+     "value": 20.0,
+     "unit": "ns"
+    },
+    "worst_step_error_percent": {
+     "value": 2.7574628912536854,
+     "unit": "%"
+    },
+    "worst_final_error_percent": {
+     "value": 0.17425454168994808,
      "unit": "%"
     }
    }
@@ -1850,6 +2561,14 @@
    "library": ".",
    "screenshots": [
     "media/diagrams/SurrogateBench.png"
+   ]
+  },
+  {
+   "id": "ProfileDrive",
+   "component": "InverterMotorDrive.ProfileDrive",
+   "library": ".",
+   "screenshots": [
+    "media/diagrams/ProfileDrive.png"
    ]
   }
  ]

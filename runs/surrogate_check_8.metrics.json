@@ -1,0 +1,27 @@
+{
+ "component": "InverterMotorDrive.SurrogateBench",
+ "id": "surrogate_check_8",
+ "inputs": {},
+ "metrics": {
+  "current_error_percent": {
+   "unit": "%",
+   "value": 0.6680099419140489
+  },
+  "energy_error_percent": {
+   "unit": "%",
+   "value": 0.15795289861118
+  },
+  "speed_end": {
+   "unit": "rpm",
+   "value": 1364.2418821693448
+  },
+  "speed_start": {
+   "unit": "rpm",
+   "value": 272.44119406333067
+  },
+  "torque_error": {
+   "unit": "N m",
+   "value": 0.07184561480596324
+  }
+ }
+}
