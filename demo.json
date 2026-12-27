@@ -6,6 +6,7 @@
  "tier": "2h",
  "audience_role": "Power electronics or motor drive engineer who designs the inverter and its control",
  "problem": "The drive's control is designed on an averaged inverter model, which has no switching ripple. Ripple, dead time and the effect of the switching frequency show up in a second model, or on the bench.",
+ "why_it_matters": "A frequency that is too low gives torque ripple above the limit, more motor loss and less phase margin. A frequency that is too high gives more switching loss than the heat sink can remove.",
  "problem_source": "",
  "today": "Two models: a fast averaged one for control and system studies, and a detailed switching one for the inverter. People copy motor data and controller settings between them by hand, and the two drift apart.",
  "point": "Choose a switching frequency that you can defend on ripple, loss and control margin, by swapping one part in the model that you already used to design the control.",

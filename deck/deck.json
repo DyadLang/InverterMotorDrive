@@ -36,6 +36,31 @@
    "alt": "Dyad model of an inverter motor drive"
   },
   {
+   "type": "problem",
+   "eyebrow": "Motivation",
+   "title": "Selection of the switching frequency for a motor drive",
+   "problem": "A three-phase inverter supplies a 10 kW motor from a 400 V DC supply. A low switching frequency increases the torque ripple and the control delay. A high switching frequency increases the switching loss.",
+   "relation": {
+    "expr": "Δi ∝ V_dc / (L f_sw),  P_sw ∝ f_sw",
+    "say": "Ripple current Δi, supply voltage V_dc, motor inductance L, switching frequency f_sw and switching loss P_sw."
+   },
+   "requirement": "At 32 N·m and 3000 rpm, the example limits are 10 % torque ripple, 200 W inverter loss and 45° phase margin.",
+   "why": [
+    {
+     "name": "Ripple increases the motor loss",
+     "say": "Ripple current also increases the peak current and the acoustic noise."
+    },
+    {
+     "name": "Inverter loss sets the cooling",
+     "say": "The heat sink must remove the conduction loss and the switching loss."
+    },
+    {
+     "name": "Control delay decreases the phase margin",
+     "say": "A digital controller has a delay in proportion to the switching period."
+    }
+   ]
+  },
+  {
    "type": "intro",
    "eyebrow": "Model and analyses",
    "title": "System models and scope of analysis",
