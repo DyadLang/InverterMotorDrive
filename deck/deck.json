@@ -13,10 +13,11 @@
   "12 kHz": "input of the runs",
   "16 kHz": "input of the runs",
   "20 kHz": "input of the runs",
-  "22 s": "measured, runs/live_change.log",
+  "23 s": "measured, runs/live_change.log",
   "0.5 %": "tolerance in test/runtests.jl, Settings",
   "1e-8": "test/runtests.jl",
-  "1 µs": "test/runtests.jl",
+  "0.5 µs": "dyad/analyses.dyad",
+  "0.2 µs": "test/runtests.jl",
   "10 kW": "32 N·m at 3000 rpm",
   "25 ms": "simulated time, dyad/analyses.dyad",
   "10 to 20 kHz": "inputs of the runs",
@@ -485,19 +486,19 @@
     },
     {
      "name": "Switching simulation",
-     "claim": "The switching model runs with the default solver settings",
+     "claim": "The switching model runs with the default solver and tolerances",
      "metrics": [
       {
        "value": "0.5 %",
        "label": "Upper limit of the change in ripple with the tighter solver settings"
       },
       {
-       "value": "22 s",
+       "value": "23 s",
        "label": "Longest time from a source change to the result, for four changes in a scripted session"
       }
      ],
-     "say": "Changes to the solver, the tolerances and the step limit were not necessary. The bridge has ideal switching edges.",
-     "proof": "A test repeats the simulation for the two devices, with tolerances of 1e-8 and a step limit of 1 µs."
+     "say": "Only a step limit of 0.5 µs is set, which prevents a step over a complete pulse. The bridge has ideal switching edges.",
+     "proof": "A test repeats the simulation for the two devices, with tolerances of 1e-8 and a step limit of 0.2 µs."
     },
     {
      "name": "Common parameters",

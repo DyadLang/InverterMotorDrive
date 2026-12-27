@@ -24,9 +24,8 @@ function compare((; name, levels, w_start, w_end))
     return (; t, request = saved("torque_request"), full = (; i_d = saved("i_d"), i_q = saved("i_q"), torque = saved("torque"), loss = saved("loss")),
         block = (; i_d = at(m.hold_d.y), i_q = at(m.hold_q.y), torque = at(m.tau), loss = at(m.P_loss)))
 end
-function current_error(c)
-    return [c.block.i_d .- c.full.i_d; c.block.i_q .- c.full.i_q] ./ 65.8   # Over the peak phase current at 32 N m
-end
+"Length of the current error in the rotor frame, over the peak phase current at 32 N m. The RMS value equals the RMS error of a phase current over its RMS value."
+current_error(c) = hypot.(c.block.i_d .- c.full.i_d, c.block.i_q .- c.full.i_q) ./ 65.8
 
 if abspath(PROGRAM_FILE) == @__FILE__
     metric(value, unit) = Dict("value" => value, "unit" => unit)
@@ -34,12 +33,12 @@ if abspath(PROGRAM_FILE) == @__FILE__
     errors = current_error.(runs)
     energy(c) = abs(sum(c.block.loss) / sum(c.full.loss) - 1)
     fast = solve_time("surrogate", IMD.SurrogateTransient)
-    full = solve_time("switching drive", IMD.ProfileTransient)
+    full = solve_time("switching drive", IMD.ProfileTransient; dtmax = 5e-7)
     averaged = solve_time("averaged drive", () -> IMD.AveragedTransient(; f_sw = 16e3))
     per_ms(x) = 1e3 * x["solve_s"] / x["simulated_ms"]
     metrics = Dict("current_error_percent" => metric(100rms(reduce(vcat, errors)), "%"), "worst_profile_percent" => metric(100maximum(rms, errors), "%"),
         "peak_error_percent" => metric(100maximum(e -> maximum(abs, e), errors), "%"),
-        "peak_after_start_percent" => metric(100maximum(c -> maximum(abs, reshape(current_error(c), :, 2)[81:end, :]), runs), "%"),
+        "peak_after_start_percent" => metric(100maximum(c -> maximum(abs, current_error(c)[81:end]), runs), "%"),
         "torque_error" => metric(rms(reduce(vcat, [c.block.torque .- c.full.torque for c in runs])), "N m"),
         "energy_error_percent" => metric(100maximum(energy, runs), "%"),
         "solve_ms_per_ms" => metric(per_ms(fast), "ms"), "switching_solve_ms_per_ms" => metric(per_ms(full), "ms"),

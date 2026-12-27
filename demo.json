@@ -29,7 +29,7 @@
    "proof": "One line changes the bridge: averaged, SiC MOSFET or IGBT. The motor, controller and test are the same source, so a change to the motor data reaches all versions. The runs are shown side by side."
   },
   {
-   "claim": "The switching model runs with the default solver settings",
+   "claim": "The switching model runs with the default solver and tolerances",
    "proof": "A test runs it with the default algorithm, tolerances and step limit, counts the edges of all six gates and compares the ripple with an independent calculation. Run times are recorded for both versions."
   },
   {

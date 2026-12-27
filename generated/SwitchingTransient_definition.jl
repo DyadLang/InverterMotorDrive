@@ -6,7 +6,7 @@
 
 using DyadInterface
 using DyadInterface: AbstractTransientAnalysisSpec, TransientAnalysisSpec
-@component function SwitchingTransient__System(; name = nothing, var"alg"=ODEAlg.AutoImplicit(), var"start"=0, var"stop"=0.025, var"abstol"=0.000001, var"reltol"=0.000001, var"saveat"=0, var"dtmax"=0, var"dt"=0, var"tstops"=[], var"automatic_discontinuity_detection"=false, var"optimize"=OptimizationLevel.Aggressive(), var"progress"=true, var"respecialize"=false, var"specialization"=SpecializationLevel.Despecialize(), var"verbose"=DEVerbosity.Standard(), var"log_file"="", var"maxiters"=0, var"inline_linear_sccs"=true, var"f_sw"=10000.0, __overrides = Dict{String, Any}())
+@component function SwitchingTransient__System(; name = nothing, var"alg"=ODEAlg.AutoImplicit(), var"start"=0, var"stop"=0.025, var"abstol"=0.000001, var"reltol"=0.000001, var"saveat"=0, var"dtmax"=5e-7, var"dt"=0, var"tstops"=[], var"automatic_discontinuity_detection"=false, var"optimize"=OptimizationLevel.Aggressive(), var"progress"=true, var"respecialize"=false, var"specialization"=SpecializationLevel.Despecialize(), var"verbose"=DEVerbosity.Standard(), var"log_file"="", var"maxiters"=0, var"inline_linear_sccs"=true, var"f_sw"=10000.0, __overrides = Dict{String, Any}())
   isnothing(name) && throw(ArgumentError("""
     The `name` keyword must be provided. Please consider using the `@named` macro,
     like so:
@@ -162,7 +162,7 @@ export SwitchingTransient__System
   # Interval at which the solution is saved, from `start` up to `stop` (always included). `0` saves every step the solver takes.
   var"saveat"::Float64 = 0
   # Largest step an adaptive solver may take. `0` allows steps up to the whole simulation length. Unused by the fixed time step solvers, which step at `dt`.
-  var"dtmax"::Float64 = 0
+  var"dtmax"::Float64 = 5e-7
   # Step size. It sets a fixed time step only with the fixed time step solvers (`Euler`, `BS3`, `RK4`), which require it to be positive. With the adaptive solvers it is just the initial step size, and `0` lets the solver choose it.
   var"dt"::Float64 = 0
   # Times the solver must step to exactly, such as the times of known discontinuities or events.

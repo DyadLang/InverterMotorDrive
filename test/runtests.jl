@@ -90,12 +90,21 @@ if GROUP in ("All", "Settings")
     @testset "The ripple doesn't depend on the solver settings" begin
         for (analysis, f_sw) in ((IMD.SwitchingTransient, 10e3), (IMD.SwitchingTransient, 16e3), (IMD.IGBTTransient, 16e3))
             loose = steady(analysis(; f_sw).sol)
-            tight = steady(analysis(; f_sw, abstol = 1e-8, reltol = 1e-8, dtmax = 1e-6).sol)
+            tight = steady(analysis(; f_sw, abstol = 1e-8, reltol = 1e-8, dtmax = 2e-7).sol)
             @test loose.ripple ≈ tight.ripple rtol = 0.005
             @test loose.mean ≈ tight.mean rtol = 0.0005
             @test average(loose.at(loose.m.bridge.P_loss)) ≈ average(tight.at(tight.m.bridge.P_loss)) rtol = 0.0005
             @test gate_edges(loose) == gate_edges(tight)
         end
+    end
+    @testset "The solver steps over no pulse at low speed" begin
+        # Without its step limit, the current in this run is wrong by up to 7 A
+        levels, w_start, w_end = [0.0, 6, -26, 30, -36, 6, -26, 30], 90.0, 20.0
+        currents(; limits...) = begin
+            sol = IMD.ProfileTransient(; levels, w_start, w_end, limits...).sol
+            sol(range(0, 0.04; length = 20_001), idxs = sol.prob.f.sys.motor.i_q).u
+        end
+        @test maximum(abs, currents() .- currents(; dtmax = 2e-7)) < 0.05
     end
 end
 
@@ -129,6 +138,7 @@ if GROUP in ("All", "Buck")
         g = gate_charge(IMD.GateChargeTransient().sol)
         @test 1e9g.total ≈ 40 rtol = 0.10
         @test g.plateau ≈ 5.0 rtol = 0.10
+        @test 1e3g.on_resistance ≈ 3.8 rtol = 0.05
     end
     @testset "Buck converter from a cold start, with the default solver settings" begin
         sol = IMD.BuckTransient().sol
@@ -141,12 +151,13 @@ if GROUP in ("All", "Buck")
         @test 12 - r.lowest_mean ≈ 0.296 rtol = 0.10
         @test r.ripple ≈ 0.0341 rtol = 0.05
         for p in (r.light, r.full)
-            @test p.balance < 5e-3
+            @test p.balance < 1e-3
         end
         @test r.full.winding ≈ 0.508 rtol = 0.01
         # By hand at 10 A: conduction and dead time 1.02 W, output charge 61.4 nC * 48 V * 200 kHz = 0.59 W and
-        # gate charge 0.17 W. Reverse recovery adds at most tau * 10 A * 48 V * 200 kHz = 1.06 W
-        @test 1.78 < r.full.loss < 1.05 * 2.84
+        # gate charge 0.17 W. Reverse recovery adds at most tau * 10 A * 48 V * 200 kHz = 1.06 W. A run with almost no
+        # recovery loses 1.98 W, so the lower limit also fails without recovery
+        @test 2.2 < r.full.loss < 1.05 * 2.84
         @test 0.95 < r.full.efficiency < 0.99
         tight = buck(IMD.BuckTransient(; abstol = 1e-8, reltol = 1e-8).sol)
         @test tight.lowest ≈ r.lowest atol = 1e-3
@@ -158,9 +169,10 @@ if GROUP in ("All", "Surrogate")
     include(joinpath(pkgdir(IMD), "scripts", "save_surrogate.jl"))
     @testset "The surrogate on profiles that the fit never used" begin
         profiles = surrogate_profiles("check")
-        runs = compare.(profiles[[1, 5]])   # The best and the worst of the 8
-        @test 100rms(current_error(runs[1])) < 2.0
-        @test 100rms(current_error(runs[2])) < 2.5
+        runs = compare.(profiles)
+        errors = current_error.(runs)
+        @test 100rms(reduce(vcat, errors)) < 2.0
+        @test 100maximum(rms, errors) < 3.5
         # An untrained check: the block without its dynamics would follow the request at once
         lag = runs[1].request .- runs[1].full.torque
         @test rms(runs[1].block.torque .- runs[1].full.torque) < 0.3 * rms(lag)
@@ -168,7 +180,17 @@ if GROUP in ("All", "Surrogate")
         (; levels, w_start, w_end) = profiles[1]
         sol = IMD.ProfileTransient(; levels, w_start, w_end).sol
         t = range(0.02, 0.02 + 1 / 16e3; length = 2001)
-        y = sol(t, idxs = sol.prob.f.sys.motor.i_q).u
+        full = sol.prob.f.sys
+        y = sol(t, idxs = full.motor.i_q).u
         @test (sum(y) - (y[1] + y[end]) / 2) / 2000 ≈ runs[1].full.i_q[321] atol = 0.02
+        # Outputs of the block against the switching drive: loss, and phase currents averaged over each period
+        @test sum(runs[1].block.loss) ≈ sum(runs[1].full.loss) rtol = 0.03
+        block = IMD.SurrogateTransient(; levels, w_start, w_end).sol
+        drive = block.prob.f.sys.drive
+        middle = (100.5:639.5) ./ 16e3
+        for (a, b) in ((drive.i_a, full.current_sensor.i_a), (drive.i_b, full.current_sensor.i_b), (drive.i_c, full.current_sensor.i_c))
+            means = [sum(sol(range(x - 0.5 / 16e3, x + 0.5 / 16e3; length = 101)[1:end-1], idxs = b).u) / 100 for x in middle]
+            @test rms(block(middle, idxs = a).u .- means) < 0.04 * 65.8
+        end
     end
 end

@@ -3,9 +3,13 @@
  "id": "gate_charge",
  "inputs": {},
  "metrics": {
+  "on_resistance": {
+   "unit": "mΩ",
+   "value": 3.8505634016742705
+  },
   "plateau": {
    "unit": "V",
-   "value": 5.052406623964766
+   "value": 5.28855184064891
   },
   "total": {
    "unit": "nC",

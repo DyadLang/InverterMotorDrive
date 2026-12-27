@@ -9,9 +9,12 @@ analysis AveragedTransient
   model = MotorDrive(f_sw = f_sw)
 end
 
+# The switching analyses limit the step to 0.5 µs, the dead time. Without the limit, the solver can step over a whole
+# pulse at low speed, and a tighter tolerance does not prevent that.
+
 "The same torque step with silicon carbide MOSFETs that switch."
 analysis SwitchingTransient
-  extends TransientAnalysis(stop = 0.025)
+  extends TransientAnalysis(stop = 0.025, dtmax = 5e-7)
   "Switching frequency in Hz"
   structural parameter f_sw::Real = 10e3
   model = SwitchingMotorDrive(f_sw = f_sw)
@@ -19,7 +22,7 @@ end
 
 "The same torque step with silicon IGBTs."
 analysis IGBTTransient
-  extends TransientAnalysis(stop = 0.025)
+  extends TransientAnalysis(stop = 0.025, dtmax = 5e-7)
   "Switching frequency in Hz"
   structural parameter f_sw::Real = 10e3
   model = IGBTMotorDrive(f_sw = f_sw)

@@ -5,27 +5,27 @@
  "metrics": {
   "current_error_percent": {
    "unit": "%",
-   "value": 1.6077047788386627
+   "value": 0.9814065286753026
   },
   "energy_error_percent": {
    "unit": "%",
-   "value": 2.712592981017914
+   "value": 0.5392891875158234
   },
   "loss_error": {
    "unit": "W",
-   "value": 2.8243413723346276
+   "value": 1.5773617087744896
   },
   "peak_error_percent": {
    "unit": "%",
-   "value": 22.049696048632217
+   "value": 21.932478350191285
   },
   "torque_error": {
    "unit": "N m",
-   "value": 0.43768646422952384
+   "value": 0.23356495598728147
   },
   "worst_profile_percent": {
    "unit": "%",
-   "value": 3.302007818418707
+   "value": 1.7964720556267075
   }
  }
 }

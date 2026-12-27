@@ -5,47 +5,47 @@
  "metrics": {
   "averaged_solve_ms_per_ms": {
    "unit": "ms",
-   "value": 1.11604592
+   "value": 1.1153237599999999
   },
   "current_error_percent": {
    "unit": "%",
-   "value": 1.597997750041558
+   "value": 1.142381356607438
   },
   "energy_error_percent": {
    "unit": "%",
-   "value": 1.6258468948661675
+   "value": 0.8954958185673378
   },
   "peak_after_start_percent": {
    "unit": "%",
-   "value": 9.693075956069567
+   "value": 11.847420321839794
   },
   "peak_error_percent": {
    "unit": "%",
-   "value": 21.7387537993921
+   "value": 21.60655874053264
   },
   "solve_ms_per_ms": {
    "unit": "ms",
-   "value": 0.25088380000000005
+   "value": 0.2945452
   },
   "speedup": {
    "unit": "-",
-   "value": 212.7423119786929
+   "value": 216.39095816193915
   },
   "speedup_averaged": {
    "unit": "-",
-   "value": 4.448457493070496
+   "value": 3.786596284712838
   },
   "switching_solve_ms_per_ms": {
    "unit": "ms",
-   "value": 53.37359965
+   "value": 63.73691805
   },
   "torque_error": {
    "unit": "N m",
-   "value": 0.4347245519916293
+   "value": 0.29606299979587436
   },
   "worst_profile_percent": {
    "unit": "%",
-   "value": 2.211895659519062
+   "value": 2.1377987266198044
   }
  }
 }

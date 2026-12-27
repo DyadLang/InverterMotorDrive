@@ -1,4 +1,4 @@
-# Fits the surrogate to the profiles in ../runs/surrogate with linear least squares, writes its data to
+# Fits the surrogate to the profiles in ../runs/surrogate with least squares, writes its data to
 # ../dyad/surrogate_data.dyad and saves the error on the 8 profiles that the fit never uses.
 #
 #     julia +dyad-3.6.0 --project=. scripts/fit_surrogate.jl
@@ -24,41 +24,82 @@ function loss_terms(i_d, i_q, w)
     i = hypot.(i_d, i_q)
     return [i i .^ 2 i .* w ./ W_SCALE i .^ 2 .* w ./ W_SCALE]
 end
-"The 12 terms of one period: two past currents, two past references, the integral of the error and the direction."
-function terms(y1, y2, r1, r2, z)
-    a = sqrt(y1[1]^2 + y1[2]^2 + I_DIR^2)
-    return [y1; y2; r1; r2; z; y1 ./ a]
+"Electrical angle in the middle of each period."
+angles(d) = cumsum(4 .* d.speed) ./ 16e3 .- 2 .* d.speed ./ 16e3
+"The signs of the three phase currents, smoothed near zero and turned into the rotor frame."
+function signs(y, theta)
+    s_d = s_q = 0.0
+    for angle in theta .- (0, 2pi / 3, 4pi / 3)
+        i = y[1] * cos(angle) - y[2] * sin(angle)
+        s = i / sqrt(i^2 + I_DIR^2)
+        s_d += 2 / 3 * s * cos(angle)
+        s_q -= 2 / 3 * s * sin(angle)
+    end
+    return [s_d, s_q]
 end
+"The 12 terms of one period: two past currents, two past references, the integral of the error and the phase signs."
+terms(y1, y2, r1, r2, z, theta) = [y1; y2; r1; r2; z; signs(y1, theta)]
 
-data = profiles("fit")
-MAP = stack_rows(powers, data) \ stack_rows(d -> [d.i_d_ref d.i_q_ref], data)
+const data = profiles("fit")
+const MAP = stack_rows(powers, data) \ stack_rows(d -> [d.i_d_ref d.i_q_ref], data)
 X, Y = Vector{Float64}[], Vector{Float64}[]
 for d in data
-    r, y = powers(d) * MAP, [d.i_d d.i_q]
+    r, y, theta = powers(d) * MAP, [d.i_d d.i_q], angles(d)
     z = [zeros(1, 2); cumsum(r .- y; dims = 1)]
     for k in 3:size(y, 1)
-        push!(X, terms(y[k-1, :], y[k-2, :], r[k-1, :], r[k-2, :], z[k, :]))
+        push!(X, terms(y[k-1, :], y[k-2, :], r[k-1, :], r[k-2, :], z[k, :], theta[k-1]))
         push!(Y, y[k, :])
     end
 end
-STEP = stack(X)' \ stack(Y)'
-TORQUE = stack_rows(d -> torque_terms(d.i_d, d.i_q), data) \ stack_rows(d -> d.torque, data)
-LOSS = stack_rows(d -> loss_terms(d.i_d, d.i_q, d.speed), data) \ stack_rows(d -> d.loss, data)
 
-"Runs the surrogate on its own output, from the torque request and the speed only."
-function simulate(d)
-    r = powers(d) * MAP
+"Mean currents from the torque request and the speed only: the surrogate runs on its own output."
+function currents(step, d)
+    r, theta = powers(d) * MAP, angles(d)
     y, z = zeros(size(r)), zeros(2)
     for k in 3:size(y, 1)
         z .+= r[k-1, :] .- y[k-1, :]
-        y[k, :] = STEP' * terms(y[k-1, :], y[k-2, :], r[k-1, :], r[k-2, :], z)
+        y[k, :] = step' * terms(y[k-1, :], y[k-2, :], r[k-1, :], r[k-2, :], z, theta[k-1])
+        all(isfinite, y[k, :]) || return fill(1e3, size(y))
     end
+    return y
+end
+"Gauss-Newton steps on the error of the free run, from the least-squares fit of single periods."
+function tune(step; iterations = 15)
+    residual(s) = stack_rows(d -> vec(currents(s, d) .- [d.i_d d.i_q]), data)
+    f, damping = residual(step), 1e-3
+    for _ in 1:iterations
+        J = stack(eachindex(step)) do j
+            moved, h = copy(step), 1e-6 * max(abs(step[j]), 1e-2)
+            moved[j] += h
+            (residual(moved) .- f) ./ h
+        end
+        H, better = J' * J, false
+        for _ in 1:8
+            trial = step .- reshape((H + damping * Diagonal(diag(H))) \ (J' * f), size(step))
+            g = residual(trial)
+            if sum(abs2, g) < sum(abs2, f)
+                better = sum(abs2, g) < (1 - 1e-5) * sum(abs2, f)
+                step, f, damping = trial, g, damping / 5
+                break
+            end
+            damping *= 5
+        end
+        better || break
+    end
+    return step
+end
+const STEP = tune(stack(X)' \ stack(Y)')
+TORQUE = stack_rows(d -> torque_terms(d.i_d, d.i_q), data) \ stack_rows(d -> d.torque, data)
+LOSS = stack_rows(d -> loss_terms(d.i_d, d.i_q, d.speed), data) \ stack_rows(d -> d.loss, data)
+
+function simulate(d)
+    y = currents(STEP, d)
     return y, torque_terms(y[:, 1], y[:, 2]) * TORQUE, loss_terms(y[:, 1], y[:, 2], d.speed) * LOSS
 end
 function report(data)
     runs = map(data) do d
         y, torque, loss = simulate(d)
-        (; current = y .- [d.i_d d.i_q], torque = torque .- d.torque, loss = loss .- d.loss, mean_loss = abs(sum(loss) / sum(d.loss) - 1))
+        (; current = vec(hypot.(y[:, 1] .- d.i_d, y[:, 2] .- d.i_q)), torque = torque .- d.torque, loss = loss .- d.loss, mean_loss = abs(sum(loss) / sum(d.loss) - 1))
     end
     all(f) = reduce(vcat, getproperty.(runs, f))
     return Dict("current_error_percent" => 100rms(all(:current)) / I_RATED, "worst_profile_percent" => 100maximum(r -> rms(r.current), runs) / I_RATED,

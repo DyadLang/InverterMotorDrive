@@ -1,24 +1,26 @@
 TEST_GROUP=Swap
 Test Summary:                                  | Pass  Total     Time
-Swap the averaged bridge for the switching one |   12     12  1m26.9s
+Swap the averaged bridge for the switching one |   12     12  1m21.9s
 TEST_GROUP=Devices
 Test Summary:                                  | Pass  Total     Time
-Two real devices at four switching frequencies |   48     48  2m44.4s
+Two real devices at four switching frequencies |   48     48  2m50.2s
 Test Summary:                                              | Pass  Total   Time
-Conduction voltage of each device at the simulated current |    4      4  27.4s
+Conduction voltage of each device at the simulated current |    4      4  28.4s
 TEST_GROUP=Settings
 Test Summary:                                    | Pass  Total     Time
-The ripple doesn't depend on the solver settings |   12     12  2m09.8s
+The ripple doesn't depend on the solver settings |   12     12  2m26.2s
+Test Summary:                               | Pass  Total   Time
+The solver steps over no pulse at low speed |    1      1  36.3s
 TEST_GROUP=Loop
 Test Summary:                      | Pass  Total   Time
-Phase margin of both current loops |    8      8  28.5s
+Phase margin of both current loops |    8      8  30.8s
 Test Summary:                                                        | Pass  Total     Time
-The sampled controller and the margin model agree on the torque step |    6      6  1m13.5s
+The sampled controller and the margin model agree on the torque step |    6      6  1m13.8s
 TEST_GROUP=Buck
 Test Summary:                    | Pass  Total   Time
-The MOSFET against its datasheet |    4      4  12.5s
+The MOSFET against its datasheet |    5      5  14.0s
 Test Summary:                                                      | Pass  Total     Time
-Buck converter from a cold start, with the default solver settings |   13     13  3m24.0s
+Buck converter from a cold start, with the default solver settings |   13     13  3m22.9s
 TEST_GROUP=Surrogate
 Test Summary:                                     | Pass  Total     Time
-The surrogate on profiles that the fit never used |    4      4  1m21.7s
+The surrogate on profiles that the fit never used |    8      8  2m16.4s

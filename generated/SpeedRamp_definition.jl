@@ -121,7 +121,7 @@ Test bench that ramps the speed from one value to another.
   push!(__eqs, support.tau ~ -spline.tau)
   push!(__eqs, phi ~ spline.phi - phi_support)
   push!(__eqs, w ~ ModelingToolkit.D_nounits(phi))
-  push!(__eqs, w ~ w_start + (w_end - w_start) * t / duration)
+  push!(__eqs, w ~ w_start + (w_end - w_start) * min(t / duration, 1))
 
   # Return completely constructed System
   return System(__eqs, ModelingToolkit.t_nounits, __vars, __params; systems=__systems, initial_conditions=__initial_conditions, guesses=__guesses, name, initialization_eqs=__initialization_eqs, bindings=__bindings, assertions=__assertions)

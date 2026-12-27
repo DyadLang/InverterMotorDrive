@@ -27,7 +27,7 @@ let sol = InverterMotorDrive.GateChargeTransient().sol
     r = gate_charge(sol)
     t = range(0, 500e-9; step = 0.5e-9)
     m = sol.prob.f.sys
-    save("gate_charge", "GateChargeBench", Dict("total" => metric(1e9r.total, "nC"), "plateau" => metric(r.plateau, "V")),
+    save("gate_charge", "GateChargeBench", Dict("total" => metric(1e9r.total, "nC"), "plateau" => metric(r.plateau, "V"), "on_resistance" => metric(1e3r.on_resistance, "mΩ")),
         ["charge_nC", "gate_voltage", "drain_voltage"], [1e8 .* t, sol(t, idxs = m.device.g.v).u, sol(t, idxs = m.device.d.v).u])
 end
 

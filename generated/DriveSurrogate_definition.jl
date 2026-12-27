@@ -10,7 +10,8 @@
 Surrogate of the drive with silicon carbide MOSFETs at 16 kHz, 400 V and 25 °C.
 
 It replaces the bridge, the motor and the controller, and gives the mean of each switching period, not the
-switching ripple. The fit covers a torque request from -40 to 40 N m and a speed from 0 to 3000 rpm.
+switching ripple. The fit covers a torque request from -40 to 40 N m and a speed from 0 to 3000 rpm. A larger
+request is limited to 40 N m. The speed is not limited, so keep it in the range.
 
 ## Connectors
 
@@ -79,6 +80,9 @@ switching ripple. The fit covers a torque request from -40 to 40 N m and a speed
   # Subcomponent sample of type DiscreteComponents.Sampler
   __sub_sample_overrides = __pop_subcomponent_overrides!(__overrides, "sample")
   push!(__systems, @named sample = DiscreteComponents.Sampler(; __overrides = __sub_sample_overrides))
+  # Subcomponent sample_w of type DiscreteComponents.Sampler
+  __sub_sample_w_overrides = __pop_subcomponent_overrides!(__overrides, "sample_w")
+  push!(__systems, @named sample_w = DiscreteComponents.Sampler(; __overrides = __sub_sample_w_overrides))
   # Subcomponent core of type InverterMotorDrive.DriveSurrogateCore
   __sub_core_overrides = __pop_subcomponent_overrides!(__overrides, "core")
   push!(__systems, @named core = InverterMotorDrive.DriveSurrogateCore(; __overrides = __sub_core_overrides))
@@ -109,7 +113,8 @@ switching ripple. The fit covers a torque request from -40 to 40 N m and a speed
   push!(__eqs, connect(core.i_q, hold_q.u))
   push!(__eqs, connect(hold_d.y, outputs.i_d))
   push!(__eqs, connect(hold_q.y, outputs.i_q))
-  push!(__eqs, connect(w, outputs.w))
+  push!(__eqs, connect(w, outputs.w, sample_w.u))
+  push!(__eqs, connect(sample_w.y, core.w))
   push!(__eqs, connect(outputs.tau, tau))
   push!(__eqs, connect(outputs.P_loss, P_loss))
   push!(__eqs, connect(outputs.i_a, i_a))

@@ -7,7 +7,7 @@
  "metrics": {
   "conduction_loss": {
    "unit": "W",
-   "value": 183.87703372361295
+   "value": 183.87702276712588
   },
   "gate_edges": {
    "unit": "-",
@@ -19,39 +19,39 @@
   },
   "inverter_loss": {
    "unit": "W",
-   "value": 236.46624240496283
+   "value": 236.46622732995695
   },
   "mean_torque": {
    "unit": "N m",
-   "value": 32.00272180943144
+   "value": 32.00272094143686
   },
   "peak_current": {
    "unit": "A",
-   "value": 69.31753842216071
+   "value": 69.31719647510228
   },
   "repeat_time_s": {
    "unit": "s",
-   "value": 12.888876971
+   "value": 13.104344416
   },
   "solver_steps": {
    "unit": "-",
-   "value": 46865
+   "value": 77892
   },
   "switching_loss": {
    "unit": "W",
-   "value": 52.589208681349845
+   "value": 52.589204562831036
   },
   "torque_ripple": {
    "unit": "N m",
-   "value": 3.555055022414109
+   "value": 3.5549617407863856
   },
   "torque_ripple_percent": {
    "unit": "%",
-   "value": 11.10860208573387
+   "value": 11.108310906724965
   },
   "wait_time_s": {
    "unit": "s",
-   "value": 14.209455591
+   "value": 13.85277048
   }
  }
 }

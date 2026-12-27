@@ -1,10 +1,9 @@
-# Runs the switching drive on random torque and speed profiles and saves the mean of every switching period.
-# The profiles are split over processes: part 0, 1, 2 and 3 can run at the same time.
+# Runs the switching drive on the profiles in ../runs/surrogate/profiles.json and saves the mean of every
+# switching period. All 32 runs take about ten minutes in one process:
 #
-#     julia +dyad-3.6.0 --project=. scripts/surrogate_data.jl fit 0
-#     julia +dyad-3.6.0 --project=. scripts/surrogate_data.jl check 0
+#     julia +dyad-3.6.0 --project=. scripts/surrogate_data.jl
 #
-# `fit` makes the 24 profiles for the fit, `check` makes the 8 profiles that the fit never uses.
+# To split them over four processes, add a part from 0 to 3.
 using InverterMotorDrive
 include("surrogate_profiles.jl")
 const IMD = InverterMotorDrive
@@ -26,6 +25,5 @@ function save_profile((; name, levels, w_start, w_end))
     end
 end
 
-kind, part = ARGS[1], parse(Int, ARGS[2])
-mkpath(joinpath(@__DIR__, "..", "runs", "surrogate"))
-foreach(save_profile, surrogate_profiles(kind)[part+1:4:end])
+runs = [surrogate_profiles("fit"); surrogate_profiles("check")]
+foreach(save_profile, isempty(ARGS) ? runs : runs[parse(Int, ARGS[1])+1:4:end])

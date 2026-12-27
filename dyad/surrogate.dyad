@@ -5,17 +5,19 @@ One step of the surrogate, for each switching period.
 
 A polynomial turns the torque request into two reference currents. A linear step then gives the mean currents
 of the next period from the last two currents, the last two references, the integral of the current error and the
-direction of the current. The direction stands for the diode voltage in the dead time.
+signs of the three phase currents. The signs stand for the diode voltage in the dead time.
 """
 component DriveSurrogateCore@[input clk extends Discrete]
   extends DriveSurrogateData()
   "Requested torque"
   tau_ref = RealInput@[clk]() {^tau_ref}
+  "Speed of the motor"
+  w = RealInput@[clk]() {^w}
   "Direct-axis current, mean of the period"
   i_d = RealOutput@[clk]() {^i_d}
   "Quadrature-axis current, mean of the period"
   i_q = RealOutput@[clk]() {^i_q}
-  "Torque request over 40 N m"
+  "Torque request over 40 N m, limited to the range of the fit"
   variable u::Real
   "Direct-axis reference current"
   variable r_d::Current
@@ -33,9 +35,35 @@ component DriveSurrogateCore@[input clk extends Discrete]
   variable z_d::Current
   "Sum of the quadrature-axis error"
   variable z_q::Current
-  "Size of the current, with a lower limit of 3 A"
-  variable a::Current
+  "Speed one period ago"
+  variable w_1::AngularVelocity
+  "Electrical angle at the start of the period"
+  variable theta::Angle
+  "Electrical angle in the middle of the last period"
+  variable theta_m::Angle
+  "Phase a current"
+  variable i_a::Current
+  "Phase b current"
+  variable i_b::Current
+  "Phase c current"
+  variable i_c::Current
+  "Sign of the phase a current, smooth within 3 A of zero"
+  variable s_a::Real
+  "Sign of the phase b current"
+  variable s_b::Real
+  "Sign of the phase c current"
+  variable s_c::Real
+  "Direct-axis part of the three signs"
+  variable s_d::Real
+  "Quadrature-axis part of the three signs"
+  variable s_q::Real
+  "Sample period"
+  parameter Ts::Time = 1 / 16e3
+  "Number of pole pairs"
+  parameter p::Real = 4
 relations
+  initial w@(clk-1) = 0
+  initial theta@(clk-1) = 0
   initial i_d@(clk-1) = 0
   initial i_q@(clk-1) = 0
   initial r_d@(clk-1) = 0
@@ -46,7 +74,7 @@ relations
   initial r_q_1@(clk-1) = 0
   initial z_d@(clk-1) = 0
   initial z_q@(clk-1) = 0
-  u = tau_ref / 40
+  u = min(max(tau_ref / 40, -1), 1)
   r_d = u * (map_d[1] + u * (map_d[2] + u * (map_d[3] + u * (map_d[4] + u * (map_d[5] + u * (map_d[6] + u * map_d[7]))))))
   r_q = u * (map_q[1] + u * (map_q[2] + u * (map_q[3] + u * (map_q[4] + u * (map_q[5] + u * (map_q[6] + u * map_q[7]))))))
   d_1 = i_d@(clk-1)
@@ -55,9 +83,19 @@ relations
   r_q_1 = r_q@(clk-1)
   z_d = z_d@(clk-1) + r_d_1 - d_1
   z_q = z_q@(clk-1) + r_q_1 - q_1
-  a = sqrt(d_1 ^ 2 + q_1 ^ 2 + 9)
-  i_d = step_d[1] * d_1 + step_d[2] * q_1 + step_d[3] * d_1@(clk-1) + step_d[4] * q_1@(clk-1) + step_d[5] * r_d_1 + step_d[6] * r_q_1 + step_d[7] * r_d_1@(clk-1) + step_d[8] * r_q_1@(clk-1) + step_d[9] * z_d + step_d[10] * z_q + step_d[11] * d_1 / a + step_d[12] * q_1 / a
-  i_q = step_q[1] * d_1 + step_q[2] * q_1 + step_q[3] * d_1@(clk-1) + step_q[4] * q_1@(clk-1) + step_q[5] * r_d_1 + step_q[6] * r_q_1 + step_q[7] * r_d_1@(clk-1) + step_q[8] * r_q_1@(clk-1) + step_q[9] * z_d + step_q[10] * z_q + step_q[11] * d_1 / a + step_q[12] * q_1 / a
+  w_1 = w@(clk-1)
+  theta = theta@(clk-1) + p * Ts * w_1
+  theta_m = theta - 0.5 * p * Ts * w_1
+  i_a = d_1 * cos(theta_m) - q_1 * sin(theta_m)
+  i_b = d_1 * cos(theta_m - 2 * pi / 3) - q_1 * sin(theta_m - 2 * pi / 3)
+  i_c = d_1 * cos(theta_m + 2 * pi / 3) - q_1 * sin(theta_m + 2 * pi / 3)
+  s_a = i_a / sqrt(i_a ^ 2 + 9)
+  s_b = i_b / sqrt(i_b ^ 2 + 9)
+  s_c = i_c / sqrt(i_c ^ 2 + 9)
+  s_d = 2 / 3 * (s_a * cos(theta_m) + s_b * cos(theta_m - 2 * pi / 3) + s_c * cos(theta_m + 2 * pi / 3))
+  s_q = -2 / 3 * (s_a * sin(theta_m) + s_b * sin(theta_m - 2 * pi / 3) + s_c * sin(theta_m + 2 * pi / 3))
+  i_d = step_d[1] * d_1 + step_d[2] * q_1 + step_d[3] * d_1@(clk-1) + step_d[4] * q_1@(clk-1) + step_d[5] * r_d_1 + step_d[6] * r_q_1 + step_d[7] * r_d_1@(clk-1) + step_d[8] * r_q_1@(clk-1) + step_d[9] * z_d + step_d[10] * z_q + step_d[11] * s_d + step_d[12] * s_q
+  i_q = step_q[1] * d_1 + step_q[2] * q_1 + step_q[3] * d_1@(clk-1) + step_q[4] * q_1@(clk-1) + step_q[5] * r_d_1 + step_q[6] * r_q_1 + step_q[7] * r_d_1@(clk-1) + step_q[8] * r_q_1@(clk-1) + step_q[9] * z_d + step_q[10] * z_q + step_q[11] * s_d + step_q[12] * s_q
 metadata {
   "Dyad": {
     "icons": {"default": "dyad://InverterMotorDrive/DriveSurrogateCore.svg"},
@@ -65,6 +103,7 @@ metadata {
   },
   "_links": {
     "tau_ref": {"Dyad": {"placement": {"icon": {"iconName": "input", "x1": -100, "y1": 450, "x2": 0, "y2": 550}}}},
+    "w": {"Dyad": {"placement": {"icon": {"iconName": "input", "x1": -100, "y1": 750, "x2": 0, "y2": 850}}}},
     "i_d": {"Dyad": {"placement": {"icon": {"iconName": "output", "x1": 1000, "y1": 250, "x2": 1100, "y2": 350}}}},
     "i_q": {"Dyad": {"placement": {"icon": {"iconName": "output", "x1": 1000, "y1": 650, "x2": 1100, "y2": 750}}}}
   }
@@ -127,7 +166,8 @@ end
 Surrogate of the drive with silicon carbide MOSFETs at 16 kHz, 400 V and 25 °C.
 
 It replaces the bridge, the motor and the controller, and gives the mean of each switching period, not the
-switching ripple. The fit covers a torque request from -40 to 40 N m and a speed from 0 to 3000 rpm.
+switching ripple. The fit covers a torque request from -40 to 40 N m and a speed from 0 to 3000 rpm. A larger
+request is limited to 40 N m. The speed is not limited, so keep it in the range.
 """
 component DriveSurrogate
   "Requested torque"
@@ -146,6 +186,7 @@ component DriveSurrogate
   i_c = RealOutput() {^i_c}
   clock = DiscreteComponents.PeriodicClock(dt = 1 / 16e3) {^clock}
   sample = DiscreteComponents.Sampler() {^sample}
+  sample_w = DiscreteComponents.Sampler() {^sample_w}
   core = DriveSurrogateCore() {^core}
   hold_d = DiscreteComponents.ZeroOrderHold(initial_condition = 0) {^hold_d}
   hold_q = DiscreteComponents.ZeroOrderHold(initial_condition = 0) {^hold_q}
@@ -157,7 +198,8 @@ relations
   connect(core.i_q, hold_q.u) {^c4}
   connect(hold_d.y, outputs.i_d) {^c5}
   connect(hold_q.y, outputs.i_q) {^c6}
-  connect(w, outputs.w) {^c7}
+  connect(w, outputs.w, sample_w.u) {^c7}
+  connect(sample_w.y, core.w) {^c13}
   connect(outputs.tau, tau) {^c8}
   connect(outputs.P_loss, P_loss) {^c9}
   connect(outputs.i_a, i_a) {^c10}
@@ -176,19 +218,21 @@ metadata {
     "i_a": {"Dyad": {"placement": {"icon": {"iconName": "output", "x1": 1000, "y1": 450, "x2": 1100, "y2": 550}, "diagram": {"iconName": "output", "x1": 960, "y1": 380, "x2": 1000, "y2": 420}}}},
     "i_b": {"Dyad": {"placement": {"icon": {"iconName": "output", "x1": 1000, "y1": 625, "x2": 1100, "y2": 725}, "diagram": {"iconName": "output", "x1": 960, "y1": 455, "x2": 1000, "y2": 495}}}},
     "i_c": {"Dyad": {"placement": {"icon": {"iconName": "output", "x1": 1000, "y1": 800, "x2": 1100, "y2": 900}, "diagram": {"iconName": "output", "x1": 960, "y1": 530, "x2": 1000, "y2": 570}}}},
-    "clock": {"Dyad": {"placement": {"diagram": {"iconName": "default", "x1": 100, "y1": 540, "x2": 190, "y2": 630, "rot": 0}}}},
+    "clock": {"Dyad": {"placement": {"diagram": {"iconName": "default", "x1": 100, "y1": 220, "x2": 190, "y2": 310, "rot": 0}}}},
     "sample": {"Dyad": {"placement": {"diagram": {"iconName": "default", "x1": 100, "y1": 355, "x2": 190, "y2": 445, "rot": 0}}}},
     "core": {"Dyad": {"placement": {"diagram": {"iconName": "default", "x1": 280, "y1": 310, "x2": 460, "y2": 490, "rot": 0}}}},
     "hold_d": {"Dyad": {"placement": {"diagram": {"iconName": "default", "x1": 540, "y1": 290, "x2": 620, "y2": 370, "rot": 0}}}},
     "hold_q": {"Dyad": {"placement": {"diagram": {"iconName": "default", "x1": 540, "y1": 430, "x2": 620, "y2": 510, "rot": 0}}}},
     "outputs": {"Dyad": {"placement": {"diagram": {"iconName": "default", "x1": 700, "y1": 300, "x2": 900, "y2": 500, "rot": 0}}}},
     "c1": {"Dyad": {"edges": [{"S": 1, "M": [], "E": 2}], "renderStyle": "standard"}},
-    "c2": {"Dyad": {"edges": [{"S": 1, "M": [], "E": -1}, {"S": -1, "M": [], "E": 2}, {"S": -1, "M": [{"x": 230, "y": 585}], "E": 3}], "junctions": [{"x": 230, "y": 400}], "renderStyle": "standard"}},
+    "c2": {"Dyad": {"edges": [{"S": 1, "M": [], "E": -1}, {"S": -1, "M": [], "E": 2}, {"S": -1, "M": [{"x": 230, "y": 265}], "E": 3}], "junctions": [{"x": 230, "y": 400}], "renderStyle": "standard"}},
     "c3": {"Dyad": {"edges": [{"S": 1, "M": [{"x": 505, "y": 364}, {"x": 505, "y": 330}], "E": 2}], "renderStyle": "standard"}},
     "c4": {"Dyad": {"edges": [{"S": 1, "M": [{"x": 505, "y": 436}, {"x": 505, "y": 470}], "E": 2}], "renderStyle": "standard"}},
     "c5": {"Dyad": {"edges": [{"S": 1, "M": [{"x": 650, "y": 330}, {"x": 650, "y": 340}], "E": 2}], "renderStyle": "standard"}},
     "c6": {"Dyad": {"edges": [{"S": 1, "M": [{"x": 650, "y": 470}, {"x": 650, "y": 400}], "E": 2}], "renderStyle": "standard"}},
-    "c7": {"Dyad": {"edges": [{"S": 1, "M": [{"x": 675, "y": 700}, {"x": 675, "y": 460}], "E": 2}], "renderStyle": "standard"}},
+    "c7": {"Dyad": {"edges": [{"S": 1, "M": [], "E": -1}, {"S": -1, "M": [{"x": 675, "y": 700}, {"x": 675, "y": 460}], "E": 2}, {"S": -1, "M": [{"x": 70, "y": 565}], "E": 3}], "junctions": [{"x": 70, "y": 700}], "renderStyle": "standard"}},
+    "sample_w": {"Dyad": {"placement": {"diagram": {"iconName": "default", "x1": 100, "y1": 520, "x2": 190, "y2": 610, "rot": 0}}}},
+    "c13": {"Dyad": {"edges": [{"S": 1, "M": [{"x": 250, "y": 565}, {"x": 250, "y": 454}], "E": 2}], "renderStyle": "standard"}},
     "c8": {"Dyad": {"edges": [{"S": 1, "M": [{"x": 930, "y": 330}, {"x": 930, "y": 250}], "E": 2}], "renderStyle": "standard"}},
     "c9": {"Dyad": {"edges": [{"S": 1, "M": [{"x": 940, "y": 365}, {"x": 940, "y": 325}], "E": 2}], "renderStyle": "standard"}},
     "c10": {"Dyad": {"edges": [{"S": 1, "M": [], "E": 2}], "renderStyle": "standard"}},
@@ -236,7 +280,7 @@ component SpeedRamp
   variable w::AngularVelocity
 relations
   w = der(phi)
-  w = w_start + (w_end - w_start) * time / duration
+  w = w_start + (w_end - w_start) * min(time / duration, 1)
 metadata {
   "Dyad": {
     "icons": {"default": "dyad://InverterMotorDrive/SpeedRamp.svg"},
@@ -264,7 +308,7 @@ end
 
 "One profile of the switching drive, for the fit or the check of the surrogate."
 analysis ProfileTransient
-  extends TransientAnalysis(stop = 0.04)
+  extends TransientAnalysis(stop = 0.04, dtmax = 5e-7)
   "Torque levels"
   parameter levels::Torque[8] = [0, 20, -10, 35, 5, -30, 15, 32]
   "Speed at the start"

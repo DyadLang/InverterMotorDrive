@@ -10,12 +10,14 @@ function recovery(sol)
     return (; charge = -integral(t[start:stop], i[start:stop]), time = t[stop] - t[start], peak = -peak)
 end
 
-"Charge that brings the gate to 10 V, and the gate voltage while the drain voltage falls."
+"Charge that brings the gate to 10 V, and the gate voltage when the load current reaches 95 % of 46 A."
 function gate_charge(sol)
     m = sol.prob.f.sys
     t = range(0, 500e-9; length = 50_001)
     v, d = sol(t, idxs = m.device.g.v).u, sol(t, idxs = m.device.d.v).u
-    return (; total = 0.1 * t[findfirst(>(10), v)], plateau = v[findfirst(<(25), d)])
+    full = findfirst(>(10), v)   # 10 V gate voltage
+    on_resistance = d[full] / sol(t[full], idxs = m.device.d.i)
+    return (; on_resistance, total = 0.1 * t[full], plateau = v[findfirst(<(2.5), d)])
 end
 
 "Mean power over the last 100 µs before `t_end`, which is 20 switching periods."
@@ -39,6 +41,7 @@ function powers(sol, t_end)
 end
 
 function buck(sol)
+    isapprox(sol.t[end], 2e-3; rtol = 1e-6) || error("These results need a run of 2 ms")
     string(sol.retcode) == "Success" || error("The run ended early: $(sol.retcode)")
     m = sol.prob.f.sys
     V_ref = sol.prob.ps[m.controller.V_ref]

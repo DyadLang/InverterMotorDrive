@@ -15,10 +15,10 @@ Torque, loss and phase currents from the two currents of the surrogate and the s
 | ------------ | ----------------------------------- | ------ | --------------- |
 | `map_d`         | Direct-axis reference current as a polynomial in the torque request over 40 N m                         | --  |   [-0.0008620...6812595072] |
 | `map_q`         | Quadrature-axis reference current as a polynomial in the torque request over 40 N m                         | --  |   [83.3327387...7832487844] |
-| `step_d`         | Step coefficients of the direct-axis current                         | --  |   [1.66986311...0606485772] |
-| `step_q`         | Step coefficients of the quadrature-axis current                         | --  |   [0.04135042...7721504303] |
-| `k_torque`         | Torque per ampere, and torque per product of both currents                         | --  |   [0.48001371...8493992537] |
-| `k_loss`         | Loss coefficients: current, its square, and both times the speed over 314.16 rad/s                         | --  |   [0.26605391...7642037e-5] |
+| `step_d`         | Step coefficients of the direct-axis current                         | --  |   [0.73942019...5283941895] |
+| `step_q`         | Step coefficients of the quadrature-axis current                         | --  |   [-0.0120008...6643587017] |
+| `k_torque`         | Torque per ampere, and torque per product of both currents                         | --  |   [0.48001357...3008319546] |
+| `k_loss`         | Loss coefficients: current, its square, and both times the speed over 314.16 rad/s                         | --  |   [0.27421816...2861015773] |
 | `p`         | Number of pole pairs                         | --  |   4 |
 
 ## Connectors
@@ -39,7 +39,7 @@ Torque, loss and phase currents from the two currents of the surrogate and the s
 | `theta`         | Electrical angle                         | rad  |
 | `a`         | Size of the current                         | A  |
 """
-@component function DriveSurrogateOutputs(; name = nothing, var"map_d"=[-0.0008620462447229699, -17.350853833727157, 0.005935411700323853, 2.1804973981681584, -0.009420329152958859, -0.32228436420179396, 0.004494626812595072], var"map_q"=[83.33273874500674, -0.00004033033825702646, -3.607888123426141, 0.00040864578587066527, 0.5899825485618303, -0.00036680843131928946, -0.08872977832487844], var"step_d"=[1.669863118498268, -0.0793468539790313, -0.7472182258568631, 0.0545282612059529, 0.10075125768447815, 0.0004949677538167273, -0.028319223382851384, 0.02177696479737841, 0.0007315376641239039, 0.0005537635302745293, 0.028640423876945768, -0.06818000606485772], var"step_q"=[0.04135042978630613, 1.033845266240673, -0.036654504270283564, -0.2414872611202717, 0.0011075568335376749, 0.09517089043481013, 0.0024062517061394246, 0.08770144959057478, -0.0006897472722932238, 0.005056795835967469, -0.04008638978107325, -0.5327717721504303], var"k_torque"=[0.4800137138763307, -0.0011996108493992537], var"k_loss"=[0.26605391457204863, 0.027968411945289436, 0.003724067900287826, 0.000017154896917642037], var"p"=Float64(4), __overrides = Dict{String, Any}())
+@component function DriveSurrogateOutputs(; name = nothing, var"map_d"=[-0.0008620462447229699, -17.350853833727157, 0.005935411700323853, 2.1804973981681584, -0.009420329152958859, -0.32228436420179396, 0.004494626812595072], var"map_q"=[83.33273874500674, -0.00004033033825702646, -3.607888123426141, 0.00040864578587066527, 0.5899825485618303, -0.00036680843131928946, -0.08872977832487844], var"step_d"=[0.7394201977746158, 0.1612780160276405, -0.036703655989903924, -0.15273856534155386, 0.07680595125548986, 0.0035810911404008192, 0.15799150698885414, -0.007904090396219789, 0.01245920440096744, -0.0006972618904250629, -1.4219718963162762, 0.01199265283941895], var"step_q"=[-0.012000818524665457, 0.9968985648256604, 0.017872421100803615, -0.22375847560565967, -0.0020147496659406426, 0.09323771969189844, -0.003666657280273139, 0.09569149747090128, -0.00015153128114642404, 0.007644507808474662, 0.04585309407971185, -0.5311126643587017], var"k_torque"=[0.4800135708336578, -0.0011995973008319546], var"k_loss"=[0.27421816839636626, 0.027826314423893314, -0.009484533807975277, 0.0002458652861015773], var"p"=Float64(4), __overrides = Dict{String, Any}())
   isnothing(name) && throw(ArgumentError("""
     The `name` keyword must be provided. Please consider using the `@named` macro,
     like so:

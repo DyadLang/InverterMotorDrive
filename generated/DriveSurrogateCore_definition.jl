@@ -5,13 +5,13 @@
 
 
 @doc Markdown.doc"""
-   DriveSurrogateCore(; name, map_d, map_q, step_d, step_q, k_torque, k_loss, __overrides)
+   DriveSurrogateCore(; name, map_d, map_q, step_d, step_q, k_torque, k_loss, Ts, p, __overrides)
 
 One step of the surrogate, for each switching period.
 
 A polynomial turns the torque request into two reference currents. A linear step then gives the mean currents
 of the next period from the last two currents, the last two references, the integral of the current error and the
-direction of the current. The direction stands for the diode voltage in the dead time.
+signs of the three phase currents. The signs stand for the diode voltage in the dead time.
 
 ## Parameters:
 
@@ -19,14 +19,17 @@ direction of the current. The direction stands for the diode voltage in the dead
 | ------------ | ----------------------------------- | ------ | --------------- |
 | `map_d`         | Direct-axis reference current as a polynomial in the torque request over 40 N m                         | --  |   [-0.0008620...6812595072] |
 | `map_q`         | Quadrature-axis reference current as a polynomial in the torque request over 40 N m                         | --  |   [83.3327387...7832487844] |
-| `step_d`         | Step coefficients of the direct-axis current                         | --  |   [1.66986311...0606485772] |
-| `step_q`         | Step coefficients of the quadrature-axis current                         | --  |   [0.04135042...7721504303] |
-| `k_torque`         | Torque per ampere, and torque per product of both currents                         | --  |   [0.48001371...8493992537] |
-| `k_loss`         | Loss coefficients: current, its square, and both times the speed over 314.16 rad/s                         | --  |   [0.26605391...7642037e-5] |
+| `step_d`         | Step coefficients of the direct-axis current                         | --  |   [0.73942019...5283941895] |
+| `step_q`         | Step coefficients of the quadrature-axis current                         | --  |   [-0.0120008...6643587017] |
+| `k_torque`         | Torque per ampere, and torque per product of both currents                         | --  |   [0.48001357...3008319546] |
+| `k_loss`         | Loss coefficients: current, its square, and both times the speed over 314.16 rad/s                         | --  |   [0.27421816...2861015773] |
+| `Ts`         | Sample period                         | s  |   1 / 16e3 |
+| `p`         | Number of pole pairs                         | --  |   4 |
 
 ## Connectors
 
  * `tau_ref` - This connector represents a real signal as an input to a component ([`RealInput`](@ref))
+ * `w` - This connector represents a real signal as an input to a component ([`RealInput`](@ref))
  * `i_d` - This connector represents a real signal as an output from a component ([`RealOutput`](@ref))
  * `i_q` - This connector represents a real signal as an output from a component ([`RealOutput`](@ref))
 
@@ -34,7 +37,7 @@ direction of the current. The direction stands for the diode voltage in the dead
 
 | Name         | Description                         | Units  | 
 | ------------ | ----------------------------------- | ------ |
-| `u`         | Torque request over 40 N m                         | --  |
+| `u`         | Torque request over 40 N m, limited to the range of the fit                         | --  |
 | `r_d`         | Direct-axis reference current                         | A  |
 | `r_q`         | Quadrature-axis reference current                         | A  |
 | `d_1`         | Direct-axis current one period ago                         | A  |
@@ -43,9 +46,19 @@ direction of the current. The direction stands for the diode voltage in the dead
 | `r_q_1`         | Quadrature-axis reference one period ago                         | A  |
 | `z_d`         | Sum of the direct-axis error                         | A  |
 | `z_q`         | Sum of the quadrature-axis error                         | A  |
-| `a`         | Size of the current, with a lower limit of 3 A                         | A  |
+| `w_1`         | Speed one period ago                         | rad/s  |
+| `theta`         | Electrical angle at the start of the period                         | rad  |
+| `theta_m`         | Electrical angle in the middle of the last period                         | rad  |
+| `i_a`         | Phase a current                         | A  |
+| `i_b`         | Phase b current                         | A  |
+| `i_c`         | Phase c current                         | A  |
+| `s_a`         | Sign of the phase a current, smooth within 3 A of zero                         | --  |
+| `s_b`         | Sign of the phase b current                         | --  |
+| `s_c`         | Sign of the phase c current                         | --  |
+| `s_d`         | Direct-axis part of the three signs                         | --  |
+| `s_q`         | Quadrature-axis part of the three signs                         | --  |
 """
-@component function DriveSurrogateCore(; name = nothing, var"map_d"=[-0.0008620462447229699, -17.350853833727157, 0.005935411700323853, 2.1804973981681584, -0.009420329152958859, -0.32228436420179396, 0.004494626812595072], var"map_q"=[83.33273874500674, -0.00004033033825702646, -3.607888123426141, 0.00040864578587066527, 0.5899825485618303, -0.00036680843131928946, -0.08872977832487844], var"step_d"=[1.669863118498268, -0.0793468539790313, -0.7472182258568631, 0.0545282612059529, 0.10075125768447815, 0.0004949677538167273, -0.028319223382851384, 0.02177696479737841, 0.0007315376641239039, 0.0005537635302745293, 0.028640423876945768, -0.06818000606485772], var"step_q"=[0.04135042978630613, 1.033845266240673, -0.036654504270283564, -0.2414872611202717, 0.0011075568335376749, 0.09517089043481013, 0.0024062517061394246, 0.08770144959057478, -0.0006897472722932238, 0.005056795835967469, -0.04008638978107325, -0.5327717721504303], var"k_torque"=[0.4800137138763307, -0.0011996108493992537], var"k_loss"=[0.26605391457204863, 0.027968411945289436, 0.003724067900287826, 0.000017154896917642037], __overrides = Dict{String, Any}())
+@component function DriveSurrogateCore(; name = nothing, var"map_d"=[-0.0008620462447229699, -17.350853833727157, 0.005935411700323853, 2.1804973981681584, -0.009420329152958859, -0.32228436420179396, 0.004494626812595072], var"map_q"=[83.33273874500674, -0.00004033033825702646, -3.607888123426141, 0.00040864578587066527, 0.5899825485618303, -0.00036680843131928946, -0.08872977832487844], var"step_d"=[0.7394201977746158, 0.1612780160276405, -0.036703655989903924, -0.15273856534155386, 0.07680595125548986, 0.0035810911404008192, 0.15799150698885414, -0.007904090396219789, 0.01245920440096744, -0.0006972618904250629, -1.4219718963162762, 0.01199265283941895], var"step_q"=[-0.012000818524665457, 0.9968985648256604, 0.017872421100803615, -0.22375847560565967, -0.0020147496659406426, 0.09323771969189844, -0.003666657280273139, 0.09569149747090128, -0.00015153128114642404, 0.007644507808474662, 0.04585309407971185, -0.5311126643587017], var"k_torque"=[0.4800135708336578, -0.0011995973008319546], var"k_loss"=[0.27421816839636626, 0.027826314423893314, -0.009484533807975277, 0.0002458652861015773], var"Ts"=1 / 16000.0, var"p"=Float64(4), __overrides = Dict{String, Any}())
   isnothing(name) && throw(ArgumentError("""
     The `name` keyword must be provided. Please consider using the `@named` macro,
     like so:
@@ -70,6 +83,8 @@ direction of the current. The direction stands for the diode voltage in the dead
   haskey(__overrides, "step_q") && (step_q = pop!(__overrides, "step_q"))
   haskey(__overrides, "k_torque") && (k_torque = pop!(__overrides, "k_torque"))
   haskey(__overrides, "k_loss") && (k_loss = pop!(__overrides, "k_loss"))
+  haskey(__overrides, "Ts") && (Ts = pop!(__overrides, "Ts"))
+  haskey(__overrides, "p") && (p = pop!(__overrides, "p"))
 
   ### Structural Parameters (functions)
 
@@ -102,16 +117,23 @@ direction of the current. The direction stands for the diode voltage in the dead
   __local__k_loss = k_loss
   append!(__params, @parameters (k_loss[1:4]::Real), [description = "Loss coefficients: current, its square, and both times the speed over 314.16 rad/s"])
   __dyad_seed_parameter!(__initial_conditions, __bindings, k_loss, __local__k_loss)
+  __local__Ts = Ts
+  append!(__params, @parameters (Ts::Real), [description = "Sample period"])
+  __dyad_seed_parameter!(__initial_conditions, __bindings, Ts, __local__Ts)
+  __local__p = p
+  append!(__params, @parameters (p::Real), [description = "Number of pole pairs"])
+  __dyad_seed_parameter!(__initial_conditions, __bindings, p, __local__p)
 
   ### Final Parameters (assignments)
 
   ### Final Path Parameters
   append!(__vars, @variables (tau_ref(t)::Real), [input = true])
+  append!(__vars, @variables (w(t)::Real), [input = true])
   append!(__vars, @variables (i_d(t)::Real), [output = true])
   append!(__vars, @variables (i_q(t)::Real), [output = true])
 
   ### Variables (declarations)
-  append!(__vars, @variables (u(t)::Real), [description = "Torque request over 40 N m"])
+  append!(__vars, @variables (u(t)::Real), [description = "Torque request over 40 N m, limited to the range of the fit"])
   append!(__vars, @variables (r_d(t)::Real), [description = "Direct-axis reference current"])
   append!(__vars, @variables (r_q(t)::Real), [description = "Quadrature-axis reference current"])
   append!(__vars, @variables (d_1(t)::Real), [description = "Direct-axis current one period ago"])
@@ -120,7 +142,17 @@ direction of the current. The direction stands for the diode voltage in the dead
   append!(__vars, @variables (r_q_1(t)::Real), [description = "Quadrature-axis reference one period ago"])
   append!(__vars, @variables (z_d(t)::Real), [description = "Sum of the direct-axis error"])
   append!(__vars, @variables (z_q(t)::Real), [description = "Sum of the quadrature-axis error"])
-  append!(__vars, @variables (a(t)::Real), [description = "Size of the current, with a lower limit of 3 A"])
+  append!(__vars, @variables (w_1(t)::Real), [description = "Speed one period ago"])
+  append!(__vars, @variables (theta(t)::Real), [description = "Electrical angle at the start of the period"])
+  append!(__vars, @variables (theta_m(t)::Real), [description = "Electrical angle in the middle of the last period"])
+  append!(__vars, @variables (i_a(t)::Real), [description = "Phase a current"])
+  append!(__vars, @variables (i_b(t)::Real), [description = "Phase b current"])
+  append!(__vars, @variables (i_c(t)::Real), [description = "Phase c current"])
+  append!(__vars, @variables (s_a(t)::Real), [description = "Sign of the phase a current, smooth within 3 A of zero"])
+  append!(__vars, @variables (s_b(t)::Real), [description = "Sign of the phase b current"])
+  append!(__vars, @variables (s_c(t)::Real), [description = "Sign of the phase c current"])
+  append!(__vars, @variables (s_d(t)::Real), [description = "Direct-axis part of the three signs"])
+  append!(__vars, @variables (s_q(t)::Real), [description = "Quadrature-axis part of the three signs"])
 
   ### Variables (assignments)
   __ovr_u = pop!(__overrides, "u", nothing); isnothing(__ovr_u) || push!(__eqs, u ~ __ovr_u)
@@ -150,9 +182,39 @@ direction of the current. The direction stands for the diode voltage in the dead
   __ovr_z_q = pop!(__overrides, "z_q", nothing); isnothing(__ovr_z_q) || push!(__eqs, z_q ~ __ovr_z_q)
   __ovr_z_q__initial = pop!(__overrides, "z_q.initial", nothing); isnothing(__ovr_z_q__initial) || (__initial_conditions[z_q] = __ovr_z_q__initial)
   __ovr_z_q__guess = pop!(__overrides, "z_q.guess", nothing)
-  __ovr_a = pop!(__overrides, "a", nothing); isnothing(__ovr_a) || push!(__eqs, a ~ __ovr_a)
-  __ovr_a__initial = pop!(__overrides, "a.initial", nothing); isnothing(__ovr_a__initial) || (__initial_conditions[a] = __ovr_a__initial)
-  __ovr_a__guess = pop!(__overrides, "a.guess", nothing)
+  __ovr_w_1 = pop!(__overrides, "w_1", nothing); isnothing(__ovr_w_1) || push!(__eqs, w_1 ~ __ovr_w_1)
+  __ovr_w_1__initial = pop!(__overrides, "w_1.initial", nothing); isnothing(__ovr_w_1__initial) || (__initial_conditions[w_1] = __ovr_w_1__initial)
+  __ovr_w_1__guess = pop!(__overrides, "w_1.guess", nothing)
+  __ovr_theta = pop!(__overrides, "theta", nothing); isnothing(__ovr_theta) || push!(__eqs, theta ~ __ovr_theta)
+  __ovr_theta__initial = pop!(__overrides, "theta.initial", nothing); isnothing(__ovr_theta__initial) || (__initial_conditions[theta] = __ovr_theta__initial)
+  __ovr_theta__guess = pop!(__overrides, "theta.guess", nothing)
+  __ovr_theta_m = pop!(__overrides, "theta_m", nothing); isnothing(__ovr_theta_m) || push!(__eqs, theta_m ~ __ovr_theta_m)
+  __ovr_theta_m__initial = pop!(__overrides, "theta_m.initial", nothing); isnothing(__ovr_theta_m__initial) || (__initial_conditions[theta_m] = __ovr_theta_m__initial)
+  __ovr_theta_m__guess = pop!(__overrides, "theta_m.guess", nothing)
+  __ovr_i_a = pop!(__overrides, "i_a", nothing); isnothing(__ovr_i_a) || push!(__eqs, i_a ~ __ovr_i_a)
+  __ovr_i_a__initial = pop!(__overrides, "i_a.initial", nothing); isnothing(__ovr_i_a__initial) || (__initial_conditions[i_a] = __ovr_i_a__initial)
+  __ovr_i_a__guess = pop!(__overrides, "i_a.guess", nothing)
+  __ovr_i_b = pop!(__overrides, "i_b", nothing); isnothing(__ovr_i_b) || push!(__eqs, i_b ~ __ovr_i_b)
+  __ovr_i_b__initial = pop!(__overrides, "i_b.initial", nothing); isnothing(__ovr_i_b__initial) || (__initial_conditions[i_b] = __ovr_i_b__initial)
+  __ovr_i_b__guess = pop!(__overrides, "i_b.guess", nothing)
+  __ovr_i_c = pop!(__overrides, "i_c", nothing); isnothing(__ovr_i_c) || push!(__eqs, i_c ~ __ovr_i_c)
+  __ovr_i_c__initial = pop!(__overrides, "i_c.initial", nothing); isnothing(__ovr_i_c__initial) || (__initial_conditions[i_c] = __ovr_i_c__initial)
+  __ovr_i_c__guess = pop!(__overrides, "i_c.guess", nothing)
+  __ovr_s_a = pop!(__overrides, "s_a", nothing); isnothing(__ovr_s_a) || push!(__eqs, s_a ~ __ovr_s_a)
+  __ovr_s_a__initial = pop!(__overrides, "s_a.initial", nothing); isnothing(__ovr_s_a__initial) || (__initial_conditions[s_a] = __ovr_s_a__initial)
+  __ovr_s_a__guess = pop!(__overrides, "s_a.guess", nothing)
+  __ovr_s_b = pop!(__overrides, "s_b", nothing); isnothing(__ovr_s_b) || push!(__eqs, s_b ~ __ovr_s_b)
+  __ovr_s_b__initial = pop!(__overrides, "s_b.initial", nothing); isnothing(__ovr_s_b__initial) || (__initial_conditions[s_b] = __ovr_s_b__initial)
+  __ovr_s_b__guess = pop!(__overrides, "s_b.guess", nothing)
+  __ovr_s_c = pop!(__overrides, "s_c", nothing); isnothing(__ovr_s_c) || push!(__eqs, s_c ~ __ovr_s_c)
+  __ovr_s_c__initial = pop!(__overrides, "s_c.initial", nothing); isnothing(__ovr_s_c__initial) || (__initial_conditions[s_c] = __ovr_s_c__initial)
+  __ovr_s_c__guess = pop!(__overrides, "s_c.guess", nothing)
+  __ovr_s_d = pop!(__overrides, "s_d", nothing); isnothing(__ovr_s_d) || push!(__eqs, s_d ~ __ovr_s_d)
+  __ovr_s_d__initial = pop!(__overrides, "s_d.initial", nothing); isnothing(__ovr_s_d__initial) || (__initial_conditions[s_d] = __ovr_s_d__initial)
+  __ovr_s_d__guess = pop!(__overrides, "s_d.guess", nothing)
+  __ovr_s_q = pop!(__overrides, "s_q", nothing); isnothing(__ovr_s_q) || push!(__eqs, s_q ~ __ovr_s_q)
+  __ovr_s_q__initial = pop!(__overrides, "s_q.initial", nothing); isnothing(__ovr_s_q__initial) || (__initial_conditions[s_q] = __ovr_s_q__initial)
+  __ovr_s_q__guess = pop!(__overrides, "s_q.guess", nothing)
 
   ### Constants
   __constants = Any[]
@@ -172,9 +234,21 @@ direction of the current. The direction stands for the diode voltage in the dead
   isnothing(__ovr_r_q_1__guess) || (__guesses[r_q_1] = __ovr_r_q_1__guess)
   isnothing(__ovr_z_d__guess) || (__guesses[z_d] = __ovr_z_d__guess)
   isnothing(__ovr_z_q__guess) || (__guesses[z_q] = __ovr_z_q__guess)
-  isnothing(__ovr_a__guess) || (__guesses[a] = __ovr_a__guess)
+  isnothing(__ovr_w_1__guess) || (__guesses[w_1] = __ovr_w_1__guess)
+  isnothing(__ovr_theta__guess) || (__guesses[theta] = __ovr_theta__guess)
+  isnothing(__ovr_theta_m__guess) || (__guesses[theta_m] = __ovr_theta_m__guess)
+  isnothing(__ovr_i_a__guess) || (__guesses[i_a] = __ovr_i_a__guess)
+  isnothing(__ovr_i_b__guess) || (__guesses[i_b] = __ovr_i_b__guess)
+  isnothing(__ovr_i_c__guess) || (__guesses[i_c] = __ovr_i_c__guess)
+  isnothing(__ovr_s_a__guess) || (__guesses[s_a] = __ovr_s_a__guess)
+  isnothing(__ovr_s_b__guess) || (__guesses[s_b] = __ovr_s_b__guess)
+  isnothing(__ovr_s_c__guess) || (__guesses[s_c] = __ovr_s_c__guess)
+  isnothing(__ovr_s_d__guess) || (__guesses[s_d] = __ovr_s_d__guess)
+  isnothing(__ovr_s_q__guess) || (__guesses[s_q] = __ovr_s_q__guess)
 
   ### Initialization Equations
+  push!(__initialization_eqs, w(ShiftIndex() -1) ~ 0)
+  push!(__initialization_eqs, theta(ShiftIndex() -1) ~ 0)
   push!(__initialization_eqs, i_d(ShiftIndex() -1) ~ 0)
   push!(__initialization_eqs, i_q(ShiftIndex() -1) ~ 0)
   push!(__initialization_eqs, r_d(ShiftIndex() -1) ~ 0)
@@ -190,7 +264,7 @@ direction of the current. The direction stands for the diode voltage in the dead
   __assertions = []
 
   ### Equations
-  push!(__eqs, u ~ tau_ref / 40)
+  push!(__eqs, u ~ min(max(tau_ref / 40, -1), 1))
   push!(__eqs, r_d ~ u * (map_d[1] + u * (map_d[2] + u * (map_d[3] + u * (map_d[4] + u * (map_d[5] + u * (map_d[6] + u * map_d[7])))))))
   push!(__eqs, r_q ~ u * (map_q[1] + u * (map_q[2] + u * (map_q[3] + u * (map_q[4] + u * (map_q[5] + u * (map_q[6] + u * map_q[7])))))))
   push!(__eqs, d_1 ~ i_d(ShiftIndex() -1))
@@ -199,9 +273,19 @@ direction of the current. The direction stands for the diode voltage in the dead
   push!(__eqs, r_q_1 ~ r_q(ShiftIndex() -1))
   push!(__eqs, z_d ~ z_d(ShiftIndex() -1) + r_d_1 - d_1)
   push!(__eqs, z_q ~ z_q(ShiftIndex() -1) + r_q_1 - q_1)
-  push!(__eqs, a ~ sqrt(d_1 ^ 2 + q_1 ^ 2 + 9))
-  push!(__eqs, i_d ~ step_d[1] * d_1 + step_d[2] * q_1 + step_d[3] * d_1(ShiftIndex() -1) + step_d[4] * q_1(ShiftIndex() -1) + step_d[5] * r_d_1 + step_d[6] * r_q_1 + step_d[7] * r_d_1(ShiftIndex() -1) + step_d[8] * r_q_1(ShiftIndex() -1) + step_d[9] * z_d + step_d[10] * z_q + step_d[11] * d_1 / a + step_d[12] * q_1 / a)
-  push!(__eqs, i_q ~ step_q[1] * d_1 + step_q[2] * q_1 + step_q[3] * d_1(ShiftIndex() -1) + step_q[4] * q_1(ShiftIndex() -1) + step_q[5] * r_d_1 + step_q[6] * r_q_1 + step_q[7] * r_d_1(ShiftIndex() -1) + step_q[8] * r_q_1(ShiftIndex() -1) + step_q[9] * z_d + step_q[10] * z_q + step_q[11] * d_1 / a + step_q[12] * q_1 / a)
+  push!(__eqs, w_1 ~ w(ShiftIndex() -1))
+  push!(__eqs, theta ~ theta(ShiftIndex() -1) + p * Ts * w_1)
+  push!(__eqs, theta_m ~ theta - 0.5 * p * Ts * w_1)
+  push!(__eqs, i_a ~ d_1 * cos(theta_m) - q_1 * sin(theta_m))
+  push!(__eqs, i_b ~ d_1 * cos(theta_m - 2 * pi / 3) - q_1 * sin(theta_m - 2 * pi / 3))
+  push!(__eqs, i_c ~ d_1 * cos(theta_m + 2 * pi / 3) - q_1 * sin(theta_m + 2 * pi / 3))
+  push!(__eqs, s_a ~ i_a / sqrt(i_a ^ 2 + 9))
+  push!(__eqs, s_b ~ i_b / sqrt(i_b ^ 2 + 9))
+  push!(__eqs, s_c ~ i_c / sqrt(i_c ^ 2 + 9))
+  push!(__eqs, s_d ~ 2 / 3 * (s_a * cos(theta_m) + s_b * cos(theta_m - 2 * pi / 3) + s_c * cos(theta_m + 2 * pi / 3)))
+  push!(__eqs, s_q ~ -(2 / 3 * (s_a * sin(theta_m) + s_b * sin(theta_m - 2 * pi / 3) + s_c * sin(theta_m + 2 * pi / 3))))
+  push!(__eqs, i_d ~ step_d[1] * d_1 + step_d[2] * q_1 + step_d[3] * d_1(ShiftIndex() -1) + step_d[4] * q_1(ShiftIndex() -1) + step_d[5] * r_d_1 + step_d[6] * r_q_1 + step_d[7] * r_d_1(ShiftIndex() -1) + step_d[8] * r_q_1(ShiftIndex() -1) + step_d[9] * z_d + step_d[10] * z_q + step_d[11] * s_d + step_d[12] * s_q)
+  push!(__eqs, i_q ~ step_q[1] * d_1 + step_q[2] * q_1 + step_q[3] * d_1(ShiftIndex() -1) + step_q[4] * q_1(ShiftIndex() -1) + step_q[5] * r_d_1 + step_q[6] * r_q_1 + step_q[7] * r_d_1(ShiftIndex() -1) + step_q[8] * r_q_1(ShiftIndex() -1) + step_q[9] * z_d + step_q[10] * z_q + step_q[11] * s_d + step_q[12] * s_q)
 
   # Return completely constructed System
   return System(__eqs, ModelingToolkit.t_nounits, __vars, __params; systems=__systems, initial_conditions=__initial_conditions, guesses=__guesses, name, initialization_eqs=__initialization_eqs, bindings=__bindings, assertions=__assertions)

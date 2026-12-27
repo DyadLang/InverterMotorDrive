@@ -85,7 +85,7 @@
   },
   "repeat_time_s": {
    "unit": "s",
-   "value": 14.81331917
+   "value": 14.668501992
   },
   "solver_steps": {
    "unit": "-",
@@ -93,7 +93,7 @@
   },
   "wait_time_s": {
    "unit": "s",
-   "value": 26.300649049
+   "value": 26.991918556
   },
   "winding_loss_10A": {
    "unit": "W",

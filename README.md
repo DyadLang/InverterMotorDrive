@@ -99,7 +99,7 @@ Its data come from the public datasheet of the 100 V
 [onsemi NTMFS4D2N10MD](https://www.onsemi.com/download/data-sheet/pdf/ntmfs4d2n10md-d.pdf).
 
 `BuckTransient` starts with an empty output capacitor, follows a 1 ms soft start and gets a load step from
-5 A to 10 A. It runs with the default solver and tolerances. It takes about 920,000 steps, so the analysis raises the
+5 A to 10 A. It runs with the default solver and tolerances. It takes about 920,000 steps with the rejected ones, so the analysis raises the
 default limit of one million steps.
 
 | Result | Buck converter | Limit |
@@ -114,8 +114,9 @@ default limit of one million steps.
 
 | | Model | Datasheet, typical |
 |---|---|---|
+| On-resistance at 10 V gate voltage | 3.85 mΩ | 3.8 mΩ |
 | Gate charge to 10 V, at 50 V and 46 A | 38.6 nC | 40 nC |
-| Plateau voltage at 46 A | 5.05 V | 5.0 V |
+| Plateau voltage at 46 A | 5.3 V | 5.0 V |
 | Reverse recovery charge, 23 A at 1000 A/µs | 186 nC | 196 nC |
 | Reverse recovery time, same test | 22.5 ns | 23.1 ns |
 
@@ -126,7 +127,7 @@ Dyad model, averaged over each switching period, gives 0.31 V. It also gives the
 
 **Limits.** No package or board inductance, so there is no ringing and the voltage never passes 48 V. A real circuit
 needs a voltage margin. In the converter the current slope reaches more than 20,000 A/µs, far above the 1000 A/µs of
-the recovery test. The diode heat, 0.3 W of the 2.5 W, is therefore an extrapolation. With inductance the slope
+the recovery test. The reverse recovery costs about 0.56 W of the 2.5 W, half of it in the channels, and this part is an extrapolation. With inductance the slope
 would be lower, and this model can't say how the loss would change. No core loss and no temperature. The controller, inductor
 and capacitor are example values.
 
@@ -138,40 +139,51 @@ and capacitor are example values.
 the speed. Its outputs are the torque, the inverter loss and the three phase currents, as the mean of each switching period.
 
 The architecture is as simple as the target allows: a polynomial for the reference currents, one linear step per
-switching period with 24 coefficients, and small formulas for torque and loss. Least squares fits all of it in seconds. The linear step
-uses the last two currents and references, the integral of the current error, and the direction of the current. The
-direction stands for the diode voltage in the dead time.
+switching period with 24 coefficients, and small formulas for torque and loss. The linear step uses the last two currents
+and references, the integral of the current error, and the signs of the three phase currents. The signs stand for the diode
+voltage in the dead time. Least squares gives the first fit. A few Gauss-Newton steps then reduce the error of the surrogate
+when it runs on its own output. The whole fit takes less than a minute.
 
 The fit uses 24 runs of the switching drive with random torque levels and speed ramps. The check uses 8 other runs.
 
 | Check on the 8 other runs | Result | Target |
 |---|---|---|
-| Current error, RMS, relative to 65.8 A | 1.60 % | 2 % |
-| Same, worst single run | 2.21 % | |
+| RMS error of the phase currents, relative to their RMS value at 32 N·m | 1.14 % | 2 % |
+| Same, worst single run | 2.1 % | |
 | Largest error at the start of a run | 22 % | |
-| Largest error after the first 5 ms | 9.7 % | |
-| Torque error, RMS | 0.43 N·m | |
-| Loss energy of a run, worst case | 1.6 % | |
+| Largest error after the first 5 ms | 12 % | |
+| Torque error, RMS | 0.30 N·m | |
+| Loss energy of a run, worst case | 0.9 % | |
 | Solve time against the switching drive | about 200 times faster | 100 times |
-| Solve time against the averaged drive | about 4 to 5 times faster | |
+| Solve time against the averaged drive | about 4 times faster | |
 
-**Limits.** It holds for this motor, controller, 400 V supply, 16 kHz, 25 °C, -40 to 40 N·m and 0 to 3000 rpm. It has no switching ripple. The
+**Limits.** The 2 % holds for the check runs together. One of the 8 has 2.1 %. Every
+run holds each torque level for 5 ms, so faster changes are not checked. The surrogate holds for this motor, controller, 400 V supply, 16 kHz, 25 °C, -40 to 40 N·m and 0 to 3000 rpm. It has no switching ripple. The
 largest errors occur in the first periods of a run, because the motor already turns and the controller hasn't applied a voltage yet. The averaged drive is also fast and stays
 valid when you change a parameter, so use the surrogate when speed matters or when you don't want to share the design. There
 is no FMU of the surrogate yet.
 
-To fit it again: `scripts/surrogate_data.jl`, `scripts/fit_surrogate.jl`, `npx dyad compile .` and `scripts/save_surrogate.jl`.
+A torque request above 40 N·m is limited to 40 N·m.
+
+To fit it again, for example after a change of the motor:
+
+```bash
+julia +dyad-3.6.0 --project=. scripts/surrogate_data.jl    # 32 runs of the switching drive, about ten minutes
+julia +dyad-3.6.0 --project=. scripts/fit_surrogate.jl     # writes dyad/surrogate_data.dyad
+dyad compile .
+julia +dyad-3.6.0 --project=. scripts/save_surrogate.jl    # the table above
+```
 
 ## Simulation speed
 
 `scripts/speed.jl` measures the shortest of three repeated runs in one session, on a shared Linux server.
 
-| Model | Simulated time | Solver steps | Solve time | Solve time per simulated ms | Whole analysis |
+| Model | Simulated time | Accepted steps | Solve time | Solve time per simulated ms | Whole analysis |
 |---|---|---|---|---|---|
-| Averaged bridge, 10 kHz | 25 ms | 2,962 | 0.02 s | 0.8 ms | 12 s |
-| Switching bridge, SiC, 10 kHz | 25 ms | 43,375 | 0.62 s | 25 ms | 12 s |
-| Switching bridge, SiC, 20 kHz | 25 ms | 81,501 | 1.35 s | 54 ms | 13 s |
-| Buck converter at device level, 200 kHz | 2 ms | 835,291 | 15.49 s | 7,745 ms | 16 s |
+| Averaged bridge, 10 kHz | 25 ms | 2,962 | 0.02 s | 0.8 ms | 11 s |
+| Switching bridge, SiC, 10 kHz | 25 ms | 79,979 | 0.96 s | 39 ms | 13 s |
+| Switching bridge, SiC, 20 kHz | 25 ms | 112,488 | 1.68 s | 67 ms | 14 s |
+| Buck converter at device level, 200 kHz | 2 ms | 835,291 | 16.00 s | 7,998 ms | 16 s |
 
 The solve uses the solver and tolerances of the analysis. For the drives, most of a repeated analysis is the time to build
 the model. For the buck converter, nearly all of it is the solve. The first run in a session also compiles the
@@ -193,8 +205,9 @@ include("scripts/margins.jl")
 classical_margins(InverterMotorDrive.QLoopMargins(f_sw = 16e3).S)   # phase margin, gain margin, sensitivity peak
 ```
 
-The first load compiles the package and takes several minutes. The switching model uses the
-default solver settings. `test/runtests.jl` checks the results above and repeats three runs with much
+The first load compiles the package and takes several minutes. The switching analyses use the
+default solver and tolerances, with a step limit of 0.5 µs. Without it, the solver can step over a whole pulse at low speed.
+Keep the limit in your own analyses of a switching bridge. `test/runtests.jl` checks the results above and repeats three runs with much
 tighter settings, which is the check on the solver. It also counts the gate edges. `scripts/save_runs.jl` saves the runs.
 
 ## Limits

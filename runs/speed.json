@@ -3,32 +3,32 @@
   "name": "Averaged bridge, 10 kHz",
   "rejected": 8,
   "simulated_ms": 25.0,
-  "solve_s": 0.020573122,
+  "solve_s": 0.020976468,
   "steps": 2962,
-  "total_s": 11.665281462
+  "total_s": 11.483261263
  },
  {
   "name": "Switching bridge, SiC, 10 kHz",
-  "rejected": 59578,
+  "rejected": 52691,
   "simulated_ms": 25.0,
-  "solve_s": 0.624067365,
-  "steps": 43375,
-  "total_s": 12.272899622
+  "solve_s": 0.963054083,
+  "steps": 79979,
+  "total_s": 12.837314934
  },
  {
   "name": "Switching bridge, SiC, 20 kHz",
-  "rejected": 116813,
+  "rejected": 106001,
   "simulated_ms": 25.0,
-  "solve_s": 1.349986944,
-  "steps": 81501,
-  "total_s": 13.098925603
+  "solve_s": 1.680207051,
+  "steps": 112488,
+  "total_s": 13.935047073
  },
  {
   "name": "Buck converter at device level, 200 kHz",
   "rejected": 84690,
   "simulated_ms": 2.0,
-  "solve_s": 15.490701961,
+  "solve_s": 15.995473879,
   "steps": 835291,
-  "total_s": 16.218937757
+  "total_s": 15.908483047
  }
 ]
