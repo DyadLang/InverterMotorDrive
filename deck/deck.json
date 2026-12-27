@@ -23,52 +23,99 @@
   "10 to 20 kHz": "inputs of the runs",
   "1.5": "delay in sample periods, dyad/margins.dyad",
   "30 µJ": "loss estimate, dyad/bridge.dyad",
-  "10 and 12 kHz": "inputs of the runs"
+  "10, 12, 16 and 20 kHz": "inputs of the runs"
  },
  "slides": [
   {
    "type": "title",
-   "title": "Choose your switching frequency in Dyad",
-   "subtitle": "A 10 kW motor drive in Dyad",
+   "title": "Switching Frequency Analysis of an Inverter Motor Drive",
+   "subtitle": "System simulation of torque ripple, inverter loss and control margin at 10 kW",
+   "presenter": "Dyad technical demonstration",
+   "model": "SwitchingMotorDrive",
    "image": "media/diagrams/SwitchingMotorDrive.png",
-   "alt": "Diagram of the motor drive model",
-   "intro": [
+   "alt": "Dyad model of an inverter motor drive"
+  },
+  {
+   "type": "intro",
+   "eyebrow": "Model and analyses",
+   "title": "System models and scope of analysis",
+   "views": [
     {
-     "name": "The model",
-     "say": [
-      "A 400 V supply, an inverter bridge, a motor and its current controller."
+     "name": "Averaged bridge",
+     "model": "MotorDrive",
+     "image": "media/diagrams/MotorDrive.png",
+     "say": "A 400 V supply, a three-phase bridge, a permanent-magnet motor and a current controller. The bridge model gives the average voltages.",
+     "alt": "The motor drive with the averaged bridge"
+    },
+    {
+     "name": "Switching bridge",
+     "model": "SwitchingMotorDrive",
+     "image": "media/diagrams/SwitchingMotorDrive.png",
+     "say": "The same motor drive with six switches and pulse-width modulation (PWM).",
+     "alt": "The motor drive with the switching bridge"
+    },
+    {
+     "name": "Current loop",
+     "model": "CurrentLoop",
+     "image": "media/diagrams/CurrentLoop.png",
+     "say": "A continuous model of the current loop for linear analysis. The motor and controller data are the same.",
+     "alt": "The continuous current loop"
+    }
+   ],
+   "analyses": [
+    {
+     "name": "Averaged and switching models",
+     "say": "Torque step to 32 N·m at 3000 rpm and 10 kHz.",
+     "runs": [
+      "averaged_10k",
+      "switching_10k",
+      "comparison",
+      "averaged_10k_close",
+      "switching_10k_close"
      ]
     },
     {
-     "name": "The analyses",
-     "say": [
-      "A torque step with an averaged bridge",
-      "The same step with a switching bridge",
-      "Four switching frequencies, 10 to 20 kHz",
-      "The phase margin of the current loop"
+     "name": "Comparison of switching frequencies",
+     "say": "Ripple and loss at 10, 12, 16 and 20 kHz.",
+     "runs": [
+      "switching_12k",
+      "switching_16k",
+      "switching_20k",
+      "switching_12k_close",
+      "switching_16k_close",
+      "switching_20k_close",
+      "frequency"
+     ]
+    },
+    {
+     "name": "Phase margin",
+     "say": "Linear analysis of the current loop at each frequency.",
+     "runs": [
+      "loop_10k",
+      "margins"
      ]
     }
    ]
   },
   {
    "type": "product",
-   "eyebrow": "What Dyad is",
-   "title": "One motor drive, as a diagram and as text",
+   "eyebrow": "Model representation",
+   "title": "The diagram and the source code define the same model",
    "model": "MotorDrive",
    "source": "dyad/drive.dyad",
    "alt": "Dyad model of a motor drive with supply, bridge, current sensor, motor and controller",
    "parts": [
     {
-     "name": "Bridge",
+     "name": "Inverter bridge",
      "box": [
       29.0,
       13.5,
       15,
       19
      ],
-     "say": "The bridge turns the DC supply into three phase voltages. It is one part with a fixed set of connections.",
+     "say": "Converts the DC supply voltage to three phase voltages. The averaged bridge and the switching bridge have the same connections.",
      "code": "bridge::ThreePhaseBridge = AveragedBridge(f_sw = f_sw, R_on = R_on, E_sw = E_sw) {^bridge}",
-     "ask": "Replace the averaged bridge with the switching one."
+     "ask": "Replace the averaged bridge with the switching bridge."
     },
     {
      "name": "Controller",
@@ -78,9 +125,9 @@
       16,
       24
      ],
-     "say": "The controller runs on a clock, as it does on your processor. It measures three phase currents and sets three duty cycles.",
+     "say": "Operates at a fixed sample time. The controller measures three phase currents and calculates three duty cycles.",
      "code": "controller = FieldOrientedController(Ts = 1 / f_sw, w_bw = w_bw, p = p, Rs = Rs, Ld = Ld, Lq = Lq, psi_m = psi_m) {^controller}",
-     "ask": "Show me how the controller uses the rotor angle."
+     "ask": "Show where the controller uses the rotor angle."
     },
     {
      "name": "Motor",
@@ -90,28 +137,28 @@
       17.5,
       19
      ],
-     "say": "The motor and the controller read the same motor data. You enter each value once.",
+     "say": "A three-phase permanent-magnet motor. The motor and the controller use the same parameter values.",
      "code": "motor = ThreePhasePMSM(i_d = initial 0, i_q = initial 0, p = p, Rs = Rs, Ld = Ld, Lq = Lq, psi_m = psi_m) {^motor}",
-     "ask": "Change the magnet flux and run the torque step again."
+     "ask": "Change the magnet flux and repeat the torque step."
     }
    ]
   },
   {
    "type": "workflow",
-   "eyebrow": "How you work in Dyad",
-   "title": "Design the control first, then add the switches",
+   "eyebrow": "Modeling workflow",
+   "title": "From the control design to the switching model",
    "steps": [
     {
-     "name": "Connect the drive",
+     "name": "Assemble the drive",
      "feature": "Component libraries",
-     "say": "We built the bridge, motor and controller for this example on the Dyad libraries. The averaged bridge has no switching.",
+     "say": "Connect the supply, bridge, motor and controller. The averaged bridge does not calculate the switching ripple.",
      "image": "media/diagrams/MotorDrive.png",
-     "alt": "The connected motor drive"
+     "alt": "The assembled motor drive"
     },
     {
-     "name": "Run a torque step",
+     "name": "Simulate a torque step",
      "feature": "Transient analysis",
-     "say": "Ask for 32 N·m at 3000 rpm. The motor reaches {{averaged_10k.mean_torque|1}} N·m.",
+     "say": "The torque command is 32 N·m at 3000 rpm. The mean torque is {{averaged_10k.mean_torque|1}} N·m.",
      "chart": {
       "xlabel": "Time (ms)",
       "ylabel": "Motor torque (N·m)",
@@ -128,26 +175,26 @@
      }
     },
     {
-     "name": "Check the margin",
+     "name": "Calculate the margin",
      "feature": "Linear analysis",
-     "say": "At 10 kHz, the phase margin is {{margins.phase_margin_10k|0}}°. A short script calculates it from the linear analysis of a continuous copy.",
+     "say": "At 10 kHz, the phase margin is {{margins.phase_margin_10k|0}}°. A script calculates it from a linear analysis of the continuous current loop.",
      "image": "media/diagrams/CurrentLoop.png",
      "alt": "The continuous current loop for the margin"
     },
     {
-     "name": "Swap one part",
+     "name": "Replace the bridge",
      "feature": "Replaceable components",
-     "say": "Change one line. The motor, the controller, the test and the solver settings stay the same.",
+     "say": "One source line replaces the bridge. The motor, the controller and the solver settings do not change.",
      "do": "bridge = SwitchingBridge(f_sw = f_sw, R_on = R_on, E_sw = E_sw)",
      "image": "media/diagrams/SwitchingMotorDrive.png",
-     "alt": "The motor drive after the swap"
+     "alt": "The motor drive with the switching bridge"
     }
    ]
   },
   {
    "type": "result",
-   "eyebrow": "See the effect",
-   "title": "One changed line shows what the averaged model hides",
+   "eyebrow": "Effect of switching",
+   "title": "Torque ripple of the averaged and switching models",
    "start": 0,
    "chart": {
     "xlabel": "Time (ms)",
@@ -157,7 +204,7 @@
     "variants": [
      {
       "label": "Averaged bridge",
-      "say": "The control model gives a flat torque. Nothing here tells you about ripple.",
+      "say": "The averaged model calculates the mean torque. It does not contain the switching ripple.",
       "metrics": [
        {
         "value": "{{averaged_10k.mean_torque|1}}",
@@ -181,7 +228,7 @@
      },
      {
       "label": "Switching bridge",
-      "say": "The mean torque is the same. The ripple is {{switching_10k.torque_ripple_percent|0}} %, above our 10 % limit. It adds peak current, motor loss and noise.",
+      "say": "The mean torque is the same. At 10 kHz, the ripple is {{switching_10k.torque_ripple_percent|0}} %. The example limit is 10 %.",
       "metrics": [
        {
         "value": "{{switching_10k.mean_torque|1}}",
@@ -214,33 +261,12 @@
    }
   },
   {
-   "type": "model",
-   "eyebrow": "Look inside",
-   "title": "Every result comes from a model that you can open",
-   "views": [
-    {
-     "name": "Switching drive",
-     "model": "SwitchingMotorDrive",
-     "image": "media/diagrams/SwitchingMotorDrive.png",
-     "say": "This is the drive after the swap. Only the bridge is different.",
-     "alt": "The motor drive with the switching bridge"
-    },
-    {
-     "name": "Phase margin",
-     "model": "CurrentLoop",
-     "image": "media/diagrams/CurrentLoop.png",
-     "say": "The margin comes from a continuous copy of the current loop. The copy uses the same data.",
-     "alt": "The continuous current loop"
-    }
-   ]
-  },
-  {
    "type": "explore",
-   "eyebrow": "Make the decision",
-   "title": "For this device, 16 kHz meets the ripple and loss limits",
+   "eyebrow": "Switching frequency comparison",
+   "title": "16 kHz meets the ripple, loss and margin limits",
    "knob": "Switching frequency",
    "start": 2,
-   "say": "32 N·m at 3000 rpm, with example limits and device data. Pale lines show another setting.",
+   "say": "32 N·m at 3000 rpm, with example limits and device data. Pale lines show the other frequencies.",
    "chart": {
     "xlabel": "Time (ms)",
     "ylabel": "Motor torque (N·m)",
@@ -249,12 +275,12 @@
     "variants": [
      {
       "label": "10 kHz",
-      "say": "The loss is low, but the ripple is too high.",
+      "say": "The ripple exceeds the limit.",
       "metrics": [
        {
         "value": "{{switching_10k.torque_ripple_percent|1}}",
         "unit": "%",
-        "label": "Ripple: misses the 10 % limit"
+        "label": "Ripple: exceeds the 10 % limit"
        },
        {
         "value": "{{switching_10k.inverter_loss|0}}",
@@ -285,12 +311,12 @@
      },
      {
       "label": "12 kHz",
-      "say": "The ripple is still above the limit.",
+      "say": "The ripple exceeds the limit.",
       "metrics": [
        {
         "value": "{{switching_12k.torque_ripple_percent|1}}",
         "unit": "%",
-        "label": "Ripple: misses the 10 % limit"
+        "label": "Ripple: exceeds the 10 % limit"
        },
        {
         "value": "{{switching_12k.inverter_loss|0}}",
@@ -321,7 +347,7 @@
      },
      {
       "label": "16 kHz",
-      "say": "All three limits are met with this device. Another device can move the choice.",
+      "say": "The result meets the three limits.",
       "metrics": [
        {
         "value": "{{switching_16k.torque_ripple_percent|1}}",
@@ -357,7 +383,7 @@
      },
      {
       "label": "20 kHz",
-      "say": "The ripple is lower, but the loss is now above the budget.",
+      "say": "The loss exceeds the limit.",
       "metrics": [
        {
         "value": "{{switching_20k.torque_ripple_percent|1}}",
@@ -367,7 +393,7 @@
        {
         "value": "{{switching_20k.inverter_loss|0}}",
         "unit": "W",
-        "label": "Loss: misses the 200 W limit"
+        "label": "Loss: exceeds the 200 W limit"
        },
        {
         "value": "{{margins.phase_margin_20k|0}}",
@@ -396,34 +422,34 @@
   },
   {
    "type": "usp",
-   "eyebrow": "Why Dyad",
-   "title": "Three reasons to do this in Dyad",
+   "eyebrow": "Dyad capabilities",
+   "title": "Dyad capabilities applied in this analysis",
    "items": [
     {
-     "name": "Swap one part",
-     "claim": "The control model becomes the switching model",
-     "say": "Both bridges have the same connections. A change to the motor data reaches both versions, so they do not drift apart.",
-     "proof": "You saw one line change. The mean torque differs by {{comparison.mean_torque_difference_percent|2}} %."
+     "name": "Component replacement",
+     "claim": "One source line replaces the averaged bridge with the switching bridge",
+     "say": "The two bridges have the same connections. The motor data and the controller data are common to both models.",
+     "proof": "The mean torque of the two models differs by {{comparison.mean_torque_difference_percent|2}} %."
     },
     {
-     "name": "Switching that runs",
-     "claim": "This switching model ran without solver tuning",
+     "name": "Switching simulation",
+     "claim": "The switching model runs with the default solver settings",
      "metrics": [
       {
-       "value": "Below 0.5 %",
-       "label": "Change in ripple with much tighter solver settings"
+       "value": "0.5 %",
+       "label": "Upper limit of the change in ripple with the tighter solver settings"
       },
       {
        "value": "31 s",
-       "label": "From the edited line to the result, in a scripted session"
+       "label": "Time from the source change to the result, in a scripted session"
       }
      ],
-     "say": "The switching model runs with the default solver, tolerances and step limit.",
-     "proof": "A test repeats the run with tolerances of 1e-8 and a step limit of 1 µs, at two switching frequencies."
+     "say": "Changes to the solver, the tolerances and the step limit were not necessary.",
+     "proof": "A test repeats the simulation at two frequencies, with tolerances of 1e-8 and a step limit of 1 µs."
     },
     {
-     "name": "One set of data",
-     "claim": "Ripple, loss and margin come from the same values",
+     "name": "Common parameters",
+     "claim": "Ripple, loss and phase margin use the same parameter values",
      "metrics": [
       {
        "value": "{{margins.phase_margin_16k|0}}°",
@@ -434,23 +460,23 @@
        "label": "RMS difference from the drive in a {{loop_10k.peak_i_q_sampled|0}} A step, at 10 kHz"
       }
      ],
-     "say": "When the switching frequency changes, the controller, the carrier, the loss and the margin change with it.",
-     "proof": "The motor values are in one short text block. The margin model has its own motor part, and a test compares the two."
+     "say": "A change in switching frequency applies to the controller, the carrier, the loss and the phase margin.",
+     "proof": "A test compares the current step of the margin model with the current step of the drive."
     }
    ]
   },
   {
    "type": "proof",
-   "eyebrow": "Is it true?",
-   "title": "A separate calculation gives the same ripple",
+   "eyebrow": "Verification",
+   "title": "Independent calculation of the torque ripple",
    "metrics": [
     {
      "value": "{{frequency.worst_ripple_difference_percent|1}} %",
-     "label": "Largest difference in ripple, 10 to 20 kHz"
+     "label": "Maximum difference in ripple, 10 to 20 kHz"
     }
    ],
    "reference": "A Python program that uses no Dyad code.",
-   "limits": "The loss is an estimate. 16 kHz misses the loss limit if the on-resistance is 7 % higher. No saturation: use the inductance at rated current. Ideal switching edges. No hardware test.",
+   "limits": "The loss is an estimate. At 16 kHz, the loss exceeds the limit if the on-resistance is 7 % higher. The model has no magnetic saturation and no switching transients. No hardware test data.",
    "chart": {
     "xlabel": "Switching frequency (kHz)",
     "ylabel": "Torque ripple (% of torque)",
@@ -478,15 +504,25 @@
    }
   },
   {
-   "type": "next",
-   "eyebrow": "Conclusion",
-   "question": "16 kHz meets the ripple, loss and margin limits",
-   "points": [
-    "The averaged model hides the ripple. The switching model shows {{switching_10k.torque_ripple_percent|0}} % at 10 kHz.",
-    "At 16 kHz, the ripple is {{switching_16k.torque_ripple_percent|1}} % and the inverter loss is {{switching_16k.inverter_loss|0}} W.",
-    "10 and 12 kHz give too much ripple. 20 kHz gives too much loss.",
-    "The loss uses example device data. Another device can change the choice."
-   ]
+   "type": "conclusion",
+   "title": "A switching frequency of 16 kHz meets the ripple, loss and margin limits",
+   "findings": [
+    {
+     "value": "{{switching_16k.torque_ripple_percent|1}}",
+     "label": "Torque ripple. The limit is 10 %",
+     "unit": "%"
+    },
+    {
+     "value": "{{switching_16k.inverter_loss|0}}",
+     "label": "Inverter loss. The limit is 200 W",
+     "unit": "W"
+    },
+    {
+     "value": "{{margins.phase_margin_16k|0}}°",
+     "label": "Phase margin. The limit is 45°"
+    }
+   ],
+   "meaning": "At 10 kHz and 12 kHz, the ripple exceeds the limit. At 20 kHz, the loss exceeds the limit. The loss uses example device data. Other device data can change the selected frequency."
   }
  ]
 }
