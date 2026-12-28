@@ -1,6 +1,6 @@
 # Times the live change: from the edited bridge line to the result, in one running session.
 #
-# Run it in a copy of this library that holds dyad/my_drive.dyad from by-hand.md, with the averaged
+# Run it in a copy of this library that holds dyad/my_drive.dyad, with the averaged
 # bridge. Set DYAD to the command that starts the Dyad compiler. The script changes the file.
 using InverterMotorDrive
 const IMD = InverterMotorDrive
