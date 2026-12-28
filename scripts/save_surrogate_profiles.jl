@@ -12,7 +12,7 @@ function save_run(id, component, metrics, header, columns)
         JSON.json(
             Dict(
                 "id" => id,
-                "component" => "InverterMotorDrive.Examples.$component",
+                "component" => "InverterMotorDriveDemo.Examples.$component",
                 "inputs" => Dict(),
                 "metrics" => metrics,
             ),

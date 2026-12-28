@@ -1,9 +1,9 @@
 module NewProfileTests
 
-using InverterMotorDrive
+using InverterMotorDriveDemo
 using Test
 
-include(joinpath(pkgdir(InverterMotorDrive), "scripts", "save_surrogate_profiles.jl"))
+include(joinpath(pkgdir(InverterMotorDriveDemo), "scripts", "save_surrogate_profiles.jl"))
 @testset "Both models on a profile that is in neither the fit nor the check" begin
     c = new_profile()
     @test all(

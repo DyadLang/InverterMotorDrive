@@ -1,6 +1,6 @@
 module GeneratedTests
 
-using InverterMotorDrive
+using InverterMotorDriveDemo
 using Test
 
 include("../generated/tests.jl")

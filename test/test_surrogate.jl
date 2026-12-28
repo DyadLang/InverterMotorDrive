@@ -1,9 +1,9 @@
 module SurrogateTests
 
-using InverterMotorDrive
+using InverterMotorDriveDemo
 using Test
 
-include(joinpath(pkgdir(InverterMotorDrive), "scripts", "save_surrogate.jl"))
+include(joinpath(pkgdir(InverterMotorDriveDemo), "scripts", "save_surrogate.jl"))
 @testset "The surrogate on profiles that the fit never used" begin
     profiles = surrogate_profiles("check")
     runs = compare.(profiles)

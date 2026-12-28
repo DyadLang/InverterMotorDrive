@@ -1,9 +1,9 @@
 module LoopTests
 
-using InverterMotorDrive
+using InverterMotorDriveDemo
 using Test
 
-const IMD = InverterMotorDrive.Examples
+const IMD = InverterMotorDriveDemo.Examples
 average(x) = sum(x) / length(x)
 
 # Regression values of the phase margin of the q-axis loop
@@ -11,7 +11,7 @@ const REFERENCE_MARGIN = Dict(
     10.0e3 => 53.32, 12.0e3 => 58.24, 16.0e3 => 64.52, 20.0e3 => 68.37,
 )
 
-include(joinpath(pkgdir(InverterMotorDrive), "scripts", "margins.jl"))
+include(joinpath(pkgdir(InverterMotorDriveDemo), "scripts", "margins.jl"))
 @testset "Phase margin of both current loops" begin
     for f_sw in (10.0e3, 12.0e3, 16.0e3, 20.0e3)
         q, d = (

@@ -30,7 +30,7 @@ relations
   i_c = in_c.i
 metadata {
   "Dyad": {
-    "icons": {"default": "dyad://InverterMotorDrive/PhaseCurrentSensor.svg"},
+    "icons": {"default": "dyad://InverterMotorDriveDemo/PhaseCurrentSensor.svg"},
     "labels": [{"label": "$(instance)", "x": 500, "y": -120, "rot": 0}]
   },
   "_links": {

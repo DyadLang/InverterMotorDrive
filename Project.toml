@@ -1,4 +1,4 @@
-name = "InverterMotorDrive"
+name = "InverterMotorDriveDemo"
 uuid = "6e1e793b-7d93-4ee6-a900-277960bfd660"
 authors = ["JuliaHub"]
 version = "0.1.0"

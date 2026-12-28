@@ -5,8 +5,8 @@
 
 
 __dyad_run_test_case!(
-  InverterMotorDrive.Examples.GateChargeBench,
-  "case1 for InverterMotorDrive.Examples.GateChargeBench";
+  InverterMotorDriveDemo.Examples.GateChargeBench,
+  "case1 for InverterMotorDriveDemo.Examples.GateChargeBench";
   case_name="case1",
   component_stem="GateChargeBench",
   module_path=String["Examples"],

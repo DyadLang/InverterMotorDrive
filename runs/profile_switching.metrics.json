@@ -1,5 +1,5 @@
 {
- "component": "InverterMotorDrive.Examples.ProfileDrive",
+ "component": "InverterMotorDriveDemo.Examples.ProfileDrive",
  "id": "profile_switching",
  "inputs": {},
  "metrics": {

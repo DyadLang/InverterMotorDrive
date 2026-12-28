@@ -21,7 +21,7 @@ relations
   g.v - s.v = V_drive * on + R_gate * g.i
   g.i + s.i = 0
 metadata {
-  "Dyad": {"icons": {"default": "dyad://InverterMotorDrive/GateDriver.svg"}},
+  "Dyad": {"icons": {"default": "dyad://InverterMotorDriveDemo/GateDriver.svg"}},
   "_links": {
     "on": {
       "Dyad": {

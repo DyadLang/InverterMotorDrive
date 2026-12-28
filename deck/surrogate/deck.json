@@ -202,7 +202,7 @@
    "eyebrow": "Live demonstration",
    "title": "Simulation of a new torque profile with the two models",
    "form": "agent",
-   "action": "In InverterMotorDrive, run ProfileDriveTransient and SurrogateBenchTransient with their default torque levels and speeds. Report the solve time and the mean inverter loss of each run. Plot the motor torque of the two runs.",
+   "action": "In InverterMotorDriveDemo, run ProfileDriveTransient and SurrogateBenchTransient with their default torque levels and speeds. Report the solve time and the mean inverter loss of each run. Plot the motor torque of the two runs.",
    "chart": {
     "xlabel": "Time (ms)",
     "ylabel": "Motor torque, mean of each switching period (N·m)",

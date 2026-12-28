@@ -4,9 +4,9 @@
 #     julia +dyad-3.6.0 --project=. scripts/surrogate_data.jl
 #
 # To split them over four processes, add a part from 0 to 3.
-using InverterMotorDrive
+using InverterMotorDriveDemo
 include("surrogate_profiles.jl")
-const IMD = InverterMotorDrive.Examples
+const IMD = InverterMotorDriveDemo.Examples
 const PERIODS, POINTS = 640, 200
 
 function save_profile((; name, levels, w_start, w_end))

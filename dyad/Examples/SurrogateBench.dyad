@@ -4,9 +4,9 @@ Demonstrates the surrogate with the torque profile and speed ramp of `ProfileDri
 The torque ends at the last level, 32 N m in the default profile.
 """
 example component SurrogateBench
-  request = InverterMotorDrive.Surrogate.TorqueLevels(levels = levels) {^request}
+  request = InverterMotorDriveDemo.Surrogate.TorqueLevels(levels = levels) {^request}
   speed = BlockComponents.Sources.Ramp(height = w_end - w_start, offset = w_start, duration = 0.04, start_time = 0) {^speed}
-  drive = InverterMotorDrive.Surrogate.DriveSurrogate() {^drive}
+  drive = InverterMotorDriveDemo.Surrogate.DriveSurrogate() {^drive}
   "Torque levels"
   parameter levels::Torque[8]
   "Speed at the start"
@@ -18,7 +18,7 @@ relations
   connect(speed.y, drive.w) {^id5}
 metadata {
   "Dyad": {
-    "icons": {"default": "dyad://InverterMotorDrive/SurrogateBench.svg"},
+    "icons": {"default": "dyad://InverterMotorDriveDemo/SurrogateBench.svg"},
     "tests": {
       "case1": {
         "stop": 0.04,

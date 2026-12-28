@@ -3,8 +3,8 @@
 # compilation.
 #
 #     julia +dyad-3.6.0 --project=. scripts/speed.jl
-using InverterMotorDrive, JSON
-const IMD = InverterMotorDrive.Examples
+using InverterMotorDriveDemo, JSON
+const IMD = InverterMotorDriveDemo.Examples
 include("solve_time.jl")
 
 rows = [

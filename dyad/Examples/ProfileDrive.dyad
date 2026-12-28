@@ -6,7 +6,7 @@ level, 32 N m in the default profile. Limit the solver step to 0.5 µs, as `Prof
 does: at low speed the solver can otherwise step over a whole pulse.
 """
 example component ProfileDrive
-  extends MotorDrive(bridge = InverterMotorDrive.Components.SiCBridge(f_sw = f_sw), request = InverterMotorDrive.Surrogate.TorqueLevels(levels = levels), bench = InverterMotorDrive.Surrogate.SpeedRamp(w_start = w_start, w_end = w_end))
+  extends MotorDrive(bridge = InverterMotorDriveDemo.Components.SiCBridge(f_sw = f_sw), request = InverterMotorDriveDemo.Surrogate.TorqueLevels(levels = levels), bench = InverterMotorDriveDemo.Surrogate.SpeedRamp(w_start = w_start, w_end = w_end))
   "Torque levels"
   parameter levels::Torque[8]
   "Speed at the start"
@@ -16,7 +16,7 @@ example component ProfileDrive
 relations
 metadata {
   "Dyad": {
-    "icons": {"default": "dyad://InverterMotorDrive/ProfileDrive.svg"},
+    "icons": {"default": "dyad://InverterMotorDriveDemo/ProfileDrive.svg"},
     "tests": {
       "case1": {
         "stop": 0.04,

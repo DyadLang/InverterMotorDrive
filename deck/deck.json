@@ -164,7 +164,7 @@
       19
      ],
      "say": "Converts the DC supply voltage to three phase voltages. The averaged bridge and the two switching bridges have the same connections.",
-     "code": "bridge::InverterMotorDrive.Interfaces.PartialThreePhaseBridge = InverterMotorDrive.Components.AveragedBridge(f_sw = f_sw) {^bridge}",
+     "code": "bridge::InverterMotorDriveDemo.Interfaces.PartialThreePhaseBridge = InverterMotorDriveDemo.Components.AveragedBridge(f_sw = f_sw) {^bridge}",
      "ask": "Replace the averaged bridge with the SiC bridge."
     },
     {
@@ -176,7 +176,7 @@
       24
      ],
      "say": "Operates at a fixed sample time. The controller measures three phase currents and calculates three duty cycles.",
-     "code": "controller = InverterMotorDrive.Components.FieldOrientedController(final Ts = 1 / f_sw, w_bw = w_bw, p = p, Rs = Rs, Ld = Ld, Lq = Lq, psi_m = psi_m) {^controller}",
+     "code": "controller = InverterMotorDriveDemo.Components.FieldOrientedController(final Ts = 1 / f_sw, w_bw = w_bw, p = p, Rs = Rs, Ld = Ld, Lq = Lq, psi_m = psi_m) {^controller}",
      "ask": "Show where the controller uses the rotor angle."
     },
     {
@@ -188,7 +188,7 @@
       19
      ],
      "say": "A three-phase permanent-magnet motor. The motor and the controller use the same parameter values.",
-     "code": "motor = InverterMotorDrive.Components.ThreePhasePMSM(i_d(initial = 0), i_q(initial = 0), p = p, Rs = Rs, Ld = Ld, Lq = Lq, psi_m = psi_m) {^motor}",
+     "code": "motor = InverterMotorDriveDemo.Components.ThreePhasePMSM(i_d(initial = 0), i_q(initial = 0), p = p, Rs = Rs, Ld = Ld, Lq = Lq, psi_m = psi_m) {^motor}",
      "ask": "Change the magnet flux and repeat the torque step."
     }
    ]
@@ -313,7 +313,7 @@
     }
    },
    "form": "agent",
-   "action": "In InverterMotorDrive, replace IGBTBridge with SiCBridge in IGBTMotorDrive. Compile the model and run IGBTMotorDriveTransient with f_sw = 16e3. Report the mean inverter loss and the torque ripple from 20 ms to 25 ms."
+   "action": "In InverterMotorDriveDemo, replace IGBTBridge with SiCBridge in IGBTMotorDrive. Compile the model and run IGBTMotorDriveTransient with f_sw = 16e3. Report the mean inverter loss and the torque ripple from 20 ms to 25 ms."
   },
   {
    "type": "explore",

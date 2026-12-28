@@ -84,18 +84,18 @@ limited, so keep it in the range.
   # Subcomponent sample_w of type DiscreteComponents.Sampler
   __sub_sample_w_overrides = __pop_subcomponent_overrides!(__overrides, "sample_w")
   push!(__systems, @named sample_w = DiscreteComponents.Sampler(; __overrides = __sub_sample_w_overrides))
-  # Subcomponent core of type InverterMotorDrive.Surrogate.DriveSurrogateCore
+  # Subcomponent core of type InverterMotorDriveDemo.Surrogate.DriveSurrogateCore
   __sub_core_overrides = __pop_subcomponent_overrides!(__overrides, "core")
-  push!(__systems, @named core = InverterMotorDrive.Surrogate.DriveSurrogateCore(; __overrides = __sub_core_overrides))
+  push!(__systems, @named core = InverterMotorDriveDemo.Surrogate.DriveSurrogateCore(; __overrides = __sub_core_overrides))
   # Subcomponent hold_d of type DiscreteComponents.ZeroOrderHold
   __sub_hold_d_overrides = __pop_subcomponent_overrides!(__overrides, "hold_d")
   push!(__systems, @named hold_d = DiscreteComponents.ZeroOrderHold(; initial_condition=Float64(0), __overrides = __sub_hold_d_overrides))
   # Subcomponent hold_q of type DiscreteComponents.ZeroOrderHold
   __sub_hold_q_overrides = __pop_subcomponent_overrides!(__overrides, "hold_q")
   push!(__systems, @named hold_q = DiscreteComponents.ZeroOrderHold(; initial_condition=Float64(0), __overrides = __sub_hold_q_overrides))
-  # Subcomponent outputs of type InverterMotorDrive.Surrogate.DriveSurrogateOutputs
+  # Subcomponent outputs of type InverterMotorDriveDemo.Surrogate.DriveSurrogateOutputs
   __sub_outputs_overrides = __pop_subcomponent_overrides!(__overrides, "outputs")
-  push!(__systems, @named outputs = InverterMotorDrive.Surrogate.DriveSurrogateOutputs(; __overrides = __sub_outputs_overrides))
+  push!(__systems, @named outputs = InverterMotorDriveDemo.Surrogate.DriveSurrogateOutputs(; __overrides = __sub_outputs_overrides))
 
   ### Check there are no unmatched overrides
   isempty(__overrides) || throw(ArgumentError("overrides: [$(join(keys(__overrides), ", "))] don't match names found in model. These names may exist in the model but could have been conditionally excluded. Override keys are dotted paths as written in Dyad source (e.g. inner.rate)."))

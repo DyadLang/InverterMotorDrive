@@ -12,5 +12,7 @@ relations
     change[k] = ifelse(time >= k * hold, levels[k + 1] - levels[k], 0.0)
   end
   y = levels[1] + sum(change)
-metadata {"Dyad": {"icons": {"default": "dyad://InverterMotorDrive/TorqueLevels.svg"}}}
+metadata {
+  "Dyad": {"icons": {"default": "dyad://InverterMotorDriveDemo/TorqueLevels.svg"}}
+}
 end

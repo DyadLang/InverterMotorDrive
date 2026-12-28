@@ -136,9 +136,9 @@ using DyadInterface: AbstractTransientAnalysisSpec, TransientAnalysisSpec
   __constants = Any[]
 
   ### Components
-  # Subcomponent model of type InverterMotorDrive.Examples.SurrogateBench
+  # Subcomponent model of type InverterMotorDriveDemo.Examples.SurrogateBench
   __sub_model_overrides = __pop_subcomponent_overrides!(__overrides, "model")
-  push!(__systems, @named model = InverterMotorDrive.Examples.SurrogateBench(; levels=levels, w_start=w_start, w_end=w_end, __overrides = __sub_model_overrides))
+  push!(__systems, @named model = InverterMotorDriveDemo.Examples.SurrogateBench(; levels=levels, w_start=w_start, w_end=w_end, __overrides = __sub_model_overrides))
 
   ### Check there are no unmatched overrides
   isempty(__overrides) || throw(ArgumentError("overrides: [$(join(keys(__overrides), ", "))] don't match names found in model. These names may exist in the model but could have been conditionally excluded. Override keys are dotted paths as written in Dyad source (e.g. inner.rate)."))
@@ -205,7 +205,7 @@ export SurrogateBenchTransient__System
   # Demonstrates the surrogate with the torque profile and speed ramp of `ProfileDrive`.
   # 
   # The torque ends at the last level, 32 N m in the default profile.
-  var"model"::Union{Nothing, System} = InverterMotorDrive.Examples.SurrogateBench(; name=:SurrogateBench)
+  var"model"::Union{Nothing, System} = InverterMotorDriveDemo.Examples.SurrogateBench(; name=:SurrogateBench)
   __system::System = SurrogateBenchTransient__System(; name, var"alg"=var"alg", var"start"=var"start", var"stop"=var"stop", var"abstol"=var"abstol", var"reltol"=var"reltol", var"saveat"=var"saveat", var"dtmax"=var"dtmax", var"dt"=var"dt", var"tstops"=var"tstops", var"automatic_discontinuity_detection"=var"automatic_discontinuity_detection", var"optimize"=var"optimize", var"progress"=var"progress", var"respecialize"=var"respecialize", var"specialization"=var"specialization", var"verbose"=var"verbose", var"log_file"=var"log_file", var"maxiters"=var"maxiters", var"inline_linear_sccs"=var"inline_linear_sccs", var"levels"=var"levels", var"w_start"=var"w_start", var"w_end"=var"w_end")
 end
 

@@ -137,7 +137,7 @@ A phase voltage is the duty cycle times the DC voltage. It has no ripple and no 
 
   ### Equations
   push!(__eqs, P_cond ~ dc_p.v * dc_p.i + dc_n.v * dc_n.i + a.v * a.i + b.v * b.i + c.v * c.i)
-  push!(__eqs, P_sw ~ f_sw * E_sw * (dc_p.v - dc_n.v) / V_ref * (InverterMotorDrive.abs(a.i) + InverterMotorDrive.abs(b.i) + InverterMotorDrive.abs(c.i)))
+  push!(__eqs, P_sw ~ f_sw * E_sw * (dc_p.v - dc_n.v) / V_ref * (InverterMotorDriveDemo.abs(a.i) + InverterMotorDriveDemo.abs(b.i) + InverterMotorDriveDemo.abs(c.i)))
   push!(__eqs, P_loss ~ P_cond + P_sw)
   push!(__eqs, a.v ~ dc_n.v + duty_a * (dc_p.v - dc_n.v) + R_on * a.i)
   push!(__eqs, b.v ~ dc_n.v + duty_b * (dc_p.v - dc_n.v) + R_on * b.i)

@@ -15,5 +15,5 @@ if isfile(joinpath((@__DIR__) |> Base.dirname |> Base.dirname, "dyad", "Interfac
 end
 
 
-@testset "`InverterMotorDrive.Interfaces`" begin
+@testset "`InverterMotorDriveDemo.Interfaces`" begin
 end

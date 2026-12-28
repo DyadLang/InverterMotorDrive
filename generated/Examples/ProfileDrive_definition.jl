@@ -136,34 +136,34 @@ does: at low speed the solver can otherwise step over a whole pulse.
   __constants = Any[]
 
   ### Components
-  # Subcomponent supply of type InverterMotorDrive.Components.DCSupply
+  # Subcomponent supply of type InverterMotorDriveDemo.Components.DCSupply
   __sub_supply_overrides = __pop_subcomponent_overrides!(__overrides, "supply")
-  push!(__systems, @named supply = InverterMotorDrive.Components.DCSupply(; V=V_dc, __overrides = __sub_supply_overrides))
-  # Subcomponent request of type InverterMotorDrive.Surrogate.TorqueLevels
+  push!(__systems, @named supply = InverterMotorDriveDemo.Components.DCSupply(; V=V_dc, __overrides = __sub_supply_overrides))
+  # Subcomponent request of type InverterMotorDriveDemo.Surrogate.TorqueLevels
   __sub_request_overrides = __pop_subcomponent_overrides!(__overrides, "request")
-  push!(__systems, @named request = InverterMotorDrive.Surrogate.TorqueLevels(; levels=levels, __overrides = __sub_request_overrides))
+  push!(__systems, @named request = InverterMotorDriveDemo.Surrogate.TorqueLevels(; levels=levels, __overrides = __sub_request_overrides))
   # Subcomponent reference of type ElectricDriveDemoComponents.Components.CurrentReference
   __sub_reference_overrides = __pop_subcomponent_overrides!(__overrides, "reference")
   push!(__systems, @named reference = ElectricDriveDemoComponents.Components.CurrentReference(; i_max=i_max, p=p, Rs=Rs, Ld=Ld, Lq=Lq, psi_m=psi_m, __overrides = __sub_reference_overrides))
-  # Subcomponent controller of type InverterMotorDrive.Components.FieldOrientedController
+  # Subcomponent controller of type InverterMotorDriveDemo.Components.FieldOrientedController
   __sub_controller_overrides = __pop_subcomponent_overrides!(__overrides, "controller")
-  push!(__systems, @named controller = InverterMotorDrive.Components.FieldOrientedController(; Ts=1 / f_sw, w_bw=w_bw, p=p, Rs=Rs, Ld=Ld, Lq=Lq, psi_m=psi_m, __overrides = __sub_controller_overrides))
-  # Subcomponent bridge of type InverterMotorDrive.Components.SiCBridge
+  push!(__systems, @named controller = InverterMotorDriveDemo.Components.FieldOrientedController(; Ts=1 / f_sw, w_bw=w_bw, p=p, Rs=Rs, Ld=Ld, Lq=Lq, psi_m=psi_m, __overrides = __sub_controller_overrides))
+  # Subcomponent bridge of type InverterMotorDriveDemo.Components.SiCBridge
   __sub_bridge_overrides = __pop_subcomponent_overrides!(__overrides, "bridge")
-  push!(__systems, @named bridge = InverterMotorDrive.Components.SiCBridge(; f_sw=f_sw, __overrides = __sub_bridge_overrides))
-  # Subcomponent current_sensor of type InverterMotorDrive.Components.PhaseCurrentSensor
+  push!(__systems, @named bridge = InverterMotorDriveDemo.Components.SiCBridge(; f_sw=f_sw, __overrides = __sub_bridge_overrides))
+  # Subcomponent current_sensor of type InverterMotorDriveDemo.Components.PhaseCurrentSensor
   __sub_current_sensor_overrides = __pop_subcomponent_overrides!(__overrides, "current_sensor")
-  push!(__systems, @named current_sensor = InverterMotorDrive.Components.PhaseCurrentSensor(; __overrides = __sub_current_sensor_overrides))
-  # Subcomponent motor of type InverterMotorDrive.Components.ThreePhasePMSM
+  push!(__systems, @named current_sensor = InverterMotorDriveDemo.Components.PhaseCurrentSensor(; __overrides = __sub_current_sensor_overrides))
+  # Subcomponent motor of type InverterMotorDriveDemo.Components.ThreePhasePMSM
   __sub_motor_overrides = __pop_subcomponent_overrides!(__overrides, "motor")
   __sub_motor_dict = Dict{String, Any}()
   __sub_motor_dict["i_d.initial"] = ModelingToolkit.default_to_parentscope(0)
   __sub_motor_dict["i_q.initial"] = ModelingToolkit.default_to_parentscope(0)
   merge!(__sub_motor_dict, __sub_motor_overrides)
-  push!(__systems, @named motor = InverterMotorDrive.Components.ThreePhasePMSM(; p=p, Rs=Rs, Ld=Ld, Lq=Lq, psi_m=psi_m, __overrides = __sub_motor_dict))
-  # Subcomponent bench of type InverterMotorDrive.Surrogate.SpeedRamp
+  push!(__systems, @named motor = InverterMotorDriveDemo.Components.ThreePhasePMSM(; p=p, Rs=Rs, Ld=Ld, Lq=Lq, psi_m=psi_m, __overrides = __sub_motor_dict))
+  # Subcomponent bench of type InverterMotorDriveDemo.Surrogate.SpeedRamp
   __sub_bench_overrides = __pop_subcomponent_overrides!(__overrides, "bench")
-  push!(__systems, @named bench = InverterMotorDrive.Surrogate.SpeedRamp(; w_start=w_start, w_end=w_end, __overrides = __sub_bench_overrides))
+  push!(__systems, @named bench = InverterMotorDriveDemo.Surrogate.SpeedRamp(; w_start=w_start, w_end=w_end, __overrides = __sub_bench_overrides))
   # Subcomponent fixed of type RotationalComponents.Components.Fixed
   __sub_fixed_overrides = __pop_subcomponent_overrides!(__overrides, "fixed")
   push!(__systems, @named fixed = RotationalComponents.Components.Fixed(; __overrides = __sub_fixed_overrides))

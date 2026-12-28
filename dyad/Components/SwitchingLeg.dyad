@@ -62,7 +62,7 @@ relations
   dc_p.i = i_up
   dc_n.i = i_out - i_up
 metadata {
-  "Dyad": {"icons": {"default": "dyad://InverterMotorDrive/SwitchingLeg.svg"}},
+  "Dyad": {"icons": {"default": "dyad://InverterMotorDriveDemo/SwitchingLeg.svg"}},
   "_links": {
     "dc_p": {
       "Dyad": {

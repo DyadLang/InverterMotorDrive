@@ -5,8 +5,8 @@
 
 
 __dyad_run_test_case!(
-  InverterMotorDrive.Examples.SynchronousBuck,
-  "case1 for InverterMotorDrive.Examples.SynchronousBuck";
+  InverterMotorDriveDemo.Examples.SynchronousBuck,
+  "case1 for InverterMotorDriveDemo.Examples.SynchronousBuck";
   case_name="case1",
   component_stem="SynchronousBuck",
   module_path=String["Examples"],

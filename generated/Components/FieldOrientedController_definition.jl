@@ -144,9 +144,9 @@ Runs `FieldOrientedCore` with its clock, its samplers and the holds on its outpu
   # Subcomponent sample_w of type DiscreteComponents.Sampler
   __sub_sample_w_overrides = __pop_subcomponent_overrides!(__overrides, "sample_w")
   push!(__systems, @named sample_w = DiscreteComponents.Sampler(; __overrides = __sub_sample_w_overrides))
-  # Subcomponent core of type InverterMotorDrive.Components.FieldOrientedCore
+  # Subcomponent core of type InverterMotorDriveDemo.Components.FieldOrientedCore
   __sub_core_overrides = __pop_subcomponent_overrides!(__overrides, "core")
-  push!(__systems, @named core = InverterMotorDrive.Components.FieldOrientedCore(; Ts=Ts, w_bw=w_bw, p=p, Rs=Rs, Ld=Ld, Lq=Lq, psi_m=psi_m, __overrides = __sub_core_overrides))
+  push!(__systems, @named core = InverterMotorDriveDemo.Components.FieldOrientedCore(; Ts=Ts, w_bw=w_bw, p=p, Rs=Rs, Ld=Ld, Lq=Lq, psi_m=psi_m, __overrides = __sub_core_overrides))
   # Subcomponent hold_a of type DiscreteComponents.ZeroOrderHold
   __sub_hold_a_overrides = __pop_subcomponent_overrides!(__overrides, "hold_a")
   push!(__systems, @named hold_a = DiscreteComponents.ZeroOrderHold(; initial_condition=0.5, __overrides = __sub_hold_a_overrides))

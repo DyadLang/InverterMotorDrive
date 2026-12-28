@@ -43,7 +43,7 @@ relations
   connect(outputs.i_b, i_b) {^id26}
   connect(outputs.i_c, i_c) {^id27}
 metadata {
-  "Dyad": {"icons": {"default": "dyad://InverterMotorDrive/DriveSurrogate.svg"}},
+  "Dyad": {"icons": {"default": "dyad://InverterMotorDriveDemo/DriveSurrogate.svg"}},
   "_links": {
     "tau_ref": {
       "Dyad": {

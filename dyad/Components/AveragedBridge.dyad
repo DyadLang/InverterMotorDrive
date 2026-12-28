@@ -4,7 +4,7 @@ Averages the bridge over each switching period.
 A phase voltage is the duty cycle times the DC voltage. It has no ripple and no dead time.
 """
 component AveragedBridge
-  extends InverterMotorDrive.Interfaces.PartialThreePhaseBridge(R_on = 19e-3, E_sw = 3.93e-6)
+  extends InverterMotorDriveDemo.Interfaces.PartialThreePhaseBridge(R_on = 19e-3, E_sw = 3.93e-6)
 relations
   a.v = dc_n.v + duty_a * (dc_p.v - dc_n.v) + R_on * a.i
   b.v = dc_n.v + duty_b * (dc_p.v - dc_n.v) + R_on * b.i
@@ -13,7 +13,7 @@ relations
   dc_p.i + dc_n.i + a.i + b.i + c.i = 0
 metadata {
   "Dyad": {
-    "icons": {"default": "dyad://InverterMotorDrive/AveragedBridge.svg"},
+    "icons": {"default": "dyad://InverterMotorDriveDemo/AveragedBridge.svg"},
     "labels": [{"label": "$(instance)", "x": 500, "y": -120, "rot": 0}]
   }
 }

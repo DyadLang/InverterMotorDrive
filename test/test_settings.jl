@@ -1,9 +1,9 @@
 module SettingsTests
 
-using InverterMotorDrive
+using InverterMotorDriveDemo
 using Test
 
-const IMD = InverterMotorDrive.Examples
+const IMD = InverterMotorDriveDemo.Examples
 include("steady.jl")
 
 @testset "The ripple doesn't depend on the solver settings" begin

@@ -148,18 +148,18 @@ dead time.
   push!(__systems, @named a = __Dyad__Pin())
   push!(__systems, @named b = __Dyad__Pin())
   push!(__systems, @named c = __Dyad__Pin())
-  # Subcomponent carrier of type InverterMotorDrive.Components.TriangleCarrier
+  # Subcomponent carrier of type InverterMotorDriveDemo.Components.TriangleCarrier
   __sub_carrier_overrides = __pop_subcomponent_overrides!(__overrides, "carrier")
-  push!(__systems, @named carrier = InverterMotorDrive.Components.TriangleCarrier(; f_sw=f_sw, __overrides = __sub_carrier_overrides))
-  # Subcomponent leg_a of type InverterMotorDrive.Components.SwitchingLeg
+  push!(__systems, @named carrier = InverterMotorDriveDemo.Components.TriangleCarrier(; f_sw=f_sw, __overrides = __sub_carrier_overrides))
+  # Subcomponent leg_a of type InverterMotorDriveDemo.Components.SwitchingLeg
   __sub_leg_a_overrides = __pop_subcomponent_overrides!(__overrides, "leg_a")
-  push!(__systems, @named leg_a = InverterMotorDrive.Components.SwitchingLeg(; V_on=V_on, R_on=R_on, V_f=V_f, R_f=R_f, reverse_channel=reverse_channel, d_dead=t_dead * f_sw, __overrides = __sub_leg_a_overrides))
-  # Subcomponent leg_b of type InverterMotorDrive.Components.SwitchingLeg
+  push!(__systems, @named leg_a = InverterMotorDriveDemo.Components.SwitchingLeg(; V_on=V_on, R_on=R_on, V_f=V_f, R_f=R_f, reverse_channel=reverse_channel, d_dead=t_dead * f_sw, __overrides = __sub_leg_a_overrides))
+  # Subcomponent leg_b of type InverterMotorDriveDemo.Components.SwitchingLeg
   __sub_leg_b_overrides = __pop_subcomponent_overrides!(__overrides, "leg_b")
-  push!(__systems, @named leg_b = InverterMotorDrive.Components.SwitchingLeg(; V_on=V_on, R_on=R_on, V_f=V_f, R_f=R_f, reverse_channel=reverse_channel, d_dead=t_dead * f_sw, __overrides = __sub_leg_b_overrides))
-  # Subcomponent leg_c of type InverterMotorDrive.Components.SwitchingLeg
+  push!(__systems, @named leg_b = InverterMotorDriveDemo.Components.SwitchingLeg(; V_on=V_on, R_on=R_on, V_f=V_f, R_f=R_f, reverse_channel=reverse_channel, d_dead=t_dead * f_sw, __overrides = __sub_leg_b_overrides))
+  # Subcomponent leg_c of type InverterMotorDriveDemo.Components.SwitchingLeg
   __sub_leg_c_overrides = __pop_subcomponent_overrides!(__overrides, "leg_c")
-  push!(__systems, @named leg_c = InverterMotorDrive.Components.SwitchingLeg(; V_on=V_on, R_on=R_on, V_f=V_f, R_f=R_f, reverse_channel=reverse_channel, d_dead=t_dead * f_sw, __overrides = __sub_leg_c_overrides))
+  push!(__systems, @named leg_c = InverterMotorDriveDemo.Components.SwitchingLeg(; V_on=V_on, R_on=R_on, V_f=V_f, R_f=R_f, reverse_channel=reverse_channel, d_dead=t_dead * f_sw, __overrides = __sub_leg_c_overrides))
 
   ### Check there are no unmatched overrides
   isempty(__overrides) || throw(ArgumentError("overrides: [$(join(keys(__overrides), ", "))] don't match names found in model. These names may exist in the model but could have been conditionally excluded. Override keys are dotted paths as written in Dyad source (e.g. inner.rate)."))
@@ -176,7 +176,7 @@ dead time.
 
   ### Equations
   push!(__eqs, P_cond ~ dc_p.v * dc_p.i + dc_n.v * dc_n.i + a.v * a.i + b.v * b.i + c.v * c.i)
-  push!(__eqs, P_sw ~ f_sw * E_sw * (dc_p.v - dc_n.v) / V_ref * (InverterMotorDrive.abs(a.i) + InverterMotorDrive.abs(b.i) + InverterMotorDrive.abs(c.i)))
+  push!(__eqs, P_sw ~ f_sw * E_sw * (dc_p.v - dc_n.v) / V_ref * (InverterMotorDriveDemo.abs(a.i) + InverterMotorDriveDemo.abs(b.i) + InverterMotorDriveDemo.abs(c.i)))
   push!(__eqs, P_loss ~ P_cond + P_sw)
   push!(__eqs, connect(dc_p, leg_a.dc_p, leg_b.dc_p, leg_c.dc_p))
   push!(__eqs, connect(dc_n, leg_a.dc_n, leg_b.dc_n, leg_c.dc_n))

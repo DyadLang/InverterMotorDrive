@@ -1,5 +1,5 @@
 {
- "component": "InverterMotorDrive.Examples.GateChargeBench",
+ "component": "InverterMotorDriveDemo.Examples.GateChargeBench",
  "id": "gate_charge",
  "inputs": {},
  "metrics": {

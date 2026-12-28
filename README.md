@@ -1,6 +1,6 @@
-# InverterMotorDrive
+# InverterMotorDriveDemo
 
-<!-- story:start sources=bd3497745d6b body=f41b3eda33fd - generated from deck/deck.json; edit that and build the deck again -->
+<!-- story:start sources=3175b28fddc6 body=8634e82db1ea - generated from deck/deck.json; edit that and build the deck again -->
 **Device and Switching Frequency Analysis of an Inverter Motor Drive.** System simulation of torque ripple, inverter loss and control margin at 10 kW.
 
 ## Problem
@@ -45,7 +45,7 @@ Ripple current Δi, supply voltage V_dc, motor inductance L, switching frequency
 
 Paste this request into the Dyad Agent:
 
-> In InverterMotorDrive, replace IGBTBridge with SiCBridge in IGBTMotorDrive. Compile the model and run IGBTMotorDriveTransient with f_sw = 16e3. Report the mean inverter loss and the torque ripple from 20 ms to 25 ms.
+> In InverterMotorDriveDemo, replace IGBTBridge with SiCBridge in IGBTMotorDrive. Compile the model and run IGBTMotorDriveTransient with f_sw = 16e3. Report the mean inverter loss and the torque ripple from 20 ms to 25 ms.
 
 **Before.** With the IGBT, the mean loss exceeds the 200 W example limit.
 
@@ -81,7 +81,7 @@ The power device has the larger effect on the loss. The switching frequency sets
 
 ```dyad
 example component SwitchingMotorDrive
-  extends MotorDrive(bridge = InverterMotorDrive.Components.SiCBridge(f_sw = f_sw))
+  extends MotorDrive(bridge = InverterMotorDriveDemo.Components.SiCBridge(f_sw = f_sw))
 end
 ```
 
@@ -296,7 +296,7 @@ The package needs the `ElectricDriveDemoComponents` library in a folder next to 
 https://github.com/DyadLang/ElectricDriveDemoComponents. `f_sw` is in Hz.
 
 ```julia
-using InverterMotorDrive.Examples
+using InverterMotorDriveDemo.Examples
 MotorDriveTransient()
 SwitchingMotorDriveTransient(f_sw = 16e3)   # SiC MOSFETs
 IGBTMotorDriveTransient(f_sw = 16e3)        # silicon IGBTs

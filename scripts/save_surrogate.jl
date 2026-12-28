@@ -2,10 +2,10 @@
 # profiles that the fit never used, times both, and saves the results in ../runs.
 #
 #     julia +dyad-3.6.0 --project=. scripts/save_surrogate.jl
-using InverterMotorDrive, JSON
+using InverterMotorDriveDemo, JSON
 include("surrogate_profiles.jl")
 include("solve_time.jl")
-const IMD = InverterMotorDrive.Examples
+const IMD = InverterMotorDriveDemo.Examples
 const RUNS = joinpath(@__DIR__, "..", "runs")
 rms(x) = sqrt(sum(abs2, x) / length(x))
 
@@ -83,7 +83,7 @@ if abspath(PROGRAM_FILE) == @__FILE__
         JSON.json(
             Dict(
                 "id" => "surrogate",
-                "component" => "InverterMotorDrive.Surrogate.DriveSurrogate",
+                "component" => "InverterMotorDriveDemo.Surrogate.DriveSurrogate",
                 "inputs" => Dict(),
                 "metrics" => metrics,
             ),

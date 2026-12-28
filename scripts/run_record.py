@@ -93,7 +93,7 @@ kernel = re.search(r'kernel = "(.*?)"', (HERE.parent / "Project.toml").read_text
 record = {"dyad_version": kernel, "platform": platform.system(), "date": datetime.date.today().isoformat(),
           "library_commit": git("rev-parse", "HEAD"), "library_clean": not git("status", "--porcelain"),
           "tests": {"passed": "--tests-passed" in sys.argv, "log": "runs/tests.log"}, "runs": runs,
-          "models": [{"id": n, "component": f"InverterMotorDrive.{'Surrogate' if n == 'DriveSurrogate' else 'Examples'}.{n}", "library": ".", "screenshots": []}
+          "models": [{"id": n, "component": f"InverterMotorDriveDemo.{'Surrogate' if n == 'DriveSurrogate' else 'Examples'}.{n}", "library": ".", "screenshots": []}
                      for n in ("MotorDrive", "SwitchingMotorDrive", "IGBTMotorDrive", "CurrentLoop", "SynchronousBuck", "RecoveryBench", "GateChargeBench", "DriveSurrogate", "SurrogateBench", "ProfileDrive")]}
 old = json.loads((RUNS / "run_record.json").read_text()) if (RUNS / "run_record.json").exists() else {}
 for m in record["models"]:

@@ -1,5 +1,5 @@
 {
- "component": "InverterMotorDrive.Examples.CurrentLoop",
+ "component": "InverterMotorDriveDemo.Examples.CurrentLoop",
  "id": "margins",
  "inputs": {
   "f_sw": [

@@ -1,9 +1,9 @@
 module DeviceTests
 
-using InverterMotorDrive
+using InverterMotorDriveDemo
 using Test
 
-const IMD = InverterMotorDrive.Examples
+const IMD = InverterMotorDriveDemo.Examples
 include("steady.jl")
 
 # Regression values of the torque ripple and the inverter loss. They detect a change of the

@@ -4,7 +4,7 @@ Switches three legs with triangle PWM and dead time.
 The device data are parameters. `SiCBridge` and `IGBTBridge` set them for two real devices.
 """
 component SwitchingBridge
-  extends InverterMotorDrive.Interfaces.PartialThreePhaseBridge()
+  extends InverterMotorDriveDemo.Interfaces.PartialThreePhaseBridge()
   carrier = TriangleCarrier(f_sw = f_sw) {^carrier}
   leg_a = SwitchingLeg(V_on = V_on, R_on = R_on, V_f = V_f, R_f = R_f, reverse_channel = reverse_channel, d_dead = t_dead * f_sw) {^leg_a}
   leg_b = SwitchingLeg(V_on = V_on, R_on = R_on, V_f = V_f, R_f = R_f, reverse_channel = reverse_channel, d_dead = t_dead * f_sw) {^leg_b}
@@ -31,7 +31,7 @@ relations
   connect(carrier.y, leg_a.carrier, leg_b.carrier, leg_c.carrier) {^id13}
 metadata {
   "Dyad": {
-    "icons": {"default": "dyad://InverterMotorDrive/SwitchingBridge.svg"},
+    "icons": {"default": "dyad://InverterMotorDriveDemo/SwitchingBridge.svg"},
     "labels": [{"label": "$(instance)", "x": 500, "y": -120, "rot": 0}]
   },
   "_links": {

@@ -45,7 +45,7 @@ relations
   der(x_3) = w_i * y_2
   duty = min(max(x_3, 0), d_max)
 metadata {
-  "Dyad": {"icons": {"default": "dyad://InverterMotorDrive/BuckController.svg"}},
+  "Dyad": {"icons": {"default": "dyad://InverterMotorDriveDemo/BuckController.svg"}},
   "_links": {
     "v_out": {
       "Dyad": {

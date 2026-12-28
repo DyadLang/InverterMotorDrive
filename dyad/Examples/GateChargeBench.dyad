@@ -4,9 +4,9 @@ Demonstrates the charge of the gate with 0.1 A, at 50 V and 46 A.
 The gate reaches 10 V after 38.6 nC. The datasheet states 40 nC.
 """
 example component GateChargeBench
-  supply = InverterMotorDrive.Components.DCSupply(V = 50) {^supply}
+  supply = InverterMotorDriveDemo.Components.DCSupply(V = 50) {^supply}
   load = ElectricalComponents.Analog.Basic.Resistor(R = 50 / 46) {^load}
-  device = InverterMotorDrive.Buck.PowerMOSFET(v_start = 50) {^device}
+  device = InverterMotorDriveDemo.Buck.PowerMOSFET(v_start = 50) {^device}
   gate_current = BlockComponents.Sources.Constant(k = 0.1) {^gate_current}
   gate = ElectricalComponents.Analog.Sources.CurrentSource() {^gate}
 relations
@@ -17,7 +17,7 @@ relations
   connect(gate.p, device.s, supply.dc_n) {^id10}
 metadata {
   "Dyad": {
-    "icons": {"default": "dyad://InverterMotorDrive/GateChargeBench.svg"},
+    "icons": {"default": "dyad://InverterMotorDriveDemo/GateChargeBench.svg"},
     "tests": {
       "case1": {
         "stop": 5e-07,

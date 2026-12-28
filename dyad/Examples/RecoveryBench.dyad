@@ -4,9 +4,9 @@ Demonstrates the switch-off of the body diode, at 1000 A/µs from 23 A.
 The supply has 50 V. The diode gives back 186 nC. The datasheet states 196 nC for this test.
 """
 example component RecoveryBench
-  supply = InverterMotorDrive.Components.DCSupply(V = V) {^supply}
+  supply = InverterMotorDriveDemo.Components.DCSupply(V = V) {^supply}
   loop_inductor = ElectricalComponents.Analog.Basic.Inductor(L = V / slope) {^loop_inductor}
-  device = InverterMotorDrive.Buck.PowerMOSFET(tau = tau, v_start = -0.8, q_start = I_f * tau) {^device}
+  device = InverterMotorDriveDemo.Buck.PowerMOSFET(tau = tau, v_start = -0.8, q_start = I_f * tau) {^device}
   "Current slope"
   parameter slope::Real(units = "A/s") = 1e9
   "Forward current before the test"
@@ -22,7 +22,7 @@ relations
   connect(device.g, device.s, supply.dc_n) {^id6}
 metadata {
   "Dyad": {
-    "icons": {"default": "dyad://InverterMotorDrive/RecoveryBench.svg"},
+    "icons": {"default": "dyad://InverterMotorDriveDemo/RecoveryBench.svg"},
     "tests": {
       "case1": {
         "stop": 1e-07,

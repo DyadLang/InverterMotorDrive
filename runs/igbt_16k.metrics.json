@@ -1,5 +1,5 @@
 {
- "component": "InverterMotorDrive.Examples.IGBTMotorDrive",
+ "component": "InverterMotorDriveDemo.Examples.IGBTMotorDrive",
  "id": "igbt_16k",
  "inputs": {
   "f_sw": 16000.0

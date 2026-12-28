@@ -4,8 +4,8 @@
 #     julia +dyad-3.6.0 --project=. scripts/save_variants.jl hot_sic_16k
 #
 # Without a case it runs all of them.
-using InverterMotorDrive, JSON
-const IMD = InverterMotorDrive.Examples
+using InverterMotorDriveDemo, JSON
+const IMD = InverterMotorDriveDemo.Examples
 const RUNS = joinpath(@__DIR__, "..", "runs")
 const RPM = 2pi / 60
 
@@ -98,7 +98,7 @@ for id in (isempty(ARGS) ? sort(collect(keys(CASES))) : ARGS)
         JSON.json(
             Dict(
                 "id" => id,
-                "component" => "InverterMotorDrive.Examples.$component",
+                "component" => "InverterMotorDriveDemo.Examples.$component",
                 "inputs" => inputs,
                 "metrics" => metrics,
             ),

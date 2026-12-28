@@ -1,10 +1,10 @@
 module BuckTests
 
-using InverterMotorDrive
+using InverterMotorDriveDemo
 using Test
 
-const IMD = InverterMotorDrive.Examples
-include(joinpath(pkgdir(InverterMotorDrive), "scripts", "buck_metrics.jl"))
+const IMD = InverterMotorDriveDemo.Examples
+include(joinpath(pkgdir(InverterMotorDriveDemo), "scripts", "buck_metrics.jl"))
 @testset "The MOSFET against its datasheet" begin
     r = recovery(IMD.RecoveryBenchTransient().sol)
     @test 1.0e9r.charge ≈ 196 rtol = 0.1

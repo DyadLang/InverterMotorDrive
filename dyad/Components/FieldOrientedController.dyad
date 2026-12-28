@@ -73,7 +73,9 @@ relations
   connect(core.duty_c, hold_c.u) {^id45}
   connect(hold_c.y, duty_c) {^id46}
 metadata {
-  "Dyad": {"icons": {"default": "dyad://InverterMotorDrive/FieldOrientedController.svg"}},
+  "Dyad": {
+    "icons": {"default": "dyad://InverterMotorDriveDemo/FieldOrientedController.svg"}
+  },
   "_links": {
     "i_d_ref": {
       "Dyad": {

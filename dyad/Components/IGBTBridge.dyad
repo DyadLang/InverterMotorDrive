@@ -10,7 +10,7 @@ component IGBTBridge
 relations
 metadata {
   "Dyad": {
-    "icons": {"default": "dyad://InverterMotorDrive/IGBTBridge.svg"},
+    "icons": {"default": "dyad://InverterMotorDriveDemo/IGBTBridge.svg"},
     "labels": [{"label": "$(instance)", "x": 500, "y": -120, "rot": 0}]
   }
 }

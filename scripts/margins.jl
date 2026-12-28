@@ -1,4 +1,4 @@
-using InverterMotorDrive: DyadControlSystems
+using InverterMotorDriveDemo: DyadControlSystems
 const CSB = DyadControlSystems.ControlSystemsBase
 
 """

@@ -77,15 +77,15 @@ The torque ends at the last level, 32 N m in the default profile.
   __constants = Any[]
 
   ### Components
-  # Subcomponent request of type InverterMotorDrive.Surrogate.TorqueLevels
+  # Subcomponent request of type InverterMotorDriveDemo.Surrogate.TorqueLevels
   __sub_request_overrides = __pop_subcomponent_overrides!(__overrides, "request")
-  push!(__systems, @named request = InverterMotorDrive.Surrogate.TorqueLevels(; levels=levels, __overrides = __sub_request_overrides))
+  push!(__systems, @named request = InverterMotorDriveDemo.Surrogate.TorqueLevels(; levels=levels, __overrides = __sub_request_overrides))
   # Subcomponent speed of type BlockComponents.Sources.Ramp
   __sub_speed_overrides = __pop_subcomponent_overrides!(__overrides, "speed")
   push!(__systems, @named speed = BlockComponents.Sources.Ramp(; height=w_end - w_start, offset=w_start, duration=0.04, start_time=Float64(0), __overrides = __sub_speed_overrides))
-  # Subcomponent drive of type InverterMotorDrive.Surrogate.DriveSurrogate
+  # Subcomponent drive of type InverterMotorDriveDemo.Surrogate.DriveSurrogate
   __sub_drive_overrides = __pop_subcomponent_overrides!(__overrides, "drive")
-  push!(__systems, @named drive = InverterMotorDrive.Surrogate.DriveSurrogate(; __overrides = __sub_drive_overrides))
+  push!(__systems, @named drive = InverterMotorDriveDemo.Surrogate.DriveSurrogate(; __overrides = __sub_drive_overrides))
 
   ### Check there are no unmatched overrides
   isempty(__overrides) || throw(ArgumentError("overrides: [$(join(keys(__overrides), ", "))] don't match names found in model. These names may exist in the model but could have been conditionally excluded. Override keys are dotted paths as written in Dyad source (e.g. inner.rate)."))

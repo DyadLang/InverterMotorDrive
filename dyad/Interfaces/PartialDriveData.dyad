@@ -31,6 +31,6 @@ partial component PartialDriveData
   parameter psi_m::MagneticFlux = 0.08
 relations
 metadata {
-  "Dyad": {"icons": {"default": "dyad://InverterMotorDrive/PartialDriveData.svg"}}
+  "Dyad": {"icons": {"default": "dyad://InverterMotorDriveDemo/PartialDriveData.svg"}}
 }
 end

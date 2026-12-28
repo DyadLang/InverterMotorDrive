@@ -1,5 +1,5 @@
 {
- "component": "InverterMotorDrive.Examples.RecoveryBench",
+ "component": "InverterMotorDriveDemo.Examples.RecoveryBench",
  "id": "recovery",
  "inputs": {},
  "metrics": {

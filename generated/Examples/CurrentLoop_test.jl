@@ -5,8 +5,8 @@
 
 
 __dyad_run_test_case!(
-  InverterMotorDrive.Examples.CurrentLoop,
-  "case1 for InverterMotorDrive.Examples.CurrentLoop";
+  InverterMotorDriveDemo.Examples.CurrentLoop,
+  "case1 for InverterMotorDriveDemo.Examples.CurrentLoop";
   case_name="case1",
   component_stem="CurrentLoop",
   module_path=String["Examples"],

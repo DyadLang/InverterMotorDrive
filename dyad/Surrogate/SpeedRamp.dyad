@@ -12,5 +12,5 @@ component SpeedRamp
 relations
   w = der(phi)
   w = w_start + (w_end - w_start) * min(time / duration, 1)
-metadata {"Dyad": {"icons": {"default": "dyad://InverterMotorDrive/SpeedRamp.svg"}}}
+metadata {"Dyad": {"icons": {"default": "dyad://InverterMotorDriveDemo/SpeedRamp.svg"}}}
 end

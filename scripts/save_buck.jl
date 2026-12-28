@@ -1,7 +1,7 @@
 # Runs the buck converter and its two device tests, and saves curves and metrics in ../runs.
 #
 #     julia +dyad-3.6.0 --project=. scripts/save_buck.jl
-using InverterMotorDrive, JSON
+using InverterMotorDriveDemo, JSON
 include("buck_metrics.jl")
 const RUNS = joinpath(@__DIR__, "..", "runs")
 metric(value, unit) = Dict("value" => value, "unit" => unit)
@@ -12,7 +12,7 @@ function save(id, component, metrics, header, columns)
             io,
             Dict(
                 "id" => id,
-                "component" => "InverterMotorDrive.Examples.$component",
+                "component" => "InverterMotorDriveDemo.Examples.$component",
                 "inputs" => Dict(),
                 "metrics" => metrics,
             ),
@@ -29,7 +29,7 @@ function save(id, component, metrics, header, columns)
     )
 end
 
-let sol = InverterMotorDrive.Examples.RecoveryBenchTransient().sol
+let sol = InverterMotorDriveDemo.Examples.RecoveryBenchTransient().sol
     r = recovery(sol)
     t = range(0, 100.0e-9; step = 0.1e-9)
     save(
@@ -42,7 +42,7 @@ let sol = InverterMotorDrive.Examples.RecoveryBenchTransient().sol
         ["t_ns", "diode_current"], [1.0e9 .* t, -sol(t, idxs = sol.prob.f.sys.device.d.i).u]
     )
 end
-let sol = InverterMotorDrive.Examples.GateChargeBenchTransient().sol
+let sol = InverterMotorDriveDemo.Examples.GateChargeBenchTransient().sol
     r = gate_charge(sol)
     t = range(0, 500.0e-9; step = 0.5e-9)
     m = sol.prob.f.sys
@@ -58,8 +58,8 @@ let sol = InverterMotorDrive.Examples.GateChargeBenchTransient().sol
     )
 end
 
-wait_time = @elapsed InverterMotorDrive.Examples.SynchronousBuckTransient()
-repeat_time = @elapsed sol = InverterMotorDrive.Examples.SynchronousBuckTransient().sol
+wait_time = @elapsed InverterMotorDriveDemo.Examples.SynchronousBuckTransient()
+repeat_time = @elapsed sol = InverterMotorDriveDemo.Examples.SynchronousBuckTransient().sol
 r = buck(sol)
 m = sol.prob.f.sys
 metrics = Dict(

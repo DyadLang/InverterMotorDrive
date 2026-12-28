@@ -1,5 +1,5 @@
 {
- "name": "InverterMotorDrive",
+ "name": "InverterMotorDriveDemo",
  "owner": "Ranjan",
  "call": "discovery",
  "domain": "industrial",
@@ -203,7 +203,7 @@
    "name": "Linear analysis for loop margins (DyadControlSystems)",
    "beat": "clean",
    "status": "released",
-   "evidence": "Used in FlightControlActuator on 3.6.0, on a continuous version of the controller with a delay. The clocked controller itself isn't linearized"
+   "evidence": "Used in FlightControlActuatorDemo on 3.6.0, on a continuous version of the controller with a delay. The clocked controller itself isn't linearized"
   }
  ],
  "checks": {
@@ -258,7 +258,7 @@
   "purpose": "design",
   "form": "agent",
   "why_this_form": "",
-  "action": "In InverterMotorDrive, replace IGBTBridge with SiCBridge in IGBTMotorDrive. Compile the model and run IGBTMotorDriveTransient with f_sw = 16e3. Report the mean inverter loss and the torque ripple from 20 ms to 25 ms.",
+  "action": "In InverterMotorDriveDemo, replace IGBTBridge with SiCBridge in IGBTMotorDrive. Compile the model and run IGBTMotorDriveTransient with f_sw = 16e3. Report the mean inverter loss and the torque ripple from 20 ms to 25 ms.",
   "analysis": "IGBTMotorDriveTransient",
   "shows": "The inverter loss falls below the 200 W limit and the torque ripple stays almost the same",
   "sciml": "",

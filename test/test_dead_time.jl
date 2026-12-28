@@ -1,6 +1,6 @@
 module DeadTimeTests
 
-using InverterMotorDrive
+using InverterMotorDriveDemo
 using Test
 
 @testset "Loss of the buck converter at six dead times" begin
@@ -8,9 +8,9 @@ using Test
     # one process
     function dead_time(n, limits = "")
         code = """
-        using InverterMotorDrive
-        include(joinpath(pkgdir(InverterMotorDrive), "scripts", "buck_metrics.jl"))
-        const IMD = InverterMotorDrive.Examples
+        using InverterMotorDriveDemo
+        include(joinpath(pkgdir(InverterMotorDriveDemo), "scripts", "buck_metrics.jl"))
+        const IMD = InverterMotorDriveDemo.Examples
         r = buck(IMD.SynchronousBuckTransient(; t_dead = $n * 1e-9, $limits).sol)
         x = (r.full.loss, r.full.diode, r.full.balance, r.step_error, r.final_error)
         println("result ", join(x, " "))"""

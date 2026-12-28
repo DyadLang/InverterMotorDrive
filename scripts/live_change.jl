@@ -4,9 +4,9 @@
 # `MyDrive` and its analysis `MyTorqueStep`. It uses the averaged bridge and extends
 # PartialDriveData. Set DYAD to the command that starts the Dyad compiler. The script
 # changes the file.
-using InverterMotorDrive
-const IMD = InverterMotorDrive.Examples
-const ROOT = pkgdir(InverterMotorDrive)
+using InverterMotorDriveDemo
+const IMD = InverterMotorDriveDemo.Examples
+const ROOT = pkgdir(InverterMotorDriveDemo)
 const SOURCE = joinpath(ROOT, "dyad", "Examples", "MyDrive.dyad")
 
 average(x) = sum(x) / length(x)

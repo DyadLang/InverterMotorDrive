@@ -23,7 +23,7 @@ relations
   connect(sensor.v, v_dc) {^id11}
 metadata {
   "Dyad": {
-    "icons": {"default": "dyad://InverterMotorDrive/DCSupply.svg"},
+    "icons": {"default": "dyad://InverterMotorDriveDemo/DCSupply.svg"},
     "labels": [{"label": "$(instance)", "x": 500, "y": -120, "rot": 0}]
   },
   "_links": {

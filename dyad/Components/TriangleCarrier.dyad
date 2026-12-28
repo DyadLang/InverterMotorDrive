@@ -7,7 +7,7 @@ component TriangleCarrier
 relations
   y = acos(cos(2 * pi * f_sw * time)) / pi
 metadata {
-  "Dyad": {"icons": {"default": "dyad://InverterMotorDrive/TriangleCarrier.svg"}},
+  "Dyad": {"icons": {"default": "dyad://InverterMotorDriveDemo/TriangleCarrier.svg"}},
   "_links": {
     "y": {
       "Dyad": {

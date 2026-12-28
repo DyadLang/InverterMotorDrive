@@ -10,7 +10,7 @@ component SiCBridge
 relations
 metadata {
   "Dyad": {
-    "icons": {"default": "dyad://InverterMotorDrive/SiCBridge.svg"},
+    "icons": {"default": "dyad://InverterMotorDriveDemo/SiCBridge.svg"},
     "labels": [{"label": "$(instance)", "x": 500, "y": -120, "rot": 0}]
   }
 }

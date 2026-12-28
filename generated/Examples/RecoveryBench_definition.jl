@@ -82,15 +82,15 @@ The supply has 50 V. The diode gives back 186 nC. The datasheet states 196 nC fo
   __constants = Any[]
 
   ### Components
-  # Subcomponent supply of type InverterMotorDrive.Components.DCSupply
+  # Subcomponent supply of type InverterMotorDriveDemo.Components.DCSupply
   __sub_supply_overrides = __pop_subcomponent_overrides!(__overrides, "supply")
-  push!(__systems, @named supply = InverterMotorDrive.Components.DCSupply(; V=V, __overrides = __sub_supply_overrides))
+  push!(__systems, @named supply = InverterMotorDriveDemo.Components.DCSupply(; V=V, __overrides = __sub_supply_overrides))
   # Subcomponent loop_inductor of type ElectricalComponents.Analog.Basic.Inductor
   __sub_loop_inductor_overrides = __pop_subcomponent_overrides!(__overrides, "loop_inductor")
   push!(__systems, @named loop_inductor = ElectricalComponents.Analog.Basic.Inductor(; L=V / slope, __overrides = __sub_loop_inductor_overrides))
-  # Subcomponent device of type InverterMotorDrive.Buck.PowerMOSFET
+  # Subcomponent device of type InverterMotorDriveDemo.Buck.PowerMOSFET
   __sub_device_overrides = __pop_subcomponent_overrides!(__overrides, "device")
-  push!(__systems, @named device = InverterMotorDrive.Buck.PowerMOSFET(; tau=tau, v_start=-0.8, q_start=I_f * tau, __overrides = __sub_device_overrides))
+  push!(__systems, @named device = InverterMotorDriveDemo.Buck.PowerMOSFET(; tau=tau, v_start=-0.8, q_start=I_f * tau, __overrides = __sub_device_overrides))
 
   ### Check there are no unmatched overrides
   isempty(__overrides) || throw(ArgumentError("overrides: [$(join(keys(__overrides), ", "))] don't match names found in model. These names may exist in the model but could have been conditionally excluded. Override keys are dotted paths as written in Dyad source (e.g. inner.rate)."))

@@ -15,7 +15,7 @@ relations
   p.i + n.i = 0
 metadata {
   "Dyad": {
-    "icons": {"default": "dyad://InverterMotorDrive/LoadStep.svg"},
+    "icons": {"default": "dyad://InverterMotorDriveDemo/LoadStep.svg"},
     "labels": [{"label": "$(instance)", "x": -420, "y": 500, "rot": 0}]
   },
   "_links": {

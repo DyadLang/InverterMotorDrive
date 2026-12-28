@@ -4,8 +4,8 @@
 #     julia +dyad-3.6.0 --project=. scripts/save_dead_time.jl 0 5 10 20 40 100
 #
 # The dead times are in ns.
-using InverterMotorDrive, JSON
-const IMD = InverterMotorDrive.Examples
+using InverterMotorDriveDemo, JSON
+const IMD = InverterMotorDriveDemo.Examples
 include("buck_metrics.jl")
 const RUNS = joinpath(@__DIR__, "..", "runs")
 metric(value, unit) = Dict("value" => value, "unit" => unit)
@@ -44,7 +44,7 @@ for t_dead in parse.(Int, ARGS)
         joinpath(RUNS, "$id.metrics.json"),
         JSON.json(
             Dict(
-                "id" => id, "component" => "InverterMotorDrive.Examples.SynchronousBuck",
+                "id" => id, "component" => "InverterMotorDriveDemo.Examples.SynchronousBuck",
                 "inputs" => Dict("t_dead" => t_dead * 1.0e-9), "metrics" => metrics
             ), 1
         ),

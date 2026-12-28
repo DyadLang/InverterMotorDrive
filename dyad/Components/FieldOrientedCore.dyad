@@ -88,7 +88,7 @@ relations
   duty_b = min(max(0.5 + (u_b + u_0) / max(v_dc, 1), 0), 1)
   duty_c = min(max(0.5 + (u_c + u_0) / max(v_dc, 1), 0), 1)
 metadata {
-  "Dyad": {"icons": {"default": "dyad://InverterMotorDrive/FieldOrientedCore.svg"}},
+  "Dyad": {"icons": {"default": "dyad://InverterMotorDriveDemo/FieldOrientedCore.svg"}},
   "_links": {
     "i_d_ref": {
       "Dyad": {

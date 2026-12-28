@@ -4,11 +4,11 @@ Demonstrates the same drive with silicon carbide MOSFETs that switch.
 The bridge is the only difference. The torque settles at 32 N m, with a ripple of 13 % at 10 kHz.
 """
 example component SwitchingMotorDrive
-  extends MotorDrive(bridge = InverterMotorDrive.Components.SiCBridge(f_sw = f_sw))
+  extends MotorDrive(bridge = InverterMotorDriveDemo.Components.SiCBridge(f_sw = f_sw))
 relations
 metadata {
   "Dyad": {
-    "icons": {"default": "dyad://InverterMotorDrive/SwitchingMotorDrive.svg"},
+    "icons": {"default": "dyad://InverterMotorDriveDemo/SwitchingMotorDrive.svg"},
     "tests": {
       "case1": {
         "stop": 0.025,

@@ -7,7 +7,7 @@ and the signs of the three phase currents. The signs stand for the diode voltage
 time.
 """
 component DriveSurrogateCore@[input clk extends Discrete]
-  extends InverterMotorDrive.Interfaces.PartialDriveSurrogateData()
+  extends InverterMotorDriveDemo.Interfaces.PartialDriveSurrogateData()
   "Requested torque"
   tau_ref = RealInput@[clk]() {^tau_ref}
   "Speed of the motor"
@@ -96,7 +96,7 @@ relations
   i_d = step_d[1] * d_1 + step_d[2] * q_1 + step_d[3] * d_1@(clk-1) + step_d[4] * q_1@(clk-1) + step_d[5] * r_d_1 + step_d[6] * r_q_1 + step_d[7] * r_d_1@(clk-1) + step_d[8] * r_q_1@(clk-1) + step_d[9] * z_d + step_d[10] * z_q + step_d[11] * s_d + step_d[12] * s_q
   i_q = step_q[1] * d_1 + step_q[2] * q_1 + step_q[3] * d_1@(clk-1) + step_q[4] * q_1@(clk-1) + step_q[5] * r_d_1 + step_q[6] * r_q_1 + step_q[7] * r_d_1@(clk-1) + step_q[8] * r_q_1@(clk-1) + step_q[9] * z_d + step_q[10] * z_q + step_q[11] * s_d + step_q[12] * s_q
 metadata {
-  "Dyad": {"icons": {"default": "dyad://InverterMotorDrive/DriveSurrogateCore.svg"}},
+  "Dyad": {"icons": {"default": "dyad://InverterMotorDriveDemo/DriveSurrogateCore.svg"}},
   "_links": {
     "tau_ref": {
       "Dyad": {

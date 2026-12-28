@@ -55,15 +55,15 @@ The gate reaches 10 V after 38.6 nC. The datasheet states 40 nC.
   __constants = Any[]
 
   ### Components
-  # Subcomponent supply of type InverterMotorDrive.Components.DCSupply
+  # Subcomponent supply of type InverterMotorDriveDemo.Components.DCSupply
   __sub_supply_overrides = __pop_subcomponent_overrides!(__overrides, "supply")
-  push!(__systems, @named supply = InverterMotorDrive.Components.DCSupply(; V=Float64(50), __overrides = __sub_supply_overrides))
+  push!(__systems, @named supply = InverterMotorDriveDemo.Components.DCSupply(; V=Float64(50), __overrides = __sub_supply_overrides))
   # Subcomponent load of type ElectricalComponents.Analog.Basic.Resistor
   __sub_load_overrides = __pop_subcomponent_overrides!(__overrides, "load")
   push!(__systems, @named load = ElectricalComponents.Analog.Basic.Resistor(; R=Float64(50 / 46), __overrides = __sub_load_overrides))
-  # Subcomponent device of type InverterMotorDrive.Buck.PowerMOSFET
+  # Subcomponent device of type InverterMotorDriveDemo.Buck.PowerMOSFET
   __sub_device_overrides = __pop_subcomponent_overrides!(__overrides, "device")
-  push!(__systems, @named device = InverterMotorDrive.Buck.PowerMOSFET(; v_start=Float64(50), __overrides = __sub_device_overrides))
+  push!(__systems, @named device = InverterMotorDriveDemo.Buck.PowerMOSFET(; v_start=Float64(50), __overrides = __sub_device_overrides))
   # Subcomponent gate_current of type BlockComponents.Sources.Constant
   __sub_gate_current_overrides = __pop_subcomponent_overrides!(__overrides, "gate_current")
   push!(__systems, @named gate_current = BlockComponents.Sources.Constant(; k=0.1, __overrides = __sub_gate_current_overrides))

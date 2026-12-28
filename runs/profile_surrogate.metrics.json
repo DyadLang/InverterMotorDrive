@@ -1,5 +1,5 @@
 {
- "component": "InverterMotorDrive.Examples.SurrogateBench",
+ "component": "InverterMotorDriveDemo.Examples.SurrogateBench",
  "id": "profile_surrogate",
  "inputs": {},
  "metrics": {

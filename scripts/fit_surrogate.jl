@@ -156,7 +156,7 @@ for (id, kind) in (("surrogate_fit", "fit"), ("surrogate_check", "check"))
         joinpath(@__DIR__, "..", "runs", "$id.metrics.json"),
         JSON.json(
             Dict(
-                "id" => id, "component" => "InverterMotorDrive.Surrogate.DriveSurrogate",
+                "id" => id, "component" => "InverterMotorDriveDemo.Surrogate.DriveSurrogate",
                 "inputs" => Dict(),
                 "metrics" => Dict(
                     k => Dict("value" => v, "unit" => get(units, k, "%")) for (k, v) in e
@@ -188,7 +188,7 @@ write(
     relations
     metadata {
       "Dyad": {
-        "icons": {"default": "dyad://InverterMotorDrive/PartialDriveSurrogateData.svg"}
+        "icons": {"default": "dyad://InverterMotorDriveDemo/PartialDriveSurrogateData.svg"}
       }
     }
     end

@@ -17,7 +17,7 @@ end
 
 include("test_internals.jl")
 
-@testset "`InverterMotorDrive`" begin
+@testset "`InverterMotorDriveDemo`" begin
 end
 include("Buck/tests.jl")
 include("Components/tests.jl")

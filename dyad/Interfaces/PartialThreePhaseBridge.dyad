@@ -43,7 +43,7 @@ relations
   P_loss = P_cond + P_sw
 metadata {
   "Dyad": {
-    "icons": {"default": "dyad://InverterMotorDrive/PartialThreePhaseBridge.svg"},
+    "icons": {"default": "dyad://InverterMotorDriveDemo/PartialThreePhaseBridge.svg"},
     "labels": [{"label": "$(instance)", "x": 500, "y": -120, "rot": 0}]
   },
   "_links": {

@@ -1,10 +1,10 @@
 {
- "name": "InverterMotorDrive",
+ "name": "InverterMotorDriveDemo",
  "call": "discovery",
  "domain": "industrial",
  "terms": {},
  "live": {
   "form": "agent",
-  "action": "In InverterMotorDrive, run ProfileDriveTransient and SurrogateBenchTransient with their default torque levels and speeds. Report the solve time and the mean inverter loss of each run. Plot the motor torque of the two runs."
+  "action": "In InverterMotorDriveDemo, run ProfileDriveTransient and SurrogateBenchTransient with their default torque levels and speeds. Report the solve time and the mean inverter loss of each run. Plot the motor torque of the two runs."
  }
 }

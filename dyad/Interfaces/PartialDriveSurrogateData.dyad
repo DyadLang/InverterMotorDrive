@@ -15,7 +15,7 @@ partial component PartialDriveSurrogateData
 relations
 metadata {
   "Dyad": {
-    "icons": {"default": "dyad://InverterMotorDrive/PartialDriveSurrogateData.svg"}
+    "icons": {"default": "dyad://InverterMotorDriveDemo/PartialDriveSurrogateData.svg"}
   }
 }
 end

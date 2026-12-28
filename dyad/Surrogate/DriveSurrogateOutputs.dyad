@@ -1,6 +1,6 @@
 "Computes torque, loss and phase currents from the two currents of the surrogate."
 component DriveSurrogateOutputs
-  extends InverterMotorDrive.Interfaces.PartialDriveSurrogateData()
+  extends InverterMotorDriveDemo.Interfaces.PartialDriveSurrogateData()
   "Direct-axis current"
   i_d = RealInput() {^i_d}
   "Quadrature-axis current"
@@ -33,7 +33,9 @@ relations
   i_b = i_d * cos(theta - 2 * pi / 3) - i_q * sin(theta - 2 * pi / 3)
   i_c = i_d * cos(theta + 2 * pi / 3) - i_q * sin(theta + 2 * pi / 3)
 metadata {
-  "Dyad": {"icons": {"default": "dyad://InverterMotorDrive/DriveSurrogateOutputs.svg"}},
+  "Dyad": {
+    "icons": {"default": "dyad://InverterMotorDriveDemo/DriveSurrogateOutputs.svg"}
+  },
   "_links": {
     "i_d": {
       "Dyad": {

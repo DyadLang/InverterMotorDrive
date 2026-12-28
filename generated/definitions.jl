@@ -17,28 +17,28 @@ end
 
 import BlockComponents
 let api = isdefined(BlockComponents, :__dyad_constructor_api) ? BlockComponents.__dyad_constructor_api : 1
-  api == 2 || error("BlockComponents was generated with Dyad constructor API version $api, but InverterMotorDrive requires version 2 (the `__overrides` dict override channel). Regenerate BlockComponents with the same Dyad compiler that generated InverterMotorDrive.")
+  api == 2 || error("BlockComponents was generated with Dyad constructor API version $api, but InverterMotorDriveDemo requires version 2 (the `__overrides` dict override channel). Regenerate BlockComponents with the same Dyad compiler that generated InverterMotorDriveDemo.")
 end
 import DiscreteComponents
 let api = isdefined(DiscreteComponents, :__dyad_constructor_api) ? DiscreteComponents.__dyad_constructor_api : 1
-  api == 2 || error("DiscreteComponents was generated with Dyad constructor API version $api, but InverterMotorDrive requires version 2 (the `__overrides` dict override channel). Regenerate DiscreteComponents with the same Dyad compiler that generated InverterMotorDrive.")
+  api == 2 || error("DiscreteComponents was generated with Dyad constructor API version $api, but InverterMotorDriveDemo requires version 2 (the `__overrides` dict override channel). Regenerate DiscreteComponents with the same Dyad compiler that generated InverterMotorDriveDemo.")
 end
 import DyadControlSystems
 let api = isdefined(DyadControlSystems, :__dyad_constructor_api) ? DyadControlSystems.__dyad_constructor_api : 1
-  api == 2 || error("DyadControlSystems was generated with Dyad constructor API version $api, but InverterMotorDrive requires version 2 (the `__overrides` dict override channel). Regenerate DyadControlSystems with the same Dyad compiler that generated InverterMotorDrive.")
+  api == 2 || error("DyadControlSystems was generated with Dyad constructor API version $api, but InverterMotorDriveDemo requires version 2 (the `__overrides` dict override channel). Regenerate DyadControlSystems with the same Dyad compiler that generated InverterMotorDriveDemo.")
 end
 import DyadInterface
 import ElectricDriveDemoComponents
 let api = isdefined(ElectricDriveDemoComponents, :__dyad_constructor_api) ? ElectricDriveDemoComponents.__dyad_constructor_api : 1
-  api == 2 || error("ElectricDriveDemoComponents was generated with Dyad constructor API version $api, but InverterMotorDrive requires version 2 (the `__overrides` dict override channel). Regenerate ElectricDriveDemoComponents with the same Dyad compiler that generated InverterMotorDrive.")
+  api == 2 || error("ElectricDriveDemoComponents was generated with Dyad constructor API version $api, but InverterMotorDriveDemo requires version 2 (the `__overrides` dict override channel). Regenerate ElectricDriveDemoComponents with the same Dyad compiler that generated InverterMotorDriveDemo.")
 end
 import ElectricalComponents
 let api = isdefined(ElectricalComponents, :__dyad_constructor_api) ? ElectricalComponents.__dyad_constructor_api : 1
-  api == 2 || error("ElectricalComponents was generated with Dyad constructor API version $api, but InverterMotorDrive requires version 2 (the `__overrides` dict override channel). Regenerate ElectricalComponents with the same Dyad compiler that generated InverterMotorDrive.")
+  api == 2 || error("ElectricalComponents was generated with Dyad constructor API version $api, but InverterMotorDriveDemo requires version 2 (the `__overrides` dict override channel). Regenerate ElectricalComponents with the same Dyad compiler that generated InverterMotorDriveDemo.")
 end
 import RotationalComponents
 let api = isdefined(RotationalComponents, :__dyad_constructor_api) ? RotationalComponents.__dyad_constructor_api : 1
-  api == 2 || error("RotationalComponents was generated with Dyad constructor API version $api, but InverterMotorDrive requires version 2 (the `__overrides` dict override channel). Regenerate RotationalComponents with the same Dyad compiler that generated InverterMotorDrive.")
+  api == 2 || error("RotationalComponents was generated with Dyad constructor API version $api, but InverterMotorDriveDemo requires version 2 (the `__overrides` dict override channel). Regenerate RotationalComponents with the same Dyad compiler that generated InverterMotorDriveDemo.")
 end
 @doc Markdown.doc"""
 This connector represents an electrical pin with voltage and current as the potential and flow variables, respectively.

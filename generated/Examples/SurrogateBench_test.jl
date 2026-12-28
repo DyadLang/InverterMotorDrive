@@ -5,8 +5,8 @@
 
 
 __dyad_run_test_case!(
-  InverterMotorDrive.Examples.SurrogateBench,
-  "case1 for InverterMotorDrive.Examples.SurrogateBench";
+  InverterMotorDriveDemo.Examples.SurrogateBench,
+  "case1 for InverterMotorDriveDemo.Examples.SurrogateBench";
   case_name="case1",
   component_stem="SurrogateBench",
   module_path=String["Examples"],

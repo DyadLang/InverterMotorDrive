@@ -125,9 +125,9 @@ using DyadInterface: AbstractTransientAnalysisSpec, TransientAnalysisSpec
   __constants = Any[]
 
   ### Components
-  # Subcomponent model of type InverterMotorDrive.Examples.MotorDrive
+  # Subcomponent model of type InverterMotorDriveDemo.Examples.MotorDrive
   __sub_model_overrides = __pop_subcomponent_overrides!(__overrides, "model")
-  push!(__systems, @named model = InverterMotorDrive.Examples.MotorDrive(; f_sw=f_sw, __overrides = __sub_model_overrides))
+  push!(__systems, @named model = InverterMotorDriveDemo.Examples.MotorDrive(; f_sw=f_sw, __overrides = __sub_model_overrides))
 
   ### Check there are no unmatched overrides
   isempty(__overrides) || throw(ArgumentError("overrides: [$(join(keys(__overrides), ", "))] don't match names found in model. These names may exist in the model but could have been conditionally excluded. Override keys are dotted paths as written in Dyad source (e.g. inner.rate)."))
@@ -195,7 +195,7 @@ export MotorDriveTransient__System
   # dip. The torque step comes after it.
   # 
   # The torque settles at the requested 32 N m.
-  var"model"::Union{Nothing, System} = InverterMotorDrive.Examples.MotorDrive(; name=:MotorDrive, f_sw=f_sw)
+  var"model"::Union{Nothing, System} = InverterMotorDriveDemo.Examples.MotorDrive(; name=:MotorDrive, f_sw=f_sw)
   __system::System = MotorDriveTransient__System(; name, var"alg"=var"alg", var"start"=var"start", var"stop"=var"stop", var"abstol"=var"abstol", var"reltol"=var"reltol", var"saveat"=var"saveat", var"dtmax"=var"dtmax", var"dt"=var"dt", var"tstops"=var"tstops", var"automatic_discontinuity_detection"=var"automatic_discontinuity_detection", var"optimize"=var"optimize", var"progress"=var"progress", var"respecialize"=var"respecialize", var"specialization"=var"specialization", var"verbose"=var"verbose", var"log_file"=var"log_file", var"maxiters"=var"maxiters", var"inline_linear_sccs"=var"inline_linear_sccs", var"f_sw"=var"f_sw")
 end
 

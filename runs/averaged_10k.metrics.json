@@ -1,5 +1,5 @@
 {
- "component": "InverterMotorDrive.Examples.MotorDrive",
+ "component": "InverterMotorDriveDemo.Examples.MotorDrive",
  "id": "averaged_10k",
  "inputs": {
   "f_sw": 10000.0

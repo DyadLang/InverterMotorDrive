@@ -83,33 +83,33 @@ from 5 A to 10 A at 1.5 ms. The output settles at 12 V.
   __constants = Any[]
 
   ### Components
-  # Subcomponent supply of type InverterMotorDrive.Components.DCSupply
+  # Subcomponent supply of type InverterMotorDriveDemo.Components.DCSupply
   __sub_supply_overrides = __pop_subcomponent_overrides!(__overrides, "supply")
-  push!(__systems, @named supply = InverterMotorDrive.Components.DCSupply(; V=V_in, __overrides = __sub_supply_overrides))
-  # Subcomponent high of type InverterMotorDrive.Buck.PowerMOSFET
+  push!(__systems, @named supply = InverterMotorDriveDemo.Components.DCSupply(; V=V_in, __overrides = __sub_supply_overrides))
+  # Subcomponent high of type InverterMotorDriveDemo.Buck.PowerMOSFET
   __sub_high_overrides = __pop_subcomponent_overrides!(__overrides, "high")
-  push!(__systems, @named high = InverterMotorDrive.Buck.PowerMOSFET(; v_start=V_in, __overrides = __sub_high_overrides))
-  # Subcomponent low of type InverterMotorDrive.Buck.PowerMOSFET
+  push!(__systems, @named high = InverterMotorDriveDemo.Buck.PowerMOSFET(; v_start=V_in, __overrides = __sub_high_overrides))
+  # Subcomponent low of type InverterMotorDriveDemo.Buck.PowerMOSFET
   __sub_low_overrides = __pop_subcomponent_overrides!(__overrides, "low")
-  push!(__systems, @named low = InverterMotorDrive.Buck.PowerMOSFET(; __overrides = __sub_low_overrides))
-  # Subcomponent driver_high of type InverterMotorDrive.Buck.GateDriver
+  push!(__systems, @named low = InverterMotorDriveDemo.Buck.PowerMOSFET(; __overrides = __sub_low_overrides))
+  # Subcomponent driver_high of type InverterMotorDriveDemo.Buck.GateDriver
   __sub_driver_high_overrides = __pop_subcomponent_overrides!(__overrides, "driver_high")
-  push!(__systems, @named driver_high = InverterMotorDrive.Buck.GateDriver(; __overrides = __sub_driver_high_overrides))
-  # Subcomponent driver_low of type InverterMotorDrive.Buck.GateDriver
+  push!(__systems, @named driver_high = InverterMotorDriveDemo.Buck.GateDriver(; __overrides = __sub_driver_high_overrides))
+  # Subcomponent driver_low of type InverterMotorDriveDemo.Buck.GateDriver
   __sub_driver_low_overrides = __pop_subcomponent_overrides!(__overrides, "driver_low")
-  push!(__systems, @named driver_low = InverterMotorDrive.Buck.GateDriver(; __overrides = __sub_driver_low_overrides))
-  # Subcomponent filter of type InverterMotorDrive.Buck.OutputFilter
+  push!(__systems, @named driver_low = InverterMotorDriveDemo.Buck.GateDriver(; __overrides = __sub_driver_low_overrides))
+  # Subcomponent filter of type InverterMotorDriveDemo.Buck.OutputFilter
   __sub_filter_overrides = __pop_subcomponent_overrides!(__overrides, "filter")
-  push!(__systems, @named filter = InverterMotorDrive.Buck.OutputFilter(; __overrides = __sub_filter_overrides))
-  # Subcomponent load of type InverterMotorDrive.Buck.LoadStep
+  push!(__systems, @named filter = InverterMotorDriveDemo.Buck.OutputFilter(; __overrides = __sub_filter_overrides))
+  # Subcomponent load of type InverterMotorDriveDemo.Buck.LoadStep
   __sub_load_overrides = __pop_subcomponent_overrides!(__overrides, "load")
-  push!(__systems, @named load = InverterMotorDrive.Buck.LoadStep(; I_step=I_step, __overrides = __sub_load_overrides))
-  # Subcomponent controller of type InverterMotorDrive.Buck.BuckController
+  push!(__systems, @named load = InverterMotorDriveDemo.Buck.LoadStep(; I_step=I_step, __overrides = __sub_load_overrides))
+  # Subcomponent controller of type InverterMotorDriveDemo.Buck.BuckController
   __sub_controller_overrides = __pop_subcomponent_overrides!(__overrides, "controller")
-  push!(__systems, @named controller = InverterMotorDrive.Buck.BuckController(; __overrides = __sub_controller_overrides))
-  # Subcomponent modulator of type InverterMotorDrive.Buck.BuckModulator
+  push!(__systems, @named controller = InverterMotorDriveDemo.Buck.BuckController(; __overrides = __sub_controller_overrides))
+  # Subcomponent modulator of type InverterMotorDriveDemo.Buck.BuckModulator
   __sub_modulator_overrides = __pop_subcomponent_overrides!(__overrides, "modulator")
-  push!(__systems, @named modulator = InverterMotorDrive.Buck.BuckModulator(; f_sw=f_sw, t_dead=t_dead, __overrides = __sub_modulator_overrides))
+  push!(__systems, @named modulator = InverterMotorDriveDemo.Buck.BuckModulator(; f_sw=f_sw, t_dead=t_dead, __overrides = __sub_modulator_overrides))
 
   ### Check there are no unmatched overrides
   isempty(__overrides) || throw(ArgumentError("overrides: [$(join(keys(__overrides), ", "))] don't match names found in model. These names may exist in the model but could have been conditionally excluded. Override keys are dotted paths as written in Dyad source (e.g. inner.rate)."))

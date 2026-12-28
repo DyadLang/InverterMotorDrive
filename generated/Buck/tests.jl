@@ -15,7 +15,7 @@ if isfile(joinpath((@__DIR__) |> Base.dirname |> Base.dirname, "dyad", "Buck", "
 end
 
 
-@testset "`InverterMotorDrive.Buck`" begin
+@testset "`InverterMotorDriveDemo.Buck`" begin
 include("BuckController_test.jl")
 include("BuckModulator_test.jl")
 include("GateDriver_test.jl")

@@ -5,8 +5,8 @@
 
 
 __dyad_run_test_case!(
-  InverterMotorDrive.Examples.RecoveryBench,
-  "case1 for InverterMotorDrive.Examples.RecoveryBench";
+  InverterMotorDriveDemo.Examples.RecoveryBench,
+  "case1 for InverterMotorDriveDemo.Examples.RecoveryBench";
   case_name="case1",
   component_stem="RecoveryBench",
   module_path=String["Examples"],

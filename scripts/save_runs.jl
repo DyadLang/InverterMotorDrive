@@ -5,8 +5,8 @@
 #
 # Cases: averaged_10k, sic_10k, sic_12k, sic_16k, sic_20k, igbt_10k, igbt_12k, igbt_16k,
 # igbt_20k, loop_10k, margins
-using InverterMotorDrive, JSON
-const IMD = InverterMotorDrive.Examples
+using InverterMotorDriveDemo, JSON
+const IMD = InverterMotorDriveDemo.Examples
 include("margins.jl")
 const RUNS = joinpath(@__DIR__, "..", "runs")
 
@@ -114,7 +114,7 @@ function torque_step(id, analysis, component, f_sw)
     write_csv("$(id)_steady", names, table(range(0.02, 0.025; step = 1.0e-6)))
     return save(
         id,
-        "InverterMotorDrive.Examples.$component",
+        "InverterMotorDriveDemo.Examples.$component",
         Dict("f_sw" => f_sw),
         metrics,
         names,
@@ -134,7 +134,7 @@ function run_case(id)
         end
         save(
             id,
-            "InverterMotorDrive.Examples.CurrentLoop",
+            "InverterMotorDriveDemo.Examples.CurrentLoop",
             Dict("f_sw" => [10.0e3, 12.0e3, 16.0e3, 20.0e3]),
             metrics,
         )
@@ -143,7 +143,7 @@ function run_case(id)
         t = range(4.5e-3, 0.025; step = 5.0e-6)
         x, y = a(t, idxs = a.prob.f.sys.motor.i_q).u, c(t, idxs = c.prob.f.sys.motor.i_q).u
         save(
-            id, "InverterMotorDrive.Examples.CurrentLoop", Dict("f_sw" => 10.0e3),
+            id, "InverterMotorDriveDemo.Examples.CurrentLoop", Dict("f_sw" => 10.0e3),
             Dict(
                 "step_rms_difference" =>
                     metric(sqrt(average(abs2.(x .- y)[t .<= 0.01])), "A"),

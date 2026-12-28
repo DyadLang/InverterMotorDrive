@@ -5,8 +5,8 @@
 
 
 __dyad_run_test_case!(
-  InverterMotorDrive.Examples.IGBTMotorDrive,
-  "case1 for InverterMotorDrive.Examples.IGBTMotorDrive";
+  InverterMotorDriveDemo.Examples.IGBTMotorDrive,
+  "case1 for InverterMotorDriveDemo.Examples.IGBTMotorDrive";
   case_name="case1",
   component_stem="IGBTMotorDrive",
   module_path=String["Examples"],

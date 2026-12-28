@@ -73,9 +73,9 @@ using DyadControlSystems: AbstractClosedLoopSensitivityAnalysisSpec, ClosedLoopS
   __constants = Any[]
 
   ### Components
-  # Subcomponent model of type InverterMotorDrive.Examples.CurrentLoop
+  # Subcomponent model of type InverterMotorDriveDemo.Examples.CurrentLoop
   __sub_model_overrides = __pop_subcomponent_overrides!(__overrides, "model")
-  push!(__systems, @named model = InverterMotorDrive.Examples.CurrentLoop(; f_sw=f_sw, __overrides = __sub_model_overrides))
+  push!(__systems, @named model = InverterMotorDriveDemo.Examples.CurrentLoop(; f_sw=f_sw, __overrides = __sub_model_overrides))
 
   ### Check there are no unmatched overrides
   isempty(__overrides) || throw(ArgumentError("overrides: [$(join(keys(__overrides), ", "))] don't match names found in model. These names may exist in the model but could have been conditionally excluded. Override keys are dotted paths as written in Dyad source (e.g. inner.rate)."))
@@ -111,7 +111,7 @@ export CurrentLoopDAxisMargins__System
   # sampling. It works in the d/q frame, where a turning motor has a steady operating point.
   # 
   # The q-axis current settles at 65.0 A, as in `MotorDrive`.
-  var"model"::Union{Nothing, System} = InverterMotorDrive.Examples.CurrentLoop(; name=:CurrentLoop, f_sw=f_sw)
+  var"model"::Union{Nothing, System} = InverterMotorDriveDemo.Examples.CurrentLoop(; name=:CurrentLoop, f_sw=f_sw)
   __system::System = CurrentLoopDAxisMargins__System(; name, var"analysis_points"=var"analysis_points", var"loop_openings"=var"loop_openings", var"wl"=var"wl", var"wu"=var"wu", var"t"=var"t", var"f_sw"=var"f_sw")
 end
 

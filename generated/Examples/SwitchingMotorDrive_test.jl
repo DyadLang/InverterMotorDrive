@@ -5,8 +5,8 @@
 
 
 __dyad_run_test_case!(
-  InverterMotorDrive.Examples.SwitchingMotorDrive,
-  "case1 for InverterMotorDrive.Examples.SwitchingMotorDrive";
+  InverterMotorDriveDemo.Examples.SwitchingMotorDrive,
+  "case1 for InverterMotorDriveDemo.Examples.SwitchingMotorDrive";
   case_name="case1",
   component_stem="SwitchingMotorDrive",
   module_path=String["Examples"],

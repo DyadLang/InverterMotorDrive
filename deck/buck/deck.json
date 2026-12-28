@@ -146,7 +146,7 @@
       18
      ],
      "say": "The model has the channel, the variable capacitances, the gate resistance and the body diode with reverse recovery.",
-     "code": "high = InverterMotorDrive.Buck.PowerMOSFET(v_start = V_in) {^high}",
+     "code": "high = InverterMotorDriveDemo.Buck.PowerMOSFET(v_start = V_in) {^high}",
      "ask": "Show the parts of the loss in the upper MOSFET."
     },
     {
@@ -158,7 +158,7 @@
       22
      ],
      "say": "Compares the duty cycle with a carrier signal and adds the dead time to each turn-on.",
-     "code": "modulator = InverterMotorDrive.Buck.BuckModulator(f_sw = f_sw, t_dead = t_dead) {^modulator}",
+     "code": "modulator = InverterMotorDriveDemo.Buck.BuckModulator(f_sw = f_sw, t_dead = t_dead) {^modulator}",
      "ask": "Decrease the dead time to 10 ns and repeat the load step."
     },
     {
@@ -170,7 +170,7 @@
       25.5
      ],
      "say": "An inductor and a capacitor with their resistances. The filter gives the output voltage to the controller.",
-     "code": "filter = InverterMotorDrive.Buck.OutputFilter() {^filter}",
+     "code": "filter = InverterMotorDriveDemo.Buck.OutputFilter() {^filter}",
      "ask": "Double the output capacitance and compare the voltage dip."
     }
    ]
@@ -252,7 +252,7 @@
    "eyebrow": "Live demonstration",
    "title": "Shoot-through without a dead time",
    "form": "agent",
-   "action": "In InverterMotorDrive, run SynchronousBuckTransient with t_dead = 0 and with t_dead = 10e-9. For each run, report the mean loss from 1.9 ms to 2 ms and the peak current of the upper MOSFET at turn-on.",
+   "action": "In InverterMotorDriveDemo, run SynchronousBuckTransient with t_dead = 0 and with t_dead = 10e-9. For each run, report the mean loss from 1.9 ms to 2 ms and the peak current of the upper MOSFET at turn-on.",
    "chart": {
     "xlabel": "Time after the lower gate voltage decreases to 5 V (ns)",
     "ylabel": "Current of the upper MOSFET (A)",

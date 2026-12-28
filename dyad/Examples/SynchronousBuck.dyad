@@ -5,15 +5,15 @@ It starts with no charge in the output capacitor, follows a soft start of 1 ms a
 from 5 A to 10 A at 1.5 ms. The output settles at 12 V.
 """
 example component SynchronousBuck
-  supply = InverterMotorDrive.Components.DCSupply(V = V_in) {^supply}
-  high = InverterMotorDrive.Buck.PowerMOSFET(v_start = V_in) {^high}
-  low = InverterMotorDrive.Buck.PowerMOSFET() {^low}
-  driver_high = InverterMotorDrive.Buck.GateDriver() {^driver_high}
-  driver_low = InverterMotorDrive.Buck.GateDriver() {^driver_low}
-  filter = InverterMotorDrive.Buck.OutputFilter() {^filter}
-  load = InverterMotorDrive.Buck.LoadStep(I_step = I_step) {^load}
-  controller = InverterMotorDrive.Buck.BuckController() {^controller}
-  modulator = InverterMotorDrive.Buck.BuckModulator(f_sw = f_sw, t_dead = t_dead) {^modulator}
+  supply = InverterMotorDriveDemo.Components.DCSupply(V = V_in) {^supply}
+  high = InverterMotorDriveDemo.Buck.PowerMOSFET(v_start = V_in) {^high}
+  low = InverterMotorDriveDemo.Buck.PowerMOSFET() {^low}
+  driver_high = InverterMotorDriveDemo.Buck.GateDriver() {^driver_high}
+  driver_low = InverterMotorDriveDemo.Buck.GateDriver() {^driver_low}
+  filter = InverterMotorDriveDemo.Buck.OutputFilter() {^filter}
+  load = InverterMotorDriveDemo.Buck.LoadStep(I_step = I_step) {^load}
+  controller = InverterMotorDriveDemo.Buck.BuckController() {^controller}
+  modulator = InverterMotorDriveDemo.Buck.BuckModulator(f_sw = f_sw, t_dead = t_dead) {^modulator}
   "Supply voltage"
   parameter V_in::Voltage = 48
   "Switching frequency"
@@ -35,7 +35,7 @@ relations
   connect(modulator.low, driver_low.on) {^id19}
 metadata {
   "Dyad": {
-    "icons": {"default": "dyad://InverterMotorDrive/SynchronousBuck.svg"},
+    "icons": {"default": "dyad://InverterMotorDriveDemo/SynchronousBuck.svg"},
     "tests": {
       "case1": {
         "stop": 0.0012,

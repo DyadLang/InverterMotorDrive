@@ -15,7 +15,7 @@ if isfile(joinpath((@__DIR__) |> Base.dirname |> Base.dirname, "dyad", "Componen
 end
 
 
-@testset "`InverterMotorDrive.Components`" begin
+@testset "`InverterMotorDriveDemo.Components`" begin
 include("AveragedBridge_test.jl")
 include("DCSupply_test.jl")
 include("FieldOrientedController_test.jl")

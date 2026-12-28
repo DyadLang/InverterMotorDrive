@@ -113,7 +113,7 @@ relations
   P_gate = R_g * g.i ^ 2
 metadata {
   "Dyad": {
-    "icons": {"default": "dyad://InverterMotorDrive/PowerMOSFET.svg"},
+    "icons": {"default": "dyad://InverterMotorDriveDemo/PowerMOSFET.svg"},
     "labels": [{"label": "$(instance)", "x": 1010, "y": 130, "rot": 0}]
   },
   "_links": {

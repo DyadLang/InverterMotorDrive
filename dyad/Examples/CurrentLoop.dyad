@@ -8,7 +8,7 @@ sampling. It works in the d/q frame, where a turning motor has a steady operatin
 The q-axis current settles at 65.0 A, as in `MotorDrive`.
 """
 example component CurrentLoop
-  extends InverterMotorDrive.Interfaces.PartialDriveData()
+  extends InverterMotorDriveDemo.Interfaces.PartialDriveData()
   voltage = BlockComponents.Sources.Constant(k = V_dc) {^voltage}
   request = BlockComponents.Sources.Step(height = torque, start_time = t_step) {^request}
   reference = ElectricDriveDemoComponents.Components.CurrentReference(i_max = i_max, p = p, Rs = Rs, Ld = Ld, Lq = Lq, psi_m = psi_m) {^reference}
@@ -44,7 +44,7 @@ relations
   connect(motor.housing, fixed.spline, bench.support) {^id27}
 metadata {
   "Dyad": {
-    "icons": {"default": "dyad://InverterMotorDrive/CurrentLoop.svg"},
+    "icons": {"default": "dyad://InverterMotorDriveDemo/CurrentLoop.svg"},
     "tests": {
       "case1": {
         "stop": 0.025,

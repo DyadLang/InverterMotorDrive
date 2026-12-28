@@ -1,5 +1,5 @@
 {
- "component": "InverterMotorDrive.Examples.SwitchingMotorDrive",
+ "component": "InverterMotorDriveDemo.Examples.SwitchingMotorDrive",
  "id": "sic_13_2k",
  "inputs": {
   "f_sw": 13200.0

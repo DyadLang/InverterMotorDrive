@@ -64,7 +64,7 @@ relations
   housing.tau = -tau_em
 metadata {
   "Dyad": {
-    "icons": {"default": "dyad://InverterMotorDrive/ThreePhasePMSM.svg"},
+    "icons": {"default": "dyad://InverterMotorDriveDemo/ThreePhasePMSM.svg"},
     "labels": [{"label": "$(instance)", "x": 500, "y": -120, "rot": 0}]
   },
   "_links": {

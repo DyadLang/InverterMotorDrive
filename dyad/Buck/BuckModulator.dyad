@@ -21,7 +21,7 @@ relations
   high = ifelse(duty - t_dead * f_sw > carrier, 1.0, 0.0)
   low = ifelse(duty + t_dead * f_sw < carrier, 1.0, 0.0)
 metadata {
-  "Dyad": {"icons": {"default": "dyad://InverterMotorDrive/BuckModulator.svg"}},
+  "Dyad": {"icons": {"default": "dyad://InverterMotorDriveDemo/BuckModulator.svg"}},
   "_links": {
     "duty": {
       "Dyad": {
