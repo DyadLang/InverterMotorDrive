@@ -1,6 +1,6 @@
 # InverterMotorDrive
 
-<!-- story:start sources=8dfa272ae293 body=f41b3eda33fd - generated from deck/deck.json; edit that and build the deck again -->
+<!-- story:start sources=bd3497745d6b body=f41b3eda33fd - generated from deck/deck.json; edit that and build the deck again -->
 **Device and Switching Frequency Analysis of an Inverter Motor Drive.** System simulation of torque ripple, inverter loss and control margin at 10 kW.
 
 ## Problem
@@ -155,7 +155,7 @@ The ripple limit was chosen after the first run at 10 kHz.
 | `ThreePhasePMSM` | Motor with three phase terminals and an encoder |
 | `CurrentLoop` | Continuous current loop for the phase margin |
 
-The d/q current controller and the current reference come from `ElectricDriveComponents`.
+The d/q current controller and the current reference come from `ElectricDriveDemoComponents`.
 
 ## Buck converter at device level
 
@@ -291,9 +291,9 @@ here.
 
 ## Run it
 
-The package needs the `ElectricDriveComponents` library in a folder next to this one, at
-`../ElectricDriveComponents`. Get it from
-https://github.com/DyadLang/ElectricDriveComponents. `f_sw` is in Hz.
+The package needs the `ElectricDriveDemoComponents` library in a folder next to this one, at
+`../ElectricDriveDemoComponents`. Get it from
+https://github.com/DyadLang/ElectricDriveDemoComponents. `f_sw` is in Hz.
 
 ```julia
 using InverterMotorDrive.Examples

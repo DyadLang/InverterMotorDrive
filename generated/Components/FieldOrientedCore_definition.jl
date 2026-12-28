@@ -14,7 +14,7 @@ the inverse transforms and space-vector modulation into three duty cycles. The v
 one tick is applied at the next.
 
 The transforms are the same as `Clarke`, `Park`, `InversePark` and `InverseClarke` in
-ElectricDriveComponents. They are written out here because those blocks have continuous ports, and
+ElectricDriveDemoComponents. They are written out here because those blocks have continuous ports, and
 every equation in this component runs on the clock.
 
 ## Parameters:
@@ -180,9 +180,9 @@ every equation in this component runs on the clock.
   __constants = Any[]
 
   ### Components
-  # Subcomponent current of type ElectricDriveComponents.Components.DiscreteDQCurrentController
+  # Subcomponent current of type ElectricDriveDemoComponents.Components.DiscreteDQCurrentController
   __sub_current_overrides = __pop_subcomponent_overrides!(__overrides, "current")
-  push!(__systems, @named current = ElectricDriveComponents.Components.DiscreteDQCurrentController(; Ts=Ts, w_bw=w_bw, p=p, Rs=Rs, Ld=Ld, Lq=Lq, psi_m=psi_m, __overrides = __sub_current_overrides))
+  push!(__systems, @named current = ElectricDriveDemoComponents.Components.DiscreteDQCurrentController(; Ts=Ts, w_bw=w_bw, p=p, Rs=Rs, Ld=Ld, Lq=Lq, psi_m=psi_m, __overrides = __sub_current_overrides))
 
   ### Check there are no unmatched overrides
   isempty(__overrides) || throw(ArgumentError("overrides: [$(join(keys(__overrides), ", "))] don't match names found in model. These names may exist in the model but could have been conditionally excluded. Override keys are dotted paths as written in Dyad source (e.g. inner.rate)."))

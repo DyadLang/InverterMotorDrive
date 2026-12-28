@@ -28,9 +28,9 @@ let api = isdefined(DyadControlSystems, :__dyad_constructor_api) ? DyadControlSy
   api == 2 || error("DyadControlSystems was generated with Dyad constructor API version $api, but InverterMotorDrive requires version 2 (the `__overrides` dict override channel). Regenerate DyadControlSystems with the same Dyad compiler that generated InverterMotorDrive.")
 end
 import DyadInterface
-import ElectricDriveComponents
-let api = isdefined(ElectricDriveComponents, :__dyad_constructor_api) ? ElectricDriveComponents.__dyad_constructor_api : 1
-  api == 2 || error("ElectricDriveComponents was generated with Dyad constructor API version $api, but InverterMotorDrive requires version 2 (the `__overrides` dict override channel). Regenerate ElectricDriveComponents with the same Dyad compiler that generated InverterMotorDrive.")
+import ElectricDriveDemoComponents
+let api = isdefined(ElectricDriveDemoComponents, :__dyad_constructor_api) ? ElectricDriveDemoComponents.__dyad_constructor_api : 1
+  api == 2 || error("ElectricDriveDemoComponents was generated with Dyad constructor API version $api, but InverterMotorDrive requires version 2 (the `__overrides` dict override channel). Regenerate ElectricDriveDemoComponents with the same Dyad compiler that generated InverterMotorDrive.")
 end
 import ElectricalComponents
 let api = isdefined(ElectricalComponents, :__dyad_constructor_api) ? ElectricalComponents.__dyad_constructor_api : 1

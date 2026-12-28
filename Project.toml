@@ -7,7 +7,7 @@ version = "0.1.0"
 BlockComponents = "1ef5d832-be8e-447f-9f2c-8b5d17d15fd3"
 DiscreteComponents = "b5590941-51af-4a5a-9bca-5ae7cd448b75"
 DyadControlSystems = "6f9e59d0-2838-4fee-9bce-c163a6c9592b"
-ElectricDriveComponents = "3071888e-c6a6-45c2-81ff-dc74cfdbdf95"
+ElectricDriveDemoComponents = "17462ed6-dd56-4b9b-9702-f0a31c106538"
 ElectricalComponents = "3fc4c519-469d-4ff5-98c9-d4d06b1514a2"
 RotationalComponents = "824fa3ed-d7dc-4365-8bdf-ac77a1ac2011"
 Markdown = "d6f4376e-aef5-505a-96c1-9c027394607a"
@@ -20,7 +20,7 @@ RuntimeGeneratedFunctions = "7e49a35a-f44a-4d26-94aa-eba1b4ca6b47"
 TOML = "fa267f1f-6049-4f14-aa54-33bafae1ed76"
 
 [sources]
-ElectricDriveComponents = {path = "../ElectricDriveComponents"}
+ElectricDriveDemoComponents = {path = "../ElectricDriveDemoComponents"}
 
 [compat]
 BlockComponents = "5.1.0"

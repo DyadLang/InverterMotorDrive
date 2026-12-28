@@ -134,31 +134,31 @@ The q-axis current settles at 65.0 A, as in `MotorDrive`.
   # Subcomponent request of type BlockComponents.Sources.Step
   __sub_request_overrides = __pop_subcomponent_overrides!(__overrides, "request")
   push!(__systems, @named request = BlockComponents.Sources.Step(; height=torque, start_time=t_step, __overrides = __sub_request_overrides))
-  # Subcomponent reference of type ElectricDriveComponents.Components.CurrentReference
+  # Subcomponent reference of type ElectricDriveDemoComponents.Components.CurrentReference
   __sub_reference_overrides = __pop_subcomponent_overrides!(__overrides, "reference")
-  push!(__systems, @named reference = ElectricDriveComponents.Components.CurrentReference(; i_max=i_max, p=p, Rs=Rs, Ld=Ld, Lq=Lq, psi_m=psi_m, __overrides = __sub_reference_overrides))
-  # Subcomponent controller of type ElectricDriveComponents.Components.DQCurrentController
+  push!(__systems, @named reference = ElectricDriveDemoComponents.Components.CurrentReference(; i_max=i_max, p=p, Rs=Rs, Ld=Ld, Lq=Lq, psi_m=psi_m, __overrides = __sub_reference_overrides))
+  # Subcomponent controller of type ElectricDriveDemoComponents.Components.DQCurrentController
   __sub_controller_overrides = __pop_subcomponent_overrides!(__overrides, "controller")
-  push!(__systems, @named controller = ElectricDriveComponents.Components.DQCurrentController(; w_bw=w_bw, p=p, Rs=Rs, Ld=Ld, Lq=Lq, psi_m=psi_m, __overrides = __sub_controller_overrides))
+  push!(__systems, @named controller = ElectricDriveDemoComponents.Components.DQCurrentController(; w_bw=w_bw, p=p, Rs=Rs, Ld=Ld, Lq=Lq, psi_m=psi_m, __overrides = __sub_controller_overrides))
   # Subcomponent delay_d of type BlockComponents.Nonlinear.PadeDelay
   __sub_delay_d_overrides = __pop_subcomponent_overrides!(__overrides, "delay_d")
   push!(__systems, @named delay_d = BlockComponents.Nonlinear.PadeDelay(; n=2, delayTime=1.5 / f_sw, __overrides = __sub_delay_d_overrides))
   # Subcomponent delay_q of type BlockComponents.Nonlinear.PadeDelay
   __sub_delay_q_overrides = __pop_subcomponent_overrides!(__overrides, "delay_q")
   push!(__systems, @named delay_q = BlockComponents.Nonlinear.PadeDelay(; n=2, delayTime=1.5 / f_sw, __overrides = __sub_delay_q_overrides))
-  # Subcomponent inverter of type ElectricDriveComponents.Components.DQVoltageSource
+  # Subcomponent inverter of type ElectricDriveDemoComponents.Components.DQVoltageSource
   __sub_inverter_overrides = __pop_subcomponent_overrides!(__overrides, "inverter")
-  push!(__systems, @named inverter = ElectricDriveComponents.Components.DQVoltageSource(; __overrides = __sub_inverter_overrides))
-  # Subcomponent current_sensor of type ElectricDriveComponents.Components.DQCurrentSensor
+  push!(__systems, @named inverter = ElectricDriveDemoComponents.Components.DQVoltageSource(; __overrides = __sub_inverter_overrides))
+  # Subcomponent current_sensor of type ElectricDriveDemoComponents.Components.DQCurrentSensor
   __sub_current_sensor_overrides = __pop_subcomponent_overrides!(__overrides, "current_sensor")
-  push!(__systems, @named current_sensor = ElectricDriveComponents.Components.DQCurrentSensor(; __overrides = __sub_current_sensor_overrides))
-  # Subcomponent motor of type ElectricDriveComponents.Components.PMSM
+  push!(__systems, @named current_sensor = ElectricDriveDemoComponents.Components.DQCurrentSensor(; __overrides = __sub_current_sensor_overrides))
+  # Subcomponent motor of type ElectricDriveDemoComponents.Components.PMSM
   __sub_motor_overrides = __pop_subcomponent_overrides!(__overrides, "motor")
   __sub_motor_dict = Dict{String, Any}()
   __sub_motor_dict["i_d.initial"] = ModelingToolkit.default_to_parentscope(0)
   __sub_motor_dict["i_q.initial"] = ModelingToolkit.default_to_parentscope(0)
   merge!(__sub_motor_dict, __sub_motor_overrides)
-  push!(__systems, @named motor = ElectricDriveComponents.Components.PMSM(; J=0.01, p=p, Rs=Rs + R_on, Ld=Ld, Lq=Lq, psi_m=psi_m, __overrides = __sub_motor_dict))
+  push!(__systems, @named motor = ElectricDriveDemoComponents.Components.PMSM(; J=0.01, p=p, Rs=Rs + R_on, Ld=Ld, Lq=Lq, psi_m=psi_m, __overrides = __sub_motor_dict))
   # Subcomponent speed_sensor of type RotationalComponents.Sensors.VelocitySensor
   __sub_speed_sensor_overrides = __pop_subcomponent_overrides!(__overrides, "speed_sensor")
   push!(__systems, @named speed_sensor = RotationalComponents.Sensors.VelocitySensor(; __overrides = __sub_speed_sensor_overrides))

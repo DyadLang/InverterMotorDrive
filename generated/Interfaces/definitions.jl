@@ -19,7 +19,7 @@ import BlockComponents
 import DiscreteComponents
 import DyadControlSystems
 import DyadInterface
-import ElectricDriveComponents
+import ElectricDriveDemoComponents
 import ElectricalComponents
 import RotationalComponents
 @doc Markdown.doc"""

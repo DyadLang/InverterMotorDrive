@@ -21,7 +21,7 @@
   "demo": "",
   "commit": "",
   "changes": [],
-  "why_not": "No DyadDemos example has a three-phase inverter or a synchronous motor. LinearActuatorSystem has a brushed DC motor with an averaged bridge. This demo becomes the public example (DyadDemos issue 61, first milestone) and reuses the d/q current controller and current reference of ElectricDriveComponents."
+  "why_not": "No DyadDemos example has a three-phase inverter or a synchronous motor. LinearActuatorSystem has a brushed DC motor with an averaged bridge. This demo becomes the public example (DyadDemos issue 61, first milestone) and reuses the d/q current controller and current reference of ElectricDriveDemoComponents."
  },
  "differences": [
   {

@@ -6,7 +6,7 @@ the inverse transforms and space-vector modulation into three duty cycles. The v
 one tick is applied at the next.
 
 The transforms are the same as `Clarke`, `Park`, `InversePark` and `InverseClarke` in
-ElectricDriveComponents. They are written out here because those blocks have continuous ports, and
+ElectricDriveDemoComponents. They are written out here because those blocks have continuous ports, and
 every equation in this component runs on the clock.
 """
 component FieldOrientedCore@[input clk extends Discrete]
@@ -32,7 +32,7 @@ component FieldOrientedCore@[input clk extends Discrete]
   duty_b = RealOutput@[clk]() {^duty_b}
   "Duty cycle of phase c"
   duty_c = RealOutput@[clk]() {^duty_c}
-  current = ElectricDriveComponents.Components.DiscreteDQCurrentController(final Ts = Ts, w_bw = w_bw, p = p, Rs = Rs, Ld = Ld, Lq = Lq, psi_m = psi_m) {^current}
+  current = ElectricDriveDemoComponents.Components.DiscreteDQCurrentController(final Ts = Ts, w_bw = w_bw, p = p, Rs = Rs, Ld = Ld, Lq = Lq, psi_m = psi_m) {^current}
   "Sample period, equal to the switching period"
   structural parameter Ts::Real = 1e-4
   "Current-loop bandwidth"

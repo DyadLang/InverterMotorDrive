@@ -87,7 +87,7 @@ for a in json.loads((DEMO / "demo.json").read_text())["acceptance"]:
     met = OPS[a["op"]](v, a["value"])
     ok &= met
     print("met    " if met else "NOT MET", a["run"], a["metric"], round(v, 4), a["op"], a["value"])
-library = HERE.parent.parent / "ElectricDriveComponents"
+library = HERE.parent.parent / "ElectricDriveDemoComponents"
 git = lambda *a: subprocess.run(["git", "-C", str(library), *a], capture_output=True, text=True, check=True).stdout.strip()
 kernel = re.search(r'kernel = "(.*?)"', (HERE.parent / "Project.toml").read_text())[1]
 record = {"dyad_version": kernel, "platform": platform.system(), "date": datetime.date.today().isoformat(),

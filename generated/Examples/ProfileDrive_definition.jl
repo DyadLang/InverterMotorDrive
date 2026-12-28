@@ -142,9 +142,9 @@ does: at low speed the solver can otherwise step over a whole pulse.
   # Subcomponent request of type InverterMotorDrive.Surrogate.TorqueLevels
   __sub_request_overrides = __pop_subcomponent_overrides!(__overrides, "request")
   push!(__systems, @named request = InverterMotorDrive.Surrogate.TorqueLevels(; levels=levels, __overrides = __sub_request_overrides))
-  # Subcomponent reference of type ElectricDriveComponents.Components.CurrentReference
+  # Subcomponent reference of type ElectricDriveDemoComponents.Components.CurrentReference
   __sub_reference_overrides = __pop_subcomponent_overrides!(__overrides, "reference")
-  push!(__systems, @named reference = ElectricDriveComponents.Components.CurrentReference(; i_max=i_max, p=p, Rs=Rs, Ld=Ld, Lq=Lq, psi_m=psi_m, __overrides = __sub_reference_overrides))
+  push!(__systems, @named reference = ElectricDriveDemoComponents.Components.CurrentReference(; i_max=i_max, p=p, Rs=Rs, Ld=Ld, Lq=Lq, psi_m=psi_m, __overrides = __sub_reference_overrides))
   # Subcomponent controller of type InverterMotorDrive.Components.FieldOrientedController
   __sub_controller_overrides = __pop_subcomponent_overrides!(__overrides, "controller")
   push!(__systems, @named controller = InverterMotorDrive.Components.FieldOrientedController(; Ts=1 / f_sw, w_bw=w_bw, p=p, Rs=Rs, Ld=Ld, Lq=Lq, psi_m=psi_m, __overrides = __sub_controller_overrides))

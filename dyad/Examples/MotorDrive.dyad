@@ -12,7 +12,7 @@ example component MotorDrive
   extends InverterMotorDrive.Interfaces.PartialDriveData()
   supply = InverterMotorDrive.Components.DCSupply(V = V_dc) {^supply}
   request::BlockComponents.Interfaces.SO = BlockComponents.Sources.Step(height = torque, start_time = t_step) {^request}
-  reference = ElectricDriveComponents.Components.CurrentReference(i_max = i_max, p = p, Rs = Rs, Ld = Ld, Lq = Lq, psi_m = psi_m) {^reference}
+  reference = ElectricDriveDemoComponents.Components.CurrentReference(i_max = i_max, p = p, Rs = Rs, Ld = Ld, Lq = Lq, psi_m = psi_m) {^reference}
   controller = InverterMotorDrive.Components.FieldOrientedController(final Ts = 1 / f_sw, w_bw = w_bw, p = p, Rs = Rs, Ld = Ld, Lq = Lq, psi_m = psi_m) {^controller}
   bridge::InverterMotorDrive.Interfaces.PartialThreePhaseBridge = InverterMotorDrive.Components.AveragedBridge(f_sw = f_sw) {^bridge}
   current_sensor = InverterMotorDrive.Components.PhaseCurrentSensor() {^current_sensor}

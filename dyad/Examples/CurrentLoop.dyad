@@ -11,14 +11,14 @@ example component CurrentLoop
   extends InverterMotorDrive.Interfaces.PartialDriveData()
   voltage = BlockComponents.Sources.Constant(k = V_dc) {^voltage}
   request = BlockComponents.Sources.Step(height = torque, start_time = t_step) {^request}
-  reference = ElectricDriveComponents.Components.CurrentReference(i_max = i_max, p = p, Rs = Rs, Ld = Ld, Lq = Lq, psi_m = psi_m) {^reference}
-  controller = ElectricDriveComponents.Components.DQCurrentController(w_bw = w_bw, p = p, Rs = Rs, Ld = Ld, Lq = Lq, psi_m = psi_m) {^controller}
+  reference = ElectricDriveDemoComponents.Components.CurrentReference(i_max = i_max, p = p, Rs = Rs, Ld = Ld, Lq = Lq, psi_m = psi_m) {^reference}
+  controller = ElectricDriveDemoComponents.Components.DQCurrentController(w_bw = w_bw, p = p, Rs = Rs, Ld = Ld, Lq = Lq, psi_m = psi_m) {^controller}
   delay_d = BlockComponents.Nonlinear.PadeDelay(n = 2, delayTime = 1.5 / f_sw) {^delay_d}
   delay_q = BlockComponents.Nonlinear.PadeDelay(n = 2, delayTime = 1.5 / f_sw) {^delay_q}
-  inverter = ElectricDriveComponents.Components.DQVoltageSource() {^inverter}
-  current_sensor = ElectricDriveComponents.Components.DQCurrentSensor() {^current_sensor}
+  inverter = ElectricDriveDemoComponents.Components.DQVoltageSource() {^inverter}
+  current_sensor = ElectricDriveDemoComponents.Components.DQCurrentSensor() {^current_sensor}
   "Motor. Its resistance includes the inverter switch. The bench holds the speed, so `J` has no effect"
-  motor = ElectricDriveComponents.Components.PMSM(J = 0.01, i_d(initial = 0), i_q(initial = 0), p = p, Rs = Rs + R_on, Ld = Ld, Lq = Lq, psi_m = psi_m) {^motor}
+  motor = ElectricDriveDemoComponents.Components.PMSM(J = 0.01, i_d(initial = 0), i_q(initial = 0), p = p, Rs = Rs + R_on, Ld = Ld, Lq = Lq, psi_m = psi_m) {^motor}
   speed_sensor = RotationalComponents.Sensors.VelocitySensor() {^speed_sensor}
   bench = RotationalComponents.Sources.ConstantVelocity(w_fixed = w_bench, phi(initial = 0)) {^bench}
   fixed = RotationalComponents.Components.Fixed() {^fixed}
