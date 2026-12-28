@@ -1,0 +1,145 @@
+"""
+Filters the switched voltage with an inductor and a capacitor, and measures the output.
+
+The inductor and the capacitor each have a series resistance.
+"""
+component OutputFilter
+  "Switch node"
+  sw = Pin() {^sw}
+  "Output"
+  out = Pin() {^out}
+  "Return"
+  gnd = Pin() {^gnd}
+  "Output voltage"
+  v_out = RealOutput() {^v_out}
+  inductor = ElectricalComponents.Analog.Basic.Inductor(L = L) {^inductor}
+  winding = ElectricalComponents.Analog.Basic.Resistor(R = R_L) {^winding}
+  capacitor = ElectricalComponents.Analog.Basic.Capacitor(C = C) {^capacitor}
+  esr = ElectricalComponents.Analog.Basic.Resistor(R = R_C) {^esr}
+  sensor = ElectricalComponents.Analog.Sensors.VoltageSensor() {^sensor}
+  "Inductance"
+  parameter L::Inductance = 10e-6
+  "Resistance of the inductor"
+  parameter R_L::Resistance = 5e-3
+  "Output capacitance"
+  parameter C::Capacitance = 100e-6
+  "Series resistance of the output capacitor"
+  parameter R_C::Resistance = 5e-3
+relations
+  initial inductor.i = 0
+  initial capacitor.v = 0
+  connect(sw, inductor.p) {^id10}
+  connect(inductor.n, winding.p) {^id11}
+  connect(winding.n, out, capacitor.p, sensor.p) {^id12}
+  connect(capacitor.n, esr.p) {^id13}
+  connect(gnd, esr.n, sensor.n) {^id14}
+  connect(sensor.v, v_out) {^id15}
+metadata {
+  "Dyad": {
+    "icons": {"default": "dyad://InverterMotorDrive/OutputFilter.svg"},
+    "labels": [{"label": "$(instance)", "x": 500, "y": -120, "rot": 0}]
+  },
+  "_links": {
+    "sw": {
+      "Dyad": {
+        "placement": {
+          "icon": {"iconName": "pos", "x1": -50, "y1": 450, "x2": 50, "y2": 550, "rot": 0},
+          "diagram": {"iconName": "pos", "x1": 30, "y1": 180, "x2": 70, "y2": 220, "rot": 0}
+        }
+      }
+    },
+    "out": {
+      "Dyad": {
+        "placement": {
+          "icon": {"iconName": "pos", "x1": 950, "y1": 450, "x2": 1050, "y2": 550, "rot": 0},
+          "diagram": {"iconName": "pos", "x1": 930, "y1": 180, "x2": 970, "y2": 220, "rot": 0}
+        }
+      }
+    },
+    "gnd": {
+      "Dyad": {
+        "placement": {
+          "icon": {"iconName": "neg", "x1": 250, "y1": 950, "x2": 350, "y2": 1050, "rot": 0},
+          "diagram": {"iconName": "neg", "x1": 30, "y1": 780, "x2": 70, "y2": 820, "rot": 0}
+        }
+      }
+    },
+    "v_out": {
+      "Dyad": {
+        "placement": {
+          "icon": {"iconName": "output", "x1": 750, "y1": 1000, "x2": 850, "y2": 1100, "rot": 90},
+          "diagram": {"iconName": "output", "x1": 930, "y1": 880, "x2": 970, "y2": 920, "rot": 0}
+        }
+      }
+    },
+    "inductor": {
+      "Dyad": {
+        "placement": {
+          "diagram": {"iconName": "default", "x1": 140, "y1": 140, "x2": 260, "y2": 260, "rot": 0}
+        }
+      }
+    },
+    "winding": {
+      "Dyad": {
+        "placement": {
+          "diagram": {"iconName": "default", "x1": 340, "y1": 140, "x2": 460, "y2": 260, "rot": 0}
+        }
+      }
+    },
+    "capacitor": {
+      "Dyad": {
+        "placement": {
+          "diagram": {"iconName": "default", "x1": 500, "y1": 300, "x2": 620, "y2": 420, "rot": 90}
+        }
+      }
+    },
+    "esr": {
+      "Dyad": {
+        "placement": {
+          "diagram": {"iconName": "default", "x1": 500, "y1": 540, "x2": 620, "y2": 660, "rot": 90}
+        }
+      }
+    },
+    "sensor": {
+      "Dyad": {
+        "placement": {
+          "diagram": {"iconName": "default", "x1": 700, "y1": 440, "x2": 820, "y2": 560, "rot": 90}
+        }
+      }
+    },
+    "id10": {"Dyad": {"edges": [{"S": 1, "M": [], "E": 2}], "renderStyle": "standard"}},
+    "id11": {"Dyad": {"edges": [{"S": 1, "M": [], "E": 2}], "renderStyle": "standard"}},
+    "id12": {
+      "Dyad": {
+        "edges": [
+          {"S": 1, "M": [], "E": -1},
+          {"S": -1, "M": [], "E": -2},
+          {"S": -2, "M": [], "E": 2},
+          {"S": -1, "M": [], "E": 3},
+          {"S": -2, "M": [], "E": 4}
+        ],
+        "junctions": [{"x": 560, "y": 200}, {"x": 760, "y": 200}],
+        "renderStyle": "standard"
+      }
+    },
+    "id13": {"Dyad": {"edges": [{"S": 1, "M": [], "E": 2}], "renderStyle": "standard"}},
+    "id14": {
+      "Dyad": {
+        "edges": [
+          {"S": 1, "M": [], "E": -1},
+          {"S": -1, "M": [], "E": 2},
+          {"S": -1, "M": [{"x": 760, "y": 800}], "E": 3}
+        ],
+        "junctions": [{"x": 560, "y": 800}],
+        "renderStyle": "standard"
+      }
+    },
+    "id15": {
+      "Dyad": {
+        "edges": [{"S": 1, "M": [{"x": 650, "y": 500}, {"x": 650, "y": 900}], "E": 2}],
+        "renderStyle": "standard"
+      }
+    }
+  }
+}
+end

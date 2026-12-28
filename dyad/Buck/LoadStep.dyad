@@ -1,0 +1,40 @@
+"Draws the current of a fixed resistance, and adds a set current at `t_step`."
+component LoadStep
+  "Positive terminal"
+  p = Pin() {^p}
+  "Return"
+  n = Pin() {^n}
+  "Resistance before the step"
+  parameter R::Resistance = 2.4
+  "Current that the step adds"
+  parameter I_step::Current = 5
+  "Time of the step"
+  parameter t_step::Time = 1.5e-3
+relations
+  p.i = (p.v - n.v) / R + ifelse(time > t_step, I_step, 0.0)
+  p.i + n.i = 0
+metadata {
+  "Dyad": {
+    "icons": {"default": "dyad://InverterMotorDrive/LoadStep.svg"},
+    "labels": [{"label": "$(instance)", "x": -420, "y": 500, "rot": 0}]
+  },
+  "_links": {
+    "p": {
+      "Dyad": {
+        "placement": {
+          "icon": {"iconName": "pos", "x1": 450, "y1": -50, "x2": 550, "y2": 50, "rot": 0},
+          "diagram": {"iconName": "pos", "x1": 450, "y1": -50, "x2": 550, "y2": 50, "rot": 0}
+        }
+      }
+    },
+    "n": {
+      "Dyad": {
+        "placement": {
+          "icon": {"iconName": "neg", "x1": 450, "y1": 950, "x2": 550, "y2": 1050, "rot": 0},
+          "diagram": {"iconName": "neg", "x1": 450, "y1": 950, "x2": 550, "y2": 1050, "rot": 0}
+        }
+      }
+    }
+  }
+}
+end

@@ -5,6 +5,6 @@
  "terms": {},
  "live": {
   "form": "agent",
-  "action": "In InverterMotorDrive, run BuckTransient with t_dead = 0 and with t_dead = 10e-9. For each run, report the mean loss from 1.9 ms to 2 ms and the peak current of the upper MOSFET at turn-on."
+  "action": "In InverterMotorDrive, run SynchronousBuckTransient with t_dead = 0 and with t_dead = 10e-9. For each run, report the mean loss from 1.9 ms to 2 ms and the peak current of the upper MOSFET at turn-on."
  }
 }

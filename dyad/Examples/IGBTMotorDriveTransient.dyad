@@ -1,0 +1,12 @@
+"""
+Runs the torque step with silicon IGBTs that switch.
+
+The step limit of 0.5 µs keeps the solver from stepping over a pulse.
+"""
+analysis IGBTMotorDriveTransient
+  extends TransientAnalysis(stop = 0.025, dtmax = 5e-7)
+  "Switching frequency in Hz"
+  structural parameter f_sw::Real = 10e3
+  model = IGBTMotorDrive(f_sw = f_sw)
+relations
+end

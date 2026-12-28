@@ -1,0 +1,13 @@
+"""
+Runs the torque step with silicon carbide MOSFETs that switch.
+
+The step limit of 0.5 µs is the dead time. Without it, the solver can step over a whole pulse at
+low speed, and a tighter tolerance does not prevent that.
+"""
+analysis SwitchingMotorDriveTransient
+  extends TransientAnalysis(stop = 0.025, dtmax = 5e-7)
+  "Switching frequency in Hz"
+  structural parameter f_sw::Real = 10e3
+  model = SwitchingMotorDrive(f_sw = f_sw)
+relations
+end

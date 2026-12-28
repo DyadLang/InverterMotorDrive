@@ -1,5 +1,5 @@
 {
- "component": "InverterMotorDrive.CurrentLoop",
+ "component": "InverterMotorDrive.Examples.CurrentLoop",
  "id": "loop_10k",
  "inputs": {
   "f_sw": 10000.0

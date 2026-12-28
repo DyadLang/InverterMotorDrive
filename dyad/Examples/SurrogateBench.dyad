@@ -1,0 +1,70 @@
+"""
+Demonstrates the surrogate with the torque profile and speed ramp of `ProfileDrive`.
+
+The torque ends at the last level, 32 N m in the default profile.
+"""
+example component SurrogateBench
+  request = InverterMotorDrive.Surrogate.TorqueLevels(levels = levels) {^request}
+  speed = BlockComponents.Sources.Ramp(height = w_end - w_start, offset = w_start, duration = 0.04, start_time = 0) {^speed}
+  drive = InverterMotorDrive.Surrogate.DriveSurrogate() {^drive}
+  "Torque levels"
+  parameter levels::Torque[8]
+  "Speed at the start"
+  parameter w_start::AngularVelocity
+  "Speed at the end"
+  parameter w_end::AngularVelocity
+relations
+  connect(request.y, drive.tau_ref) {^id4}
+  connect(speed.y, drive.w) {^id5}
+metadata {
+  "Dyad": {
+    "icons": {"default": "dyad://InverterMotorDrive/SurrogateBench.svg"},
+    "tests": {
+      "case1": {
+        "stop": 0.04,
+        "solver": "Auto",
+        "abstol": 1e-06,
+        "reltol": 1e-06,
+        "params": {"levels": [0, 20, -10, 35, 5, -30, 15, 32], "w_start": 50, "w_end": 300},
+        "atol": {"drive.tau": 0.05},
+        "expect": {"final": {"drive.tau": 31.98}}
+      }
+    }
+  },
+  "_links": {
+    "request": {
+      "Dyad": {
+        "placement": {
+          "diagram": {"iconName": "default", "x1": 150, "y1": 250, "x2": 300, "y2": 400, "rot": 0}
+        }
+      }
+    },
+    "speed": {
+      "Dyad": {
+        "placement": {
+          "diagram": {"iconName": "default", "x1": 150, "y1": 550, "x2": 300, "y2": 700, "rot": 0}
+        }
+      }
+    },
+    "drive": {
+      "Dyad": {
+        "placement": {
+          "diagram": {"iconName": "default", "x1": 500, "y1": 350, "x2": 750, "y2": 600, "rot": 0}
+        }
+      }
+    },
+    "id4": {
+      "Dyad": {
+        "edges": [{"S": 1, "M": [{"x": 400, "y": 325}, {"x": 400, "y": 425}], "E": 2}],
+        "renderStyle": "standard"
+      }
+    },
+    "id5": {
+      "Dyad": {
+        "edges": [{"S": 1, "M": [{"x": 400, "y": 625}, {"x": 400, "y": 525}], "E": 2}],
+        "renderStyle": "standard"
+      }
+    }
+  }
+}
+end

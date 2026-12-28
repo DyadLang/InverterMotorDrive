@@ -1,0 +1,17 @@
+"""
+Switches with a 650 V silicon carbide MOSFET, onsemi NTH4L025N065SC1.
+
+Typical datasheet values at 25 °C: 19 mΩ at 18 V gate voltage, 4.7 V body diode voltage at 45 A,
+and 177 µJ for one turn-on and one turn-off at 45 A and 400 V. The body diode conducts only in the
+dead time.
+"""
+component SiCBridge
+  extends SwitchingBridge(V_on = 0, R_on = 19e-3, reverse_channel = true, V_f = 4.7, R_f = 0, E_sw = 3.93e-6)
+relations
+metadata {
+  "Dyad": {
+    "icons": {"default": "dyad://InverterMotorDrive/SiCBridge.svg"},
+    "labels": [{"label": "$(instance)", "x": 500, "y": -120, "rot": 0}]
+  }
+}
+end

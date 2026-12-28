@@ -1,0 +1,52 @@
+"""
+Drives a gate from an ideal 10 V source through a resistor.
+
+It may float, like the driver of the upper switch.
+"""
+component GateDriver
+  "1 turns the MOSFET on, 0 turns it off"
+  on = RealInput() {^on}
+  "To the gate"
+  g = Pin() {^g}
+  "To the source"
+  s = Pin() {^s}
+  "Drive voltage"
+  parameter V_drive::Voltage = 10
+  "External gate resistor"
+  parameter R_gate::Resistance = 3
+  "Power from the drive supply"
+  variable P_supply::Power
+relations
+  P_supply = -V_drive * on * g.i
+  g.v - s.v = V_drive * on + R_gate * g.i
+  g.i + s.i = 0
+metadata {
+  "Dyad": {"icons": {"default": "dyad://InverterMotorDrive/GateDriver.svg"}},
+  "_links": {
+    "on": {
+      "Dyad": {
+        "placement": {
+          "icon": {"iconName": "input", "x1": -100, "y1": 450, "x2": 0, "y2": 550, "rot": 0},
+          "diagram": {"iconName": "input", "x1": -100, "y1": 450, "x2": 0, "y2": 550, "rot": 0}
+        }
+      }
+    },
+    "g": {
+      "Dyad": {
+        "placement": {
+          "icon": {"iconName": "pos", "x1": 950, "y1": 450, "x2": 1050, "y2": 550, "rot": 0},
+          "diagram": {"iconName": "pos", "x1": 950, "y1": 450, "x2": 1050, "y2": 550, "rot": 0}
+        }
+      }
+    },
+    "s": {
+      "Dyad": {
+        "placement": {
+          "icon": {"iconName": "neg", "x1": 950, "y1": 850, "x2": 1050, "y2": 950, "rot": 0},
+          "diagram": {"iconName": "neg", "x1": 950, "y1": 850, "x2": 1050, "y2": 950, "rot": 0}
+        }
+      }
+    }
+  }
+}
+end

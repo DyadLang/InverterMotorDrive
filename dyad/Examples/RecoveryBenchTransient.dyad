@@ -1,0 +1,6 @@
+"Runs the switch-off of the body diode."
+analysis RecoveryBenchTransient
+  extends TransientAnalysis(stop = 100e-9)
+  model = RecoveryBench()
+relations
+end

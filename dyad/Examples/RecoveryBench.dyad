@@ -1,0 +1,88 @@
+"""
+Demonstrates the switch-off of the body diode, at 1000 A/µs from 23 A.
+
+The supply has 50 V. The diode gives back 186 nC. The datasheet states 196 nC for this test.
+"""
+example component RecoveryBench
+  supply = InverterMotorDrive.Components.DCSupply(V = V) {^supply}
+  loop_inductor = ElectricalComponents.Analog.Basic.Inductor(L = V / slope) {^loop_inductor}
+  device = InverterMotorDrive.Buck.PowerMOSFET(tau = tau, v_start = -0.8, q_start = I_f * tau) {^device}
+  "Current slope"
+  parameter slope::Real(units = "A/s") = 1e9
+  "Forward current before the test"
+  parameter I_f::Current = 23
+  "Supply voltage. The datasheet doesn't state it"
+  parameter V::Voltage = 50
+  "Lifetime of the stored charge in the body diode"
+  parameter tau::Time = 11e-9
+relations
+  initial loop_inductor.i = -I_f
+  connect(supply.dc_p, loop_inductor.p) {^id4}
+  connect(loop_inductor.n, device.d) {^id5}
+  connect(device.g, device.s, supply.dc_n) {^id6}
+metadata {
+  "Dyad": {
+    "icons": {"default": "dyad://InverterMotorDrive/RecoveryBench.svg"},
+    "tests": {
+      "case1": {
+        "stop": 1e-07,
+        "solver": "Auto",
+        "abstol": 1e-06,
+        "reltol": 1e-06,
+        "atol": {"device.d.i": 0.1},
+        "expect": {"final": {"device.d.i": -10.406}}
+      }
+    }
+  },
+  "_links": {
+    "supply": {
+      "Dyad": {
+        "placement": {
+          "diagram": {"iconName": "default", "x1": 100, "y1": 300, "x2": 300, "y2": 500, "rot": 0}
+        }
+      }
+    },
+    "loop_inductor": {
+      "Dyad": {
+        "placement": {
+          "diagram": {"iconName": "default", "x1": 380, "y1": 160, "x2": 520, "y2": 300, "rot": 0}
+        }
+      }
+    },
+    "device": {
+      "Dyad": {
+        "placement": {
+          "diagram": {"iconName": "default", "x1": 620, "y1": 340, "x2": 780, "y2": 500, "rot": 0}
+        }
+      }
+    },
+    "id4": {
+      "Dyad": {
+        "edges": [{"S": 1, "M": [{"x": 330, "y": 340}, {"x": 330, "y": 230}], "E": 2}],
+        "renderStyle": "standard"
+      }
+    },
+    "id5": {
+      "Dyad": {
+        "edges": [{"S": 1, "M": [{"x": 700, "y": 230}], "E": 2}],
+        "renderStyle": "standard"
+      }
+    },
+    "id6": {
+      "Dyad": {
+        "edges": [
+          {
+            "S": 1,
+            "M": [{"x": 570, "y": 420}, {"x": 570, "y": 560}, {"x": 700, "y": 560}],
+            "E": -1
+          },
+          {"S": -1, "M": [], "E": 2},
+          {"S": -1, "M": [{"x": 330, "y": 560}, {"x": 330, "y": 460}], "E": 3}
+        ],
+        "junctions": [{"x": 700, "y": 560}],
+        "renderStyle": "standard"
+      }
+    }
+  }
+}
+end

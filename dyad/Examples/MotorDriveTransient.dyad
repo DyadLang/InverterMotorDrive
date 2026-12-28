@@ -1,0 +1,8 @@
+"Runs the torque step with the averaged bridge."
+analysis MotorDriveTransient
+  extends TransientAnalysis(stop = 0.025)
+  "Switching frequency in Hz"
+  structural parameter f_sw::Real = 10e3
+  model = MotorDrive(f_sw = f_sw)
+relations
+end

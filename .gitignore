@@ -23,3 +23,6 @@ talk-track.md
 
 # Internal calculation checks stay local
 /checks/
+
+# Editor settings
+/.vscode/

@@ -1,0 +1,68 @@
+"""
+Controls the output voltage with a type III compensator and a soft start.
+
+It has one integrator, two zeros and two poles. The zeros sit at the resonance of the output
+filter, and the crossover is about 20 kHz.
+"""
+component BuckController
+  "Measured output voltage"
+  v_out = RealInput() {^v_out}
+  "Duty cycle, 0 to `d_max`"
+  duty = RealOutput() {^duty}
+  "Output voltage setpoint"
+  parameter V_ref::Voltage = 12
+  "Time in which the setpoint rises from zero"
+  parameter t_soft::Time = 1e-3
+  "Integrator gain"
+  parameter w_i::Real(units = "1/(V.s)") = 2350
+  "Frequency of both zeros"
+  parameter w_z::AngularVelocity = 2 * pi * 5.03e3
+  "Frequency of both poles"
+  parameter w_p::AngularVelocity = 2 * pi * 150e3
+  "Largest duty cycle"
+  parameter d_max::Real = 0.9
+  "Voltage error"
+  variable e::Voltage
+  "State of the first lead stage"
+  variable x_1::Voltage
+  "Output of the first lead stage"
+  variable y_1::Voltage
+  "State of the second lead stage"
+  variable x_2::Voltage
+  "Output of the second lead stage"
+  variable y_2::Voltage
+  "Integrator"
+  variable x_3::Real
+relations
+  initial x_1 = 0
+  initial x_2 = 0
+  initial x_3 = 0
+  e = V_ref * min(time / t_soft, 1) - v_out
+  der(x_1) = w_p * (e - x_1)
+  y_1 = x_1 + w_p / w_z * (e - x_1)
+  der(x_2) = w_p * (y_1 - x_2)
+  y_2 = x_2 + w_p / w_z * (y_1 - x_2)
+  der(x_3) = w_i * y_2
+  duty = min(max(x_3, 0), d_max)
+metadata {
+  "Dyad": {"icons": {"default": "dyad://InverterMotorDrive/BuckController.svg"}},
+  "_links": {
+    "v_out": {
+      "Dyad": {
+        "placement": {
+          "icon": {"iconName": "input", "x1": 1000, "y1": 450, "x2": 1100, "y2": 550, "rot": 180},
+          "diagram": {"iconName": "input", "x1": 1000, "y1": 450, "x2": 1100, "y2": 550, "rot": 180}
+        }
+      }
+    },
+    "duty": {
+      "Dyad": {
+        "placement": {
+          "icon": {"iconName": "output", "x1": -100, "y1": 450, "x2": 0, "y2": 550, "rot": 180},
+          "diagram": {"iconName": "output", "x1": -100, "y1": 450, "x2": 0, "y2": 550, "rot": 180}
+        }
+      }
+    }
+  }
+}
+end

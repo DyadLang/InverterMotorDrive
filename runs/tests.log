@@ -1,32 +1,45 @@
-TEST_GROUP=Swap
+GROUP=Generated
+Test Summary:        | Total  Time
+`InverterMotorDrive` |     0  0.0s
+Test Summary:             | Total  Time
+`InverterMotorDrive.Buck` |     0  0.0s
+Test Summary:                   | Total  Time
+`InverterMotorDrive.Components` |     0  0.0s
+Test Summary:                 | Pass  Total     Time
+`InverterMotorDrive.Examples` |   21     21  5m34.8s
+Test Summary:                   | Total  Time
+`InverterMotorDrive.Interfaces` |     0  0.0s
+Test Summary:                  | Total  Time
+`InverterMotorDrive.Surrogate` |     0  0.0s
+GROUP=Swap
 Test Summary:                                  | Pass  Total     Time
-Swap the averaged bridge for the switching one |   12     12  1m21.9s
-TEST_GROUP=Devices
+Swap the averaged bridge for the switching one |   12     12  2m04.1s
+GROUP=Devices
 Test Summary:                                  | Pass  Total     Time
-Two real devices at four switching frequencies |   48     48  2m50.2s
+Two real devices at four switching frequencies |   48     48  4m02.1s
 Test Summary:                                              | Pass  Total   Time
-Conduction voltage of each device at the simulated current |    4      4  28.4s
-TEST_GROUP=Settings
+Conduction voltage of each device at the simulated current |    4      4  39.4s
+GROUP=Settings
 Test Summary:                                    | Pass  Total     Time
-The ripple doesn't depend on the solver settings |   12     12  2m26.2s
+The ripple doesn't depend on the solver settings |   12     12  3m09.7s
 Test Summary:                               | Pass  Total   Time
-The solver steps over no pulse at low speed |    1      1  36.3s
-TEST_GROUP=Loop
+The solver steps over no pulse at low speed |    1      1  52.6s
+GROUP=Loop
 Test Summary:                      | Pass  Total   Time
-Phase margin of both current loops |    8      8  30.8s
+Phase margin of both current loops |    8      8  42.1s
 Test Summary:                                                        | Pass  Total     Time
-The sampled controller and the margin model agree on the torque step |    6      6  1m13.8s
-TEST_GROUP=Buck
+The sampled controller and the margin model agree on the torque step |    6      6  1m43.8s
+GROUP=Buck
 Test Summary:                    | Pass  Total   Time
-The MOSFET against its datasheet |    5      5  14.0s
+The MOSFET against its datasheet |    5      5  16.6s
 Test Summary:                                                      | Pass  Total     Time
-Buck converter from a cold start, with the default solver settings |   13     13  3m22.9s
-TEST_GROUP=Surrogate
-Test Summary:                                     | Pass  Total     Time
-The surrogate on profiles that the fit never used |    8      8  2m16.4s
-TEST_GROUP=DeadTime
+Buck converter from a cold start, with the default solver settings |   13     13  4m50.9s
+GROUP=DeadTime
 Test Summary:                                | Pass  Total     Time
-Loss of the buck converter at six dead times |    5      5  2m12.5s
-TEST_GROUP=NewProfile
+Loss of the buck converter at six dead times |    6      6  3m47.6s
+GROUP=Surrogate
+Test Summary:                                     | Pass  Total     Time
+The surrogate on profiles that the fit never used |    8      8  3m53.6s
+GROUP=NewProfile
 Test Summary:                                                     | Pass  Total     Time
-Both models on a profile that is in neither the fit nor the check |    3      3  1m21.2s
+Both models on a profile that is in neither the fit nor the check |    3      3  1m54.8s

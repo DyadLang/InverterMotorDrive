@@ -1,5 +1,5 @@
 {
- "component": "InverterMotorDrive.ProfileDrive",
+ "component": "InverterMotorDrive.Examples.ProfileDrive",
  "id": "profile_switching",
  "inputs": {},
  "metrics": {
@@ -9,7 +9,7 @@
   },
   "solve_time_ms": {
    "unit": "ms",
-   "value": 2493.858835
+   "value": 2596.216004
   }
  }
 }

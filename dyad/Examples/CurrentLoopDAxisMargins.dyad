@@ -1,0 +1,8 @@
+"Computes the sensitivity and margins of the d-axis loop at the same point."
+analysis CurrentLoopDAxisMargins
+  extends DyadControlSystems.ClosedLoopSensitivityAnalysis(analysis_points = ["current_d"], t = 0.024, wl = 10, wu = 1e6)
+  "Switching frequency in Hz"
+  structural parameter f_sw::Real = 10e3
+  model = CurrentLoop(f_sw = f_sw)
+relations
+end

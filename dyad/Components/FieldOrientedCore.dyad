@@ -1,0 +1,190 @@
+"""
+Computes three duty cycles from the measured currents, as the drive's processor does.
+
+Each tick: Clarke and Park transforms of the measured phase currents, the d/q current controller,
+the inverse transforms and space-vector modulation into three duty cycles. The voltage computed at
+one tick is applied at the next.
+
+The transforms are the same as `Clarke`, `Park`, `InversePark` and `InverseClarke` in
+ElectricDriveComponents. They are written out here because those blocks have continuous ports, and
+every equation in this component runs on the clock.
+"""
+component FieldOrientedCore@[input clk extends Discrete]
+  "Direct-axis current reference"
+  i_d_ref = RealInput@[clk]() {^i_d_ref}
+  "Quadrature-axis current reference"
+  i_q_ref = RealInput@[clk]() {^i_q_ref}
+  "Phase a current"
+  i_a = RealInput@[clk]() {^i_a}
+  "Phase b current"
+  i_b = RealInput@[clk]() {^i_b}
+  "Phase c current"
+  i_c = RealInput@[clk]() {^i_c}
+  "Rotor angle (mechanical)"
+  phi = RealInput@[clk]() {^phi}
+  "Rotor speed (mechanical)"
+  w = RealInput@[clk]() {^w}
+  "DC voltage"
+  v_dc = RealInput@[clk]() {^v_dc}
+  "Duty cycle of phase a"
+  duty_a = RealOutput@[clk]() {^duty_a}
+  "Duty cycle of phase b"
+  duty_b = RealOutput@[clk]() {^duty_b}
+  "Duty cycle of phase c"
+  duty_c = RealOutput@[clk]() {^duty_c}
+  current = ElectricDriveComponents.Components.DiscreteDQCurrentController(final Ts = Ts, w_bw = w_bw, p = p, Rs = Rs, Ld = Ld, Lq = Lq, psi_m = psi_m) {^current}
+  "Sample period, equal to the switching period"
+  structural parameter Ts::Real = 1e-4
+  "Current-loop bandwidth"
+  parameter w_bw::AngularVelocity
+  "Number of pole pairs"
+  parameter p::Real
+  "Phase resistance"
+  parameter Rs::Resistance
+  "Direct-axis inductance"
+  parameter Ld::Inductance
+  "Quadrature-axis inductance"
+  parameter Lq::Inductance
+  "Magnet flux linkage, peak"
+  parameter psi_m::MagneticFlux
+  "Current along phase a"
+  variable i_alpha::Current
+  "Current 90 degrees ahead of phase a"
+  variable i_beta::Current
+  "Electrical angle now"
+  variable theta::Angle
+  "Electrical angle in the middle of the period in which the voltage is applied"
+  variable theta_v::Angle
+  "Voltage along phase a"
+  variable v_alpha::Voltage
+  "Voltage 90 degrees ahead of phase a"
+  variable v_beta::Voltage
+  "Phase a voltage command"
+  variable u_a::Voltage
+  "Phase b voltage command"
+  variable u_b::Voltage
+  "Phase c voltage command"
+  variable u_c::Voltage
+  "Common voltage that centers the three duty cycles"
+  variable u_0::Voltage
+relations
+  i_alpha = (2 * i_a - i_b - i_c) / 3
+  i_beta = (i_b - i_c) / sqrt(3)
+  theta = p * phi
+  current.i_d = i_alpha * cos(theta) + i_beta * sin(theta)
+  current.i_q = i_beta * cos(theta) - i_alpha * sin(theta)
+  current.i_d_ref = i_d_ref
+  current.i_q_ref = i_q_ref
+  current.w = w
+  current.v_dc = v_dc
+  theta_v = theta + 0.5 * Ts * p * w
+  v_alpha = current.v_d * cos(theta_v) - current.v_q * sin(theta_v)
+  v_beta = current.v_d * sin(theta_v) + current.v_q * cos(theta_v)
+  u_a = v_alpha
+  u_b = (sqrt(3) * v_beta - v_alpha) / 2
+  u_c = -(sqrt(3) * v_beta + v_alpha) / 2
+  u_0 = -(max(u_a, u_b, u_c) + min(u_a, u_b, u_c)) / 2
+  duty_a = min(max(0.5 + (u_a + u_0) / max(v_dc, 1), 0), 1)
+  duty_b = min(max(0.5 + (u_b + u_0) / max(v_dc, 1), 0), 1)
+  duty_c = min(max(0.5 + (u_c + u_0) / max(v_dc, 1), 0), 1)
+metadata {
+  "Dyad": {"icons": {"default": "dyad://InverterMotorDrive/FieldOrientedCore.svg"}},
+  "_links": {
+    "i_d_ref": {
+      "Dyad": {
+        "placement": {
+          "icon": {"iconName": "input", "x1": -100, "y1": 150, "x2": 0, "y2": 250, "rot": 0},
+          "diagram": {"iconName": "input", "x1": -100, "y1": 150, "x2": 0, "y2": 250, "rot": 0}
+        }
+      }
+    },
+    "i_q_ref": {
+      "Dyad": {
+        "placement": {
+          "icon": {"iconName": "input", "x1": -100, "y1": 450, "x2": 0, "y2": 550, "rot": 0},
+          "diagram": {"iconName": "input", "x1": -100, "y1": 450, "x2": 0, "y2": 550, "rot": 0}
+        }
+      }
+    },
+    "i_a": {
+      "Dyad": {
+        "placement": {
+          "icon": {"iconName": "input", "x1": 1000, "y1": 100, "x2": 1100, "y2": 200, "rot": 180},
+          "diagram": {"iconName": "input", "x1": 1000, "y1": 100, "x2": 1100, "y2": 200, "rot": 180}
+        }
+      }
+    },
+    "i_b": {
+      "Dyad": {
+        "placement": {
+          "icon": {"iconName": "input", "x1": 1000, "y1": 275, "x2": 1100, "y2": 375, "rot": 180},
+          "diagram": {"iconName": "input", "x1": 1000, "y1": 275, "x2": 1100, "y2": 375, "rot": 180}
+        }
+      }
+    },
+    "i_c": {
+      "Dyad": {
+        "placement": {
+          "icon": {"iconName": "input", "x1": 1000, "y1": 450, "x2": 1100, "y2": 550, "rot": 180},
+          "diagram": {"iconName": "input", "x1": 1000, "y1": 450, "x2": 1100, "y2": 550, "rot": 180}
+        }
+      }
+    },
+    "phi": {
+      "Dyad": {
+        "placement": {
+          "icon": {"iconName": "input", "x1": 1000, "y1": 625, "x2": 1100, "y2": 725, "rot": 180},
+          "diagram": {"iconName": "input", "x1": 1000, "y1": 625, "x2": 1100, "y2": 725, "rot": 180}
+        }
+      }
+    },
+    "w": {
+      "Dyad": {
+        "placement": {
+          "icon": {"iconName": "input", "x1": 1000, "y1": 800, "x2": 1100, "y2": 900, "rot": 180},
+          "diagram": {"iconName": "input", "x1": 1000, "y1": 800, "x2": 1100, "y2": 900, "rot": 180}
+        }
+      }
+    },
+    "v_dc": {
+      "Dyad": {
+        "placement": {
+          "icon": {"iconName": "input", "x1": -100, "y1": 750, "x2": 0, "y2": 850, "rot": 0},
+          "diagram": {"iconName": "input", "x1": -100, "y1": 750, "x2": 0, "y2": 850, "rot": 0}
+        }
+      }
+    },
+    "duty_a": {
+      "Dyad": {
+        "placement": {
+          "icon": {"iconName": "output", "x1": 200, "y1": -100, "x2": 300, "y2": 0, "rot": 270},
+          "diagram": {"iconName": "output", "x1": 200, "y1": -100, "x2": 300, "y2": 0, "rot": 270}
+        }
+      }
+    },
+    "duty_b": {
+      "Dyad": {
+        "placement": {
+          "icon": {"iconName": "output", "x1": 450, "y1": -100, "x2": 550, "y2": 0, "rot": 270},
+          "diagram": {"iconName": "output", "x1": 450, "y1": -100, "x2": 550, "y2": 0, "rot": 270}
+        }
+      }
+    },
+    "duty_c": {
+      "Dyad": {
+        "placement": {
+          "icon": {"iconName": "output", "x1": 700, "y1": -100, "x2": 800, "y2": 0, "rot": 270},
+          "diagram": {"iconName": "output", "x1": 700, "y1": -100, "x2": 800, "y2": 0, "rot": 270}
+        }
+      }
+    },
+    "current": {
+      "Dyad": {
+        "placement": {
+          "diagram": {"iconName": "default", "x1": 350, "y1": 350, "x2": 650, "y2": 650, "rot": 0}
+        }
+      }
+    }
+  }
+}
+end

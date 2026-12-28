@@ -1,5 +1,5 @@
 {
- "component": "InverterMotorDrive.SurrogateBench",
+ "component": "InverterMotorDrive.Examples.SurrogateBench",
  "id": "profile_surrogate",
  "inputs": {},
  "metrics": {
@@ -17,7 +17,7 @@
   },
   "solve_time_ms": {
    "unit": "ms",
-   "value": 13.622413
+   "value": 15.232553
   },
   "torque_error": {
    "unit": "N m",

@@ -1,0 +1,135 @@
+"""
+Computes the mean currents of the next switching period.
+
+A polynomial turns the torque request into two reference currents. A linear step then gives the
+currents from the last two currents, the last two references, the integral of the current error
+and the signs of the three phase currents. The signs stand for the diode voltage in the dead
+time.
+"""
+component DriveSurrogateCore@[input clk extends Discrete]
+  extends InverterMotorDrive.Interfaces.PartialDriveSurrogateData()
+  "Requested torque"
+  tau_ref = RealInput@[clk]() {^tau_ref}
+  "Speed of the motor"
+  w = RealInput@[clk]() {^w}
+  "Direct-axis current, mean of the period"
+  i_d = RealOutput@[clk]() {^i_d}
+  "Quadrature-axis current, mean of the period"
+  i_q = RealOutput@[clk]() {^i_q}
+  "Sample period"
+  parameter Ts::Time = 1 / 16e3
+  "Number of pole pairs"
+  parameter p::Real = 4
+  "Torque request over 40 N m, limited to the range of the fit"
+  variable u::Real
+  "Direct-axis reference current"
+  variable r_d::Current
+  "Quadrature-axis reference current"
+  variable r_q::Current
+  "Direct-axis current one period ago"
+  variable d_1::Current
+  "Quadrature-axis current one period ago"
+  variable q_1::Current
+  "Direct-axis reference one period ago"
+  variable r_d_1::Current
+  "Quadrature-axis reference one period ago"
+  variable r_q_1::Current
+  "Sum of the direct-axis error"
+  variable z_d::Current
+  "Sum of the quadrature-axis error"
+  variable z_q::Current
+  "Speed one period ago"
+  variable w_1::AngularVelocity
+  "Electrical angle at the start of the period"
+  variable theta::Angle
+  "Electrical angle in the middle of the last period"
+  variable theta_m::Angle
+  "Phase a current"
+  variable i_a::Current
+  "Phase b current"
+  variable i_b::Current
+  "Phase c current"
+  variable i_c::Current
+  "Sign of the phase a current, smooth within 3 A of zero"
+  variable s_a::Real
+  "Sign of the phase b current"
+  variable s_b::Real
+  "Sign of the phase c current"
+  variable s_c::Real
+  "Direct-axis part of the three signs"
+  variable s_d::Real
+  "Quadrature-axis part of the three signs"
+  variable s_q::Real
+relations
+  initial w@(clk-1) = 0
+  initial theta@(clk-1) = 0
+  initial i_d@(clk-1) = 0
+  initial i_q@(clk-1) = 0
+  initial r_d@(clk-1) = 0
+  initial r_q@(clk-1) = 0
+  initial d_1@(clk-1) = 0
+  initial q_1@(clk-1) = 0
+  initial r_d_1@(clk-1) = 0
+  initial r_q_1@(clk-1) = 0
+  initial z_d@(clk-1) = 0
+  initial z_q@(clk-1) = 0
+  u = min(max(tau_ref / 40, -1), 1)
+  r_d = u * (map_d[1] + u * (map_d[2] + u * (map_d[3] + u * (map_d[4] + u * (map_d[5] + u * (map_d[6] + u * map_d[7]))))))
+  r_q = u * (map_q[1] + u * (map_q[2] + u * (map_q[3] + u * (map_q[4] + u * (map_q[5] + u * (map_q[6] + u * map_q[7]))))))
+  d_1 = i_d@(clk-1)
+  q_1 = i_q@(clk-1)
+  r_d_1 = r_d@(clk-1)
+  r_q_1 = r_q@(clk-1)
+  z_d = z_d@(clk-1) + r_d_1 - d_1
+  z_q = z_q@(clk-1) + r_q_1 - q_1
+  w_1 = w@(clk-1)
+  theta = theta@(clk-1) + p * Ts * w_1
+  theta_m = theta - 0.5 * p * Ts * w_1
+  i_a = d_1 * cos(theta_m) - q_1 * sin(theta_m)
+  i_b = d_1 * cos(theta_m - 2 * pi / 3) - q_1 * sin(theta_m - 2 * pi / 3)
+  i_c = d_1 * cos(theta_m + 2 * pi / 3) - q_1 * sin(theta_m + 2 * pi / 3)
+  s_a = i_a / sqrt(i_a ^ 2 + 9)
+  s_b = i_b / sqrt(i_b ^ 2 + 9)
+  s_c = i_c / sqrt(i_c ^ 2 + 9)
+  s_d = 2 / 3 * (s_a * cos(theta_m) + s_b * cos(theta_m - 2 * pi / 3) + s_c * cos(theta_m + 2 * pi / 3))
+  s_q = -2 / 3 * (s_a * sin(theta_m) + s_b * sin(theta_m - 2 * pi / 3) + s_c * sin(theta_m + 2 * pi / 3))
+  i_d = step_d[1] * d_1 + step_d[2] * q_1 + step_d[3] * d_1@(clk-1) + step_d[4] * q_1@(clk-1) + step_d[5] * r_d_1 + step_d[6] * r_q_1 + step_d[7] * r_d_1@(clk-1) + step_d[8] * r_q_1@(clk-1) + step_d[9] * z_d + step_d[10] * z_q + step_d[11] * s_d + step_d[12] * s_q
+  i_q = step_q[1] * d_1 + step_q[2] * q_1 + step_q[3] * d_1@(clk-1) + step_q[4] * q_1@(clk-1) + step_q[5] * r_d_1 + step_q[6] * r_q_1 + step_q[7] * r_d_1@(clk-1) + step_q[8] * r_q_1@(clk-1) + step_q[9] * z_d + step_q[10] * z_q + step_q[11] * s_d + step_q[12] * s_q
+metadata {
+  "Dyad": {"icons": {"default": "dyad://InverterMotorDrive/DriveSurrogateCore.svg"}},
+  "_links": {
+    "tau_ref": {
+      "Dyad": {
+        "placement": {
+          "icon": {"iconName": "input", "x1": -100, "y1": 450, "x2": 0, "y2": 550, "rot": 0},
+          "diagram": {"iconName": "input", "x1": -100, "y1": 450, "x2": 0, "y2": 550, "rot": 0}
+        }
+      }
+    },
+    "w": {
+      "Dyad": {
+        "placement": {
+          "icon": {"iconName": "input", "x1": -100, "y1": 750, "x2": 0, "y2": 850, "rot": 0},
+          "diagram": {"iconName": "input", "x1": -100, "y1": 750, "x2": 0, "y2": 850, "rot": 0}
+        }
+      }
+    },
+    "i_d": {
+      "Dyad": {
+        "placement": {
+          "icon": {"iconName": "output", "x1": 1000, "y1": 250, "x2": 1100, "y2": 350, "rot": 0},
+          "diagram": {"iconName": "output", "x1": 1000, "y1": 250, "x2": 1100, "y2": 350, "rot": 0}
+        }
+      }
+    },
+    "i_q": {
+      "Dyad": {
+        "placement": {
+          "icon": {"iconName": "output", "x1": 1000, "y1": 650, "x2": 1100, "y2": 750, "rot": 0},
+          "diagram": {"iconName": "output", "x1": 1000, "y1": 650, "x2": 1100, "y2": 750, "rot": 0}
+        }
+      }
+    }
+  }
+}
+end

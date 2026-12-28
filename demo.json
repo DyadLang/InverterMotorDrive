@@ -258,14 +258,32 @@
   "purpose": "design",
   "form": "agent",
   "why_this_form": "",
-  "action": "In InverterMotorDrive, replace IGBTBridge with SiCBridge in IGBTMotorDrive. Compile the model and run IGBTTransient with f_sw = 16e3. Report the mean inverter loss and the torque ripple from 20 ms to 25 ms.",
-  "analysis": "IGBTTransient",
+  "action": "In InverterMotorDrive, replace IGBTBridge with SiCBridge in IGBTMotorDrive. Compile the model and run IGBTMotorDriveTransient with f_sw = 16e3. Report the mean inverter loss and the torque ripple from 20 ms to 25 ms.",
+  "analysis": "IGBTMotorDriveTransient",
   "shows": "The inverter loss falls below the 200 W limit and the torque ripple stays almost the same",
   "sciml": "",
   "before": "igbt_16k",
   "after": "sic_16k",
   "metric": "inverter_loss",
   "tries": [],
-  "later": "The Dyad Agent is not available on this computer. The presenter practices the request three times on the call computer. A script made the same source change in 19 s; see runs/live_change.log."
+  "later": "The Dyad Agent is not available on this computer. The presenter practices the request three times on the call computer. A script made the same source change in 20 s; see runs/live_change.log."
+ },
+ "style": {
+  "commit": "a01b42b",
+  "unavailable": "",
+  "exceptions": [
+   {
+    "rule": "Test cases state the solver settings of the analysis",
+    "why": "A test case in the component metadata can't limit the solver step or raise the step count. The generated cases check final values only. test/ runs the analyses with their full settings."
+   },
+   {
+    "rule": "Required data have no default",
+    "why": "PartialDriveData, PowerMOSFET and the buck parts hold the documented values of one example, entered once."
+   },
+   {
+    "rule": "Badge, documentation site and extra package checks",
+    "why": "This is a demo repository, not a registered library."
+   }
+  ]
  }
 }

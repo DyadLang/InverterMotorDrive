@@ -3,7 +3,7 @@
  "call": "discovery",
  "forbidden_words": [],
  "typed_numbers": {
-  "400 V": "supply, dyad/drive.dyad",
+  "400 V": "supply, dyad/Interfaces/PartialDriveData.dyad",
   "16 kHz": "frequency of the fit runs",
   "40 N·m": "range of the fit",
   "3000 rpm": "range of the fit",
@@ -11,9 +11,9 @@
   "2 %": "error limit, demo.json acceptance",
   "100 times": "speed limit, demo.json acceptance",
   "24": "fit runs, runs/surrogate/profiles.json",
-  "44": "count of the values in dyad/surrogate_data.dyad",
-  "40 ms": "stop time of ProfileTransient",
-  "0.5 µs": "dtmax of ProfileTransient",
+  "44": "count of the values in dyad/Interfaces/PartialDriveSurrogateData.dyad",
+  "40 ms": "stop time of ProfileDriveTransient",
+  "0.5 µs": "dtmax of ProfileDriveTransient",
   "5 ms": "scripts/save_surrogate.jl",
   "62.5 µs": "1 / 16 kHz",
   "eight": "check runs",
@@ -108,7 +108,7 @@
    "eyebrow": "Model representation",
    "title": "The surrogate is a Dyad component with the same source format",
    "model": "DriveSurrogate",
-   "source": "dyad/surrogate.dyad",
+   "source": "dyad/Surrogate/DriveSurrogate.dyad",
    "alt": "Dyad diagram of the surrogate",
    "parts": [
     {
@@ -132,7 +132,7 @@
       42
      ],
      "say": "Calculates the torque, the inverter loss and the three phase currents from the two mean currents and the speed.",
-     "code": "P_loss = a * (k_loss[1] + k_loss[3] * w / 314.16) + a ^ 2 * (k_loss[2] + k_loss[4] * w / 314.16)",
+     "code": "outputs = DriveSurrogateOutputs() {^outputs}",
      "ask": "Plot the inverter loss as a function of the current."
     },
     {
@@ -144,7 +144,7 @@
       19
      ],
      "say": "Operates the core one time in each switching period of 62.5 µs. The other parts of a system can use a different step.",
-     "code": "clock = DiscreteComponents.PeriodicClock(dt = 1 / 16e3) {^clock}",
+     "code": "clock = DiscreteComponents.PeriodicClock(final dt = 1 / 16e3) {^clock}",
      "ask": "List the signals that the clock samples."
     }
    ]
@@ -202,7 +202,7 @@
    "eyebrow": "Live demonstration",
    "title": "Simulation of a new torque profile with the two models",
    "form": "agent",
-   "action": "In InverterMotorDrive, run ProfileTransient and SurrogateTransient with their default torque levels and speeds. Report the solve time and the mean inverter loss of each run. Plot the motor torque of the two runs.",
+   "action": "In InverterMotorDrive, run ProfileDriveTransient and SurrogateBenchTransient with their default torque levels and speeds. Report the solve time and the mean inverter loss of each run. Plot the motor torque of the two runs.",
    "chart": {
     "xlabel": "Time (ms)",
     "ylabel": "Motor torque, mean of each switching period (N·m)",

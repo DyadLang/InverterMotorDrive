@@ -1,0 +1,109 @@
+"""
+Connects a phase to either DC terminal through two switches, each with a diode across it.
+
+The upper switch is on while the duty cycle is above the carrier, and the lower one while it is
+below. In the dead time between them both are off, and the direction of the current decides which
+diode conducts. A MOSFET that is on conducts in both directions. An IGBT conducts in one, and its
+diode carries the reverse current.
+
+Not included: switching edges of finite slope, diode recovery and device capacitance.
+"""
+component SwitchingLeg
+  "Positive DC terminal"
+  dc_p = Pin() {^dc_p}
+  "Negative DC terminal"
+  dc_n = Pin() {^dc_n}
+  "Phase output"
+  ac = Pin() {^ac}
+  "Duty cycle"
+  duty = RealInput() {^duty}
+  "PWM carrier"
+  carrier = RealInput() {^carrier}
+  "Voltage across a conducting switch at zero current"
+  parameter V_on::Voltage
+  "On-resistance of one switch"
+  parameter R_on::Resistance
+  "Diode voltage at zero current"
+  parameter V_f::Voltage
+  "Diode resistance"
+  parameter R_f::Resistance
+  "True if the switch also conducts in reverse"
+  parameter reverse_channel::Boolean
+  "Dead time as a fraction of the switching period"
+  parameter d_dead::Real
+  "Current range over which the switches and diodes hand over"
+  parameter i_eps::Current = 0.5
+  "Upper gate signal"
+  variable g_up::Real
+  "Lower gate signal"
+  variable g_low::Real
+  "Current out of the leg"
+  variable i_out::Current
+  "1 while the current flows out of the leg, 0 while it flows in"
+  variable s_out::Real
+  "Voltage across a switch that conducts forward"
+  variable v_switch::Voltage
+  "Voltage across a diode that conducts"
+  variable v_diode::Voltage
+  "Voltage across a switch and its diode in reverse, with the gate on"
+  variable v_reverse::Voltage
+  "Current through the upper switch and diode"
+  variable i_up::Current
+relations
+  i_out = -ac.i
+  g_up = ifelse(duty - d_dead > carrier, 1.0, 0.0)
+  g_low = ifelse(duty + d_dead < carrier, 1.0, 0.0)
+  s_out = 0.5 + 0.5 * tanh(i_out / i_eps)
+  v_switch = V_on + R_on * abs(i_out)
+  v_diode = V_f + R_f * abs(i_out)
+  v_reverse = ifelse(reverse_channel, R_on * abs(i_out), v_diode)
+  ac.v = g_up * (dc_p.v - s_out * v_switch + (1 - s_out) * v_reverse) + g_low * (dc_n.v - s_out * v_reverse + (1 - s_out) * v_switch) + (1 - g_up - g_low) * (s_out * (dc_n.v - v_diode) + (1 - s_out) * (dc_p.v + v_diode))
+  i_up = (g_up + (1 - g_up - g_low) * (1 - s_out)) * i_out
+  dc_p.i = i_up
+  dc_n.i = i_out - i_up
+metadata {
+  "Dyad": {"icons": {"default": "dyad://InverterMotorDrive/SwitchingLeg.svg"}},
+  "_links": {
+    "dc_p": {
+      "Dyad": {
+        "placement": {
+          "icon": {"iconName": "pos", "x1": 450, "y1": -50, "x2": 550, "y2": 50, "rot": 0},
+          "diagram": {"iconName": "pos", "x1": 450, "y1": -50, "x2": 550, "y2": 50, "rot": 0}
+        }
+      }
+    },
+    "dc_n": {
+      "Dyad": {
+        "placement": {
+          "icon": {"iconName": "neg", "x1": 450, "y1": 950, "x2": 550, "y2": 1050, "rot": 0},
+          "diagram": {"iconName": "neg", "x1": 450, "y1": 950, "x2": 550, "y2": 1050, "rot": 0}
+        }
+      }
+    },
+    "ac": {
+      "Dyad": {
+        "placement": {
+          "icon": {"iconName": "pos", "x1": 950, "y1": 450, "x2": 1050, "y2": 550, "rot": 0},
+          "diagram": {"iconName": "pos", "x1": 950, "y1": 450, "x2": 1050, "y2": 550, "rot": 0}
+        }
+      }
+    },
+    "duty": {
+      "Dyad": {
+        "placement": {
+          "icon": {"iconName": "input", "x1": -100, "y1": 250, "x2": 0, "y2": 350, "rot": 0},
+          "diagram": {"iconName": "input", "x1": -100, "y1": 250, "x2": 0, "y2": 350, "rot": 0}
+        }
+      }
+    },
+    "carrier": {
+      "Dyad": {
+        "placement": {
+          "icon": {"iconName": "input", "x1": -100, "y1": 650, "x2": 0, "y2": 750, "rot": 0},
+          "diagram": {"iconName": "input", "x1": -100, "y1": 650, "x2": 0, "y2": 750, "rot": 0}
+        }
+      }
+    }
+  }
+}
+end

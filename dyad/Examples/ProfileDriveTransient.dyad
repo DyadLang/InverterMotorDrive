@@ -1,0 +1,12 @@
+"Runs one profile of the switching drive, for the fit or the check of the surrogate."
+analysis ProfileDriveTransient
+  extends TransientAnalysis(stop = 0.04, dtmax = 5e-7)
+  "Torque levels"
+  parameter levels::Torque[8] = [0, 20, -10, 35, 5, -30, 15, 32]
+  "Speed at the start"
+  parameter w_start::AngularVelocity = 50
+  "Speed at the end"
+  parameter w_end::AngularVelocity = 300
+  model = ProfileDrive(f_sw = 16e3, levels = levels, w_start = w_start, w_end = w_end)
+relations
+end

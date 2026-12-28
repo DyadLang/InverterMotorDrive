@@ -1,0 +1,116 @@
+"""
+Defines the connections, losses and data that every three-phase bridge has.
+
+The averaged and the switching bridge share them, so one can replace the other. `P_cond` is the
+power that the bridge takes in and doesn't pass on. `P_sw` is an estimate: each leg switches its
+current on and off once per period, and loses `E_sw` per ampere at `V_ref`. The estimate is
+reported only. It isn't drawn from the DC supply.
+"""
+partial component PartialThreePhaseBridge
+  "Positive DC terminal"
+  dc_p = Pin() {^dc_p}
+  "Negative DC terminal"
+  dc_n = Pin() {^dc_n}
+  "Phase a"
+  a = Pin() {^a}
+  "Phase b"
+  b = Pin() {^b}
+  "Phase c"
+  c = Pin() {^c}
+  "Duty cycle of phase a"
+  duty_a = RealInput() {^duty_a}
+  "Duty cycle of phase b"
+  duty_b = RealInput() {^duty_b}
+  "Duty cycle of phase c"
+  duty_c = RealInput() {^duty_c}
+  "Switching frequency"
+  parameter f_sw::Frequency = 10e3
+  "On-resistance of one switch"
+  parameter R_on::Resistance
+  "Energy lost per ampere switched on and off once, at `V_ref`"
+  parameter E_sw::Real(units = "J/A")
+  "DC voltage at which `E_sw` holds"
+  parameter V_ref::Voltage = 400
+  "Conduction loss"
+  variable P_cond::Power
+  "Switching loss, estimated"
+  variable P_sw::Power
+  "Total loss"
+  variable P_loss::Power
+relations
+  P_cond = dc_p.v * dc_p.i + dc_n.v * dc_n.i + a.v * a.i + b.v * b.i + c.v * c.i
+  P_sw = f_sw * E_sw * (dc_p.v - dc_n.v) / V_ref * (abs(a.i) + abs(b.i) + abs(c.i))
+  P_loss = P_cond + P_sw
+metadata {
+  "Dyad": {
+    "icons": {"default": "dyad://InverterMotorDrive/PartialThreePhaseBridge.svg"},
+    "labels": [{"label": "$(instance)", "x": 500, "y": -120, "rot": 0}]
+  },
+  "_links": {
+    "dc_p": {
+      "Dyad": {
+        "placement": {
+          "icon": {"iconName": "pos", "x1": -50, "y1": 150, "x2": 50, "y2": 250, "rot": 0},
+          "diagram": {"iconName": "pos", "x1": -50, "y1": 150, "x2": 50, "y2": 250, "rot": 0}
+        }
+      }
+    },
+    "dc_n": {
+      "Dyad": {
+        "placement": {
+          "icon": {"iconName": "neg", "x1": -50, "y1": 750, "x2": 50, "y2": 850, "rot": 0},
+          "diagram": {"iconName": "neg", "x1": -50, "y1": 750, "x2": 50, "y2": 850, "rot": 0}
+        }
+      }
+    },
+    "a": {
+      "Dyad": {
+        "placement": {
+          "icon": {"iconName": "pos", "x1": 950, "y1": 150, "x2": 1050, "y2": 250, "rot": 0},
+          "diagram": {"iconName": "pos", "x1": 950, "y1": 150, "x2": 1050, "y2": 250, "rot": 0}
+        }
+      }
+    },
+    "b": {
+      "Dyad": {
+        "placement": {
+          "icon": {"iconName": "pos", "x1": 950, "y1": 450, "x2": 1050, "y2": 550, "rot": 0},
+          "diagram": {"iconName": "pos", "x1": 950, "y1": 450, "x2": 1050, "y2": 550, "rot": 0}
+        }
+      }
+    },
+    "c": {
+      "Dyad": {
+        "placement": {
+          "icon": {"iconName": "pos", "x1": 950, "y1": 750, "x2": 1050, "y2": 850, "rot": 0},
+          "diagram": {"iconName": "pos", "x1": 950, "y1": 750, "x2": 1050, "y2": 850, "rot": 0}
+        }
+      }
+    },
+    "duty_a": {
+      "Dyad": {
+        "placement": {
+          "icon": {"iconName": "input", "x1": 200, "y1": 1000, "x2": 300, "y2": 1100, "rot": 270},
+          "diagram": {"iconName": "input", "x1": 200, "y1": 1000, "x2": 300, "y2": 1100, "rot": 270}
+        }
+      }
+    },
+    "duty_b": {
+      "Dyad": {
+        "placement": {
+          "icon": {"iconName": "input", "x1": 450, "y1": 1000, "x2": 550, "y2": 1100, "rot": 270},
+          "diagram": {"iconName": "input", "x1": 450, "y1": 1000, "x2": 550, "y2": 1100, "rot": 270}
+        }
+      }
+    },
+    "duty_c": {
+      "Dyad": {
+        "placement": {
+          "icon": {"iconName": "input", "x1": 700, "y1": 1000, "x2": 800, "y2": 1100, "rot": 270},
+          "diagram": {"iconName": "input", "x1": 700, "y1": 1000, "x2": 800, "y2": 1100, "rot": 270}
+        }
+      }
+    }
+  }
+}
+end

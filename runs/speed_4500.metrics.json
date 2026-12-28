@@ -1,5 +1,5 @@
 {
- "component": "InverterMotorDrive.SwitchingMotorDrive",
+ "component": "InverterMotorDrive.Examples.SwitchingMotorDrive",
  "id": "speed_4500",
  "inputs": {
   "f_sw": 16000.0,

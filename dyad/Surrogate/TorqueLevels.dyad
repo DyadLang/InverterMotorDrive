@@ -1,0 +1,16 @@
+"Requests eight torque levels one after another, each for the same time."
+component TorqueLevels
+  extends BlockComponents.Interfaces.SO
+  "Torque levels"
+  parameter levels::Torque[8]
+  "Time that each level holds"
+  parameter hold::Time = 5e-3
+  "Contribution of each change"
+  variable change::Torque[7]
+relations
+  for k in 1:7
+    change[k] = ifelse(time >= k * hold, levels[k + 1] - levels[k], 0.0)
+  end
+  y = levels[1] + sum(change)
+metadata {"Dyad": {"icons": {"default": "dyad://InverterMotorDrive/TorqueLevels.svg"}}}
+end

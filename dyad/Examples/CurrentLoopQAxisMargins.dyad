@@ -1,0 +1,8 @@
+"Computes the sensitivity and margins of the q-axis loop at 32 N m and 3000 rpm."
+analysis CurrentLoopQAxisMargins
+  extends DyadControlSystems.ClosedLoopSensitivityAnalysis(analysis_points = ["current_q"], t = 0.024, wl = 10, wu = 1e6)
+  "Switching frequency in Hz"
+  structural parameter f_sw::Real = 10e3
+  model = CurrentLoop(f_sw = f_sw)
+relations
+end

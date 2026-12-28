@@ -1,0 +1,16 @@
+"Ramps the speed of a test bench from one value to another."
+component SpeedRamp
+  extends RotationalComponents.Interfaces.PartialTorque
+  "Speed at the start"
+  parameter w_start::AngularVelocity
+  "Speed at the end"
+  parameter w_end::AngularVelocity
+  "Time of the ramp"
+  parameter duration::Time = 0.04
+  "Speed"
+  variable w::AngularVelocity
+relations
+  w = der(phi)
+  w = w_start + (w_end - w_start) * min(time / duration, 1)
+metadata {"Dyad": {"icons": {"default": "dyad://InverterMotorDrive/SpeedRamp.svg"}}}
+end

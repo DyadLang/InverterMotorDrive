@@ -1,0 +1,6 @@
+"Runs the charge of the gate to 10 V."
+analysis GateChargeBenchTransient
+  extends TransientAnalysis(stop = 500e-9)
+  model = GateChargeBench()
+relations
+end

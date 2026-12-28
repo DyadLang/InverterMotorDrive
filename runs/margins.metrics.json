@@ -1,5 +1,5 @@
 {
- "component": "InverterMotorDrive.CurrentLoop",
+ "component": "InverterMotorDrive.Examples.CurrentLoop",
  "id": "margins",
  "inputs": {
   "f_sw": [
@@ -12,7 +12,7 @@
  "metrics": {
   "gain_margin_10k": {
    "unit": "dB",
-   "value": 9.853412042585484
+   "value": 9.853412042585477
   },
   "gain_margin_12k": {
    "unit": "dB",

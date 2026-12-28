@@ -1,0 +1,220 @@
+"""
+Demonstrates a motor drive with an averaged bridge, on a bench that holds the speed.
+
+A torque step goes through the current reference to the field-oriented controller, the bridge and
+the motor. To see the switching, replace `AveragedBridge` with `SiCBridge` or `IGBTBridge`. The
+controller applies no voltage in its first period, so the first milliseconds show a short start-up
+dip. The torque step comes after it.
+
+The torque settles at the requested 32 N m.
+"""
+example component MotorDrive
+  extends InverterMotorDrive.Interfaces.PartialDriveData()
+  supply = InverterMotorDrive.Components.DCSupply(V = V_dc) {^supply}
+  request::BlockComponents.Interfaces.SO = BlockComponents.Sources.Step(height = torque, start_time = t_step) {^request}
+  reference = ElectricDriveComponents.Components.CurrentReference(i_max = i_max, p = p, Rs = Rs, Ld = Ld, Lq = Lq, psi_m = psi_m) {^reference}
+  controller = InverterMotorDrive.Components.FieldOrientedController(final Ts = 1 / f_sw, w_bw = w_bw, p = p, Rs = Rs, Ld = Ld, Lq = Lq, psi_m = psi_m) {^controller}
+  bridge::InverterMotorDrive.Interfaces.PartialThreePhaseBridge = InverterMotorDrive.Components.AveragedBridge(f_sw = f_sw) {^bridge}
+  current_sensor = InverterMotorDrive.Components.PhaseCurrentSensor() {^current_sensor}
+  motor = InverterMotorDrive.Components.ThreePhasePMSM(i_d(initial = 0), i_q(initial = 0), p = p, Rs = Rs, Ld = Ld, Lq = Lq, psi_m = psi_m) {^motor}
+  bench::RotationalComponents.Interfaces.PartialTorque = RotationalComponents.Sources.ConstantVelocity(w_fixed = w_bench) {^bench}
+  fixed = RotationalComponents.Components.Fixed() {^fixed}
+relations
+  initial motor.shaft.phi = 0
+  connect(supply.dc_p, bridge.dc_p) {^id10}
+  connect(supply.dc_n, bridge.dc_n) {^id11}
+  connect(supply.v_dc, reference.v_dc, controller.v_dc) {^id12}
+  connect(request.y, reference.tau_ref) {^id13}
+  connect(reference.i_d_ref, controller.i_d_ref) {^id14}
+  connect(reference.i_q_ref, controller.i_q_ref) {^id15}
+  connect(controller.duty_a, bridge.duty_a) {^id16}
+  connect(controller.duty_b, bridge.duty_b) {^id17}
+  connect(controller.duty_c, bridge.duty_c) {^id18}
+  connect(bridge.a, current_sensor.in_a) {^id19}
+  connect(bridge.b, current_sensor.in_b) {^id20}
+  connect(bridge.c, current_sensor.in_c) {^id21}
+  connect(current_sensor.out_a, motor.a) {^id22}
+  connect(current_sensor.out_b, motor.b) {^id23}
+  connect(current_sensor.out_c, motor.c) {^id24}
+  connect(current_sensor.i_a, controller.i_a) {^id25}
+  connect(current_sensor.i_b, controller.i_b) {^id26}
+  connect(current_sensor.i_c, controller.i_c) {^id27}
+  connect(motor.phi, controller.phi) {^id28}
+  connect(motor.w, controller.w, reference.w) {^id29}
+  connect(motor.shaft, bench.spline) {^id30}
+  connect(motor.housing, fixed.spline, bench.support) {^id31}
+metadata {
+  "Dyad": {
+    "icons": {"default": "dyad://InverterMotorDrive/MotorDrive.svg"},
+    "tests": {
+      "case1": {
+        "stop": 0.025,
+        "solver": "Auto",
+        "abstol": 1e-06,
+        "reltol": 1e-06,
+        "atol": {"motor.tau_em": 0.05, "motor.i_q": 0.05},
+        "expect": {"final": {"motor.tau_em": 32, "motor.i_q": 64.99}}
+      }
+    }
+  },
+  "_links": {
+    "supply": {
+      "Dyad": {
+        "placement": {
+          "diagram": {"iconName": "default", "x1": 30, "y1": 220, "x2": 190, "y2": 380, "rot": 0}
+        }
+      }
+    },
+    "request": {
+      "Dyad": {
+        "placement": {
+          "diagram": {"iconName": "default", "x1": 10, "y1": 607, "x2": 70, "y2": 667, "rot": 0}
+        }
+      }
+    },
+    "reference": {
+      "Dyad": {
+        "placement": {
+          "diagram": {"iconName": "default", "x1": 120, "y1": 610, "x2": 230, "y2": 720, "rot": 0}
+        }
+      }
+    },
+    "controller": {
+      "Dyad": {
+        "placement": {
+          "diagram": {"iconName": "default", "x1": 270, "y1": 600, "x2": 430, "y2": 760, "rot": 0}
+        }
+      }
+    },
+    "bridge": {
+      "Dyad": {
+        "placement": {
+          "diagram": {"iconName": "default", "x1": 270, "y1": 220, "x2": 430, "y2": 380, "rot": 0}
+        }
+      }
+    },
+    "current_sensor": {
+      "Dyad": {
+        "placement": {
+          "diagram": {"iconName": "default", "x1": 480, "y1": 220, "x2": 640, "y2": 380, "rot": 0}
+        }
+      }
+    },
+    "motor": {
+      "Dyad": {
+        "placement": {
+          "diagram": {"iconName": "default", "x1": 690, "y1": 220, "x2": 850, "y2": 380, "rot": 0}
+        }
+      }
+    },
+    "bench": {
+      "Dyad": {
+        "placement": {
+          "diagram": {"iconName": "default", "x1": 890, "y1": 250, "x2": 990, "y2": 350, "rot": 180}
+        }
+      }
+    },
+    "fixed": {
+      "Dyad": {
+        "placement": {
+          "diagram": {"iconName": "default", "x1": 880, "y1": 420, "x2": 940, "y2": 480, "rot": 0}
+        }
+      }
+    },
+    "id10": {"Dyad": {"edges": [{"S": 1, "M": [], "E": 2}], "renderStyle": "standard"}},
+    "id11": {"Dyad": {"edges": [{"S": 1, "M": [], "E": 2}], "renderStyle": "standard"}},
+    "id12": {
+      "Dyad": {
+        "edges": [
+          {"S": 1, "M": [{"x": 110, "y": 480}, {"x": 98, "y": 480}], "E": -1},
+          {"S": -1, "M": [], "E": 2},
+          {
+            "S": -1,
+            "M": [{"x": 98, "y": 770}, {"x": 245, "y": 770}, {"x": 245, "y": 728}],
+            "E": 3
+          }
+        ],
+        "junctions": [{"x": 98, "y": 692}],
+        "renderStyle": "standard"
+      }
+    },
+    "id13": {"Dyad": {"edges": [{"S": 1, "M": [], "E": 2}], "renderStyle": "standard"}},
+    "id14": {
+      "Dyad": {
+        "edges": [{"S": 1, "M": [{"x": 249, "y": 638}, {"x": 249, "y": 632}], "E": 2}],
+        "renderStyle": "standard"
+      }
+    },
+    "id15": {
+      "Dyad": {
+        "edges": [{"S": 1, "M": [{"x": 249, "y": 665}, {"x": 249, "y": 680}], "E": 2}],
+        "renderStyle": "standard"
+      }
+    },
+    "id16": {"Dyad": {"edges": [{"S": 1, "M": [], "E": 2}], "renderStyle": "standard"}},
+    "id17": {"Dyad": {"edges": [{"S": 1, "M": [], "E": 2}], "renderStyle": "standard"}},
+    "id18": {"Dyad": {"edges": [{"S": 1, "M": [], "E": 2}], "renderStyle": "standard"}},
+    "id19": {"Dyad": {"edges": [{"S": 1, "M": [], "E": 2}], "renderStyle": "standard"}},
+    "id20": {"Dyad": {"edges": [{"S": 1, "M": [], "E": 2}], "renderStyle": "standard"}},
+    "id21": {"Dyad": {"edges": [{"S": 1, "M": [], "E": 2}], "renderStyle": "standard"}},
+    "id22": {"Dyad": {"edges": [{"S": 1, "M": [], "E": 2}], "renderStyle": "standard"}},
+    "id23": {"Dyad": {"edges": [{"S": 1, "M": [], "E": 2}], "renderStyle": "standard"}},
+    "id24": {"Dyad": {"edges": [{"S": 1, "M": [], "E": 2}], "renderStyle": "standard"}},
+    "id25": {
+      "Dyad": {
+        "edges": [{"S": 1, "M": [{"x": 520, "y": 624}], "E": 2}],
+        "renderStyle": "standard"
+      }
+    },
+    "id26": {
+      "Dyad": {
+        "edges": [{"S": 1, "M": [{"x": 560, "y": 652}], "E": 2}],
+        "renderStyle": "standard"
+      }
+    },
+    "id27": {
+      "Dyad": {
+        "edges": [{"S": 1, "M": [{"x": 600, "y": 680}], "E": 2}],
+        "renderStyle": "standard"
+      }
+    },
+    "id28": {
+      "Dyad": {
+        "edges": [{"S": 1, "M": [{"x": 714, "y": 708}], "E": 2}],
+        "renderStyle": "standard"
+      }
+    },
+    "id29": {
+      "Dyad": {
+        "edges": [
+          {"S": 1, "M": [], "E": -1},
+          {"S": -1, "M": [], "E": 2},
+          {
+            "S": -1,
+            "M": [{"x": 746, "y": 810}, {"x": 85, "y": 810}, {"x": 85, "y": 665}],
+            "E": 3
+          }
+        ],
+        "junctions": [{"x": 746, "y": 736}],
+        "renderStyle": "standard"
+      }
+    },
+    "id30": {"Dyad": {"edges": [{"S": 1, "M": [], "E": 2}], "renderStyle": "standard"}},
+    "id31": {
+      "Dyad": {
+        "edges": [
+          {"S": 1, "M": [{"x": 770, "y": 450}], "E": -1},
+          {"S": -1, "M": [], "E": 2},
+          {
+            "S": -1,
+            "M": [{"x": 1005, "y": 450}, {"x": 1005, "y": 190}, {"x": 940, "y": 190}],
+            "E": 3
+          }
+        ],
+        "junctions": [{"x": 910, "y": 450}],
+        "renderStyle": "standard"
+      }
+    }
+  }
+}
+end

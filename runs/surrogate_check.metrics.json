@@ -1,5 +1,5 @@
 {
- "component": "InverterMotorDrive.DriveSurrogate",
+ "component": "InverterMotorDrive.Surrogate.DriveSurrogate",
  "id": "surrogate_check",
  "inputs": {},
  "metrics": {

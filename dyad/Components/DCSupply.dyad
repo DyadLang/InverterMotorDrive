@@ -1,0 +1,120 @@
+"""
+Supplies a constant DC voltage and measures it.
+
+Its negative terminal is grounded.
+"""
+component DCSupply
+  "Positive terminal"
+  dc_p = Pin() {^dc_p}
+  "Negative terminal"
+  dc_n = Pin() {^dc_n}
+  "Measured voltage"
+  v_dc = RealOutput() {^v_dc}
+  voltage = BlockComponents.Sources.Constant(k = V) {^voltage}
+  source = ElectricalComponents.Analog.Sources.VoltageSource() {^source}
+  ground = ElectricalComponents.Analog.Basic.Ground() {^ground}
+  sensor = ElectricalComponents.Analog.Sensors.VoltageSensor() {^sensor}
+  "Supply voltage"
+  parameter V::Voltage
+relations
+  connect(voltage.y, source.V) {^id8}
+  connect(source.p, sensor.p, dc_p) {^id9}
+  connect(source.n, sensor.n, ground.g, dc_n) {^id10}
+  connect(sensor.v, v_dc) {^id11}
+metadata {
+  "Dyad": {
+    "icons": {"default": "dyad://InverterMotorDrive/DCSupply.svg"},
+    "labels": [{"label": "$(instance)", "x": 500, "y": -120, "rot": 0}]
+  },
+  "_links": {
+    "dc_p": {
+      "Dyad": {
+        "placement": {
+          "icon": {"iconName": "pos", "x1": 950, "y1": 150, "x2": 1050, "y2": 250, "rot": 0},
+          "diagram": {"iconName": "pos", "x1": 950, "y1": 150, "x2": 1050, "y2": 250, "rot": 0}
+        }
+      }
+    },
+    "dc_n": {
+      "Dyad": {
+        "placement": {
+          "icon": {"iconName": "neg", "x1": 950, "y1": 750, "x2": 1050, "y2": 850, "rot": 0},
+          "diagram": {"iconName": "neg", "x1": 950, "y1": 750, "x2": 1050, "y2": 850, "rot": 0}
+        }
+      }
+    },
+    "v_dc": {
+      "Dyad": {
+        "placement": {
+          "icon": {"iconName": "output", "x1": 450, "y1": 1000, "x2": 550, "y2": 1100, "rot": 90},
+          "diagram": {"iconName": "output", "x1": 450, "y1": 1000, "x2": 550, "y2": 1100, "rot": 90}
+        }
+      }
+    },
+    "voltage": {
+      "Dyad": {
+        "placement": {
+          "diagram": {"iconName": "default", "x1": 760, "y1": 450, "x2": 860, "y2": 550, "rot": 180}
+        }
+      }
+    },
+    "source": {
+      "Dyad": {
+        "placement": {
+          "diagram": {"iconName": "default", "x1": 500, "y1": 440, "x2": 620, "y2": 560, "rot": 90}
+        }
+      }
+    },
+    "ground": {
+      "Dyad": {
+        "placement": {
+          "diagram": {"iconName": "default", "x1": 510, "y1": 860, "x2": 610, "y2": 960, "rot": 0}
+        }
+      }
+    },
+    "sensor": {
+      "Dyad": {
+        "placement": {
+          "diagram": {"iconName": "default", "x1": 250, "y1": 440, "x2": 370, "y2": 560, "rot": 90}
+        }
+      }
+    },
+    "id8": {"Dyad": {"edges": [{"S": 1, "M": [], "E": 2}], "renderStyle": "standard"}},
+    "id9": {
+      "Dyad": {
+        "edges": [
+          {"S": 1, "M": [], "E": -1},
+          {"S": -1, "M": [{"x": 310, "y": 200}], "E": 2},
+          {"S": -1, "M": [], "E": 3}
+        ],
+        "junctions": [{"x": 560, "y": 200}],
+        "renderStyle": "standard"
+      }
+    },
+    "id10": {
+      "Dyad": {
+        "edges": [
+          {"S": 1, "M": [], "E": -1},
+          {"S": -1, "M": [{"x": 310, "y": 800}], "E": 2},
+          {"S": -1, "M": [], "E": 3},
+          {"S": -1, "M": [], "E": 4}
+        ],
+        "junctions": [{"x": 560, "y": 800}],
+        "renderStyle": "standard"
+      }
+    },
+    "id11": {
+      "Dyad": {
+        "edges": [
+          {
+            "S": 1,
+            "M": [{"x": 120, "y": 500}, {"x": 120, "y": 940}, {"x": 500, "y": 940}],
+            "E": 2
+          }
+        ],
+        "renderStyle": "standard"
+      }
+    }
+  }
+}
+end

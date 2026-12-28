@@ -1,0 +1,17 @@
+"""
+Switches with a 650 V, 75 A silicon IGBT and its diode, onsemi FGH75T65SHDTL4.
+
+Typical datasheet values at 25 °C. The straight line for the IGBT goes through 1.34 V at 40 A and
+1.60 V at 75 A. The line for the diode goes through 1.25 V at 20 A and 1.80 V at 75 A. The
+switching energy is 2.62 mJ for one turn-on and one turn-off at 75 A and 400 V.
+"""
+component IGBTBridge
+  extends SwitchingBridge(V_on = 1.04, R_on = 7.4e-3, reverse_channel = false, V_f = 1.05, R_f = 10e-3, E_sw = 34.9e-6)
+relations
+metadata {
+  "Dyad": {
+    "icons": {"default": "dyad://InverterMotorDrive/IGBTBridge.svg"},
+    "labels": [{"label": "$(instance)", "x": 500, "y": -120, "rot": 0}]
+  }
+}
+end

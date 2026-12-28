@@ -1,0 +1,159 @@
+"""
+Switches three legs with triangle PWM and dead time.
+
+The device data are parameters. `SiCBridge` and `IGBTBridge` set them for two real devices.
+"""
+component SwitchingBridge
+  extends InverterMotorDrive.Interfaces.PartialThreePhaseBridge()
+  carrier = TriangleCarrier(f_sw = f_sw) {^carrier}
+  leg_a = SwitchingLeg(V_on = V_on, R_on = R_on, V_f = V_f, R_f = R_f, reverse_channel = reverse_channel, d_dead = t_dead * f_sw) {^leg_a}
+  leg_b = SwitchingLeg(V_on = V_on, R_on = R_on, V_f = V_f, R_f = R_f, reverse_channel = reverse_channel, d_dead = t_dead * f_sw) {^leg_b}
+  leg_c = SwitchingLeg(V_on = V_on, R_on = R_on, V_f = V_f, R_f = R_f, reverse_channel = reverse_channel, d_dead = t_dead * f_sw) {^leg_c}
+  "Voltage across a conducting switch at zero current. 0 for a MOSFET"
+  parameter V_on::Voltage
+  "True if the switch also conducts in reverse, like a MOSFET. An IGBT leaves that to its diode"
+  parameter reverse_channel::Boolean
+  "Time in which both switches of a leg are off"
+  parameter t_dead::Time = 0.5e-6
+  "Diode voltage at zero current"
+  parameter V_f::Voltage
+  "Diode resistance"
+  parameter R_f::Resistance
+relations
+  connect(dc_p, leg_a.dc_p, leg_b.dc_p, leg_c.dc_p) {^id5}
+  connect(dc_n, leg_a.dc_n, leg_b.dc_n, leg_c.dc_n) {^id6}
+  connect(leg_a.ac, a) {^id7}
+  connect(leg_b.ac, b) {^id8}
+  connect(leg_c.ac, c) {^id9}
+  connect(duty_a, leg_a.duty) {^id10}
+  connect(duty_b, leg_b.duty) {^id11}
+  connect(duty_c, leg_c.duty) {^id12}
+  connect(carrier.y, leg_a.carrier, leg_b.carrier, leg_c.carrier) {^id13}
+metadata {
+  "Dyad": {
+    "icons": {"default": "dyad://InverterMotorDrive/SwitchingBridge.svg"},
+    "labels": [{"label": "$(instance)", "x": 500, "y": -120, "rot": 0}]
+  },
+  "_links": {
+    "carrier": {
+      "Dyad": {
+        "placement": {
+          "diagram": {"iconName": "default", "x1": 60, "y1": 420, "x2": 170, "y2": 530, "rot": 0}
+        }
+      }
+    },
+    "leg_a": {
+      "Dyad": {
+        "placement": {
+          "diagram": {"iconName": "default", "x1": 330, "y1": 250, "x2": 460, "y2": 380, "rot": 0}
+        }
+      }
+    },
+    "leg_b": {
+      "Dyad": {
+        "placement": {
+          "diagram": {"iconName": "default", "x1": 540, "y1": 430, "x2": 670, "y2": 560, "rot": 0}
+        }
+      }
+    },
+    "leg_c": {
+      "Dyad": {
+        "placement": {
+          "diagram": {"iconName": "default", "x1": 750, "y1": 610, "x2": 880, "y2": 740, "rot": 0}
+        }
+      }
+    },
+    "id5": {
+      "Dyad": {
+        "edges": [
+          {"S": 1, "M": [], "E": -1},
+          {"S": -1, "M": [], "E": 2},
+          {"S": -1, "M": [], "E": -2},
+          {"S": -2, "M": [], "E": 3},
+          {"S": -2, "M": [{"x": 815, "y": 200}], "E": 4}
+        ],
+        "junctions": [{"x": 395, "y": 200}, {"x": 605, "y": 200}],
+        "renderStyle": "standard"
+      }
+    },
+    "id6": {
+      "Dyad": {
+        "edges": [
+          {"S": 1, "M": [{"x": 60, "y": 800}, {"x": 60, "y": 900}], "E": -1},
+          {"S": -1, "M": [], "E": 2},
+          {"S": -1, "M": [], "E": -2},
+          {"S": -2, "M": [], "E": 3},
+          {"S": -2, "M": [{"x": 815, "y": 900}], "E": 4}
+        ],
+        "junctions": [{"x": 395, "y": 900}, {"x": 605, "y": 900}],
+        "renderStyle": "standard"
+      }
+    },
+    "id7": {
+      "Dyad": {
+        "edges": [
+          {
+            "S": 1,
+            "M": [
+              {"x": 920, "y": 315},
+              {"x": 920, "y": 240},
+              {"x": 980, "y": 240},
+              {"x": 980, "y": 200}
+            ],
+            "E": 2
+          }
+        ],
+        "renderStyle": "standard"
+      }
+    },
+    "id8": {
+      "Dyad": {
+        "edges": [{"S": 1, "M": [{"x": 960, "y": 495}, {"x": 960, "y": 500}], "E": 2}],
+        "renderStyle": "standard"
+      }
+    },
+    "id9": {
+      "Dyad": {
+        "edges": [{"S": 1, "M": [{"x": 960, "y": 675}, {"x": 960, "y": 800}], "E": 2}],
+        "renderStyle": "standard"
+      }
+    },
+    "id10": {
+      "Dyad": {
+        "edges": [{"S": 1, "M": [{"x": 250, "y": 289}], "E": 2}],
+        "renderStyle": "standard"
+      }
+    },
+    "id11": {
+      "Dyad": {
+        "edges": [{"S": 1, "M": [{"x": 500, "y": 469}], "E": 2}],
+        "renderStyle": "standard"
+      }
+    },
+    "id12": {
+      "Dyad": {
+        "edges": [
+          {
+            "S": 1,
+            "M": [{"x": 750, "y": 990}, {"x": 710, "y": 990}, {"x": 710, "y": 649}],
+            "E": 2
+          }
+        ],
+        "renderStyle": "standard"
+      }
+    },
+    "id13": {
+      "Dyad": {
+        "edges": [
+          {"S": 1, "M": [], "E": -1},
+          {"S": -1, "M": [{"x": 210, "y": 341}], "E": 2},
+          {"S": -1, "M": [{"x": 210, "y": 521}], "E": 3},
+          {"S": -1, "M": [{"x": 210, "y": 701}], "E": 4}
+        ],
+        "junctions": [{"x": 210, "y": 475}],
+        "renderStyle": "standard"
+      }
+    }
+  }
+}
+end

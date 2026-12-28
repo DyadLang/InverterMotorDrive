@@ -1,5 +1,5 @@
 {
- "component": "InverterMotorDrive.SwitchingMotorDrive",
+ "component": "InverterMotorDrive.Examples.SwitchingMotorDrive",
  "id": "low_Lq_20",
  "inputs": {
   "Lq": 0.00032,

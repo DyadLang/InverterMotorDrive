@@ -1,11 +1,11 @@
 {
- "component": "InverterMotorDrive.DriveSurrogate",
+ "component": "InverterMotorDrive.Surrogate.DriveSurrogate",
  "id": "surrogate",
  "inputs": {},
  "metrics": {
   "averaged_solve_ms_per_ms": {
    "unit": "ms",
-   "value": 1.1153237599999999
+   "value": 1.2790645999999999
   },
   "current_error_percent": {
    "unit": "%",
@@ -25,19 +25,19 @@
   },
   "solve_ms_per_ms": {
    "unit": "ms",
-   "value": 0.2945452
+   "value": 0.309257375
   },
   "speedup": {
    "unit": "-",
-   "value": 216.39095816193915
+   "value": 209.18609725960454
   },
   "speedup_averaged": {
    "unit": "-",
-   "value": 3.786596284712838
+   "value": 4.135922708391352
   },
   "switching_solve_ms_per_ms": {
    "unit": "ms",
-   "value": 63.73691805
+   "value": 64.692343325
   },
   "torque_error": {
    "unit": "N m",

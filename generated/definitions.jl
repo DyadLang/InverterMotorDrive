@@ -8,8 +8,6 @@ using ModelingToolkit
 import Markdown
 using ModelingToolkit: t_nounits as t
 using OrdinaryDiffEqDefault
-using DyadInterface: ODEAlg, DEVerbosity, OptimizationLevel, SpecializationLevel
-using ModelingToolkit: SymbolicT, toggle_namespacing
 using RuntimeGeneratedFunctions
 RuntimeGeneratedFunctions.init(@__MODULE__)
 
@@ -219,46 +217,3 @@ component.
   return System(Equation[], t, __vars, __params; name, metadata = __metadata)
 end
 
-
-include("AveragedBridge_definition.jl")
-include("AveragedTransient_definition.jl")
-include("BuckController_definition.jl")
-include("BuckModulator_definition.jl")
-include("BuckTransient_definition.jl")
-include("CurrentLoopTransient_definition.jl")
-include("CurrentLoop_definition.jl")
-include("DCSupply_definition.jl")
-include("DLoopMargins_definition.jl")
-include("DriveSurrogateCore_definition.jl")
-include("DriveSurrogateOutputs_definition.jl")
-include("DriveSurrogate_definition.jl")
-include("FieldOrientedController_definition.jl")
-include("FieldOrientedCore_definition.jl")
-include("GateChargeBench_definition.jl")
-include("GateChargeTransient_definition.jl")
-include("GateDriver_definition.jl")
-include("IGBTBridge_definition.jl")
-include("IGBTMotorDrive_definition.jl")
-include("IGBTTransient_definition.jl")
-include("LoadStep_definition.jl")
-include("MotorDrive_definition.jl")
-include("OutputFilter_definition.jl")
-include("PhaseCurrentSensor_definition.jl")
-include("PowerMOSFET_definition.jl")
-include("ProfileDrive_definition.jl")
-include("ProfileTransient_definition.jl")
-include("QLoopMargins_definition.jl")
-include("RecoveryBench_definition.jl")
-include("RecoveryTransient_definition.jl")
-include("SiCBridge_definition.jl")
-include("SpeedRamp_definition.jl")
-include("SurrogateBench_definition.jl")
-include("SurrogateTransient_definition.jl")
-include("SwitchingBridge_definition.jl")
-include("SwitchingLeg_definition.jl")
-include("SwitchingMotorDrive_definition.jl")
-include("SwitchingTransient_definition.jl")
-include("SynchronousBuck_definition.jl")
-include("ThreePhasePMSM_definition.jl")
-include("TorqueLevels_definition.jl")
-include("TriangleCarrier_definition.jl")

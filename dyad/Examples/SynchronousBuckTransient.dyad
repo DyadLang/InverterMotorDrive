@@ -1,0 +1,16 @@
+"""
+Runs the cold start, soft start and load step of the buck converter.
+
+The solver and its tolerances are the defaults. The run takes about 920000 steps, close to the
+default limit of one million, so `maxiters` leaves room for a longer run or a higher switching
+frequency.
+"""
+analysis SynchronousBuckTransient
+  extends TransientAnalysis(stop = 2e-3, maxiters = 10000000)
+  "Current that the load step adds"
+  parameter I_step::Current = 5
+  "Dead time"
+  parameter t_dead::Time = 40e-9
+  model = SynchronousBuck(I_step = I_step, t_dead = t_dead)
+relations
+end

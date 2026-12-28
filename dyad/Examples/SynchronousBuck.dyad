@@ -1,0 +1,189 @@
+"""
+Demonstrates a synchronous buck converter, 48 V to 12 V, with device-level MOSFETs.
+
+It starts with no charge in the output capacitor, follows a soft start of 1 ms and gets a load step
+from 5 A to 10 A at 1.5 ms. The output settles at 12 V.
+"""
+example component SynchronousBuck
+  supply = InverterMotorDrive.Components.DCSupply(V = V_in) {^supply}
+  high = InverterMotorDrive.Buck.PowerMOSFET(v_start = V_in) {^high}
+  low = InverterMotorDrive.Buck.PowerMOSFET() {^low}
+  driver_high = InverterMotorDrive.Buck.GateDriver() {^driver_high}
+  driver_low = InverterMotorDrive.Buck.GateDriver() {^driver_low}
+  filter = InverterMotorDrive.Buck.OutputFilter() {^filter}
+  load = InverterMotorDrive.Buck.LoadStep(I_step = I_step) {^load}
+  controller = InverterMotorDrive.Buck.BuckController() {^controller}
+  modulator = InverterMotorDrive.Buck.BuckModulator(f_sw = f_sw, t_dead = t_dead) {^modulator}
+  "Supply voltage"
+  parameter V_in::Voltage = 48
+  "Switching frequency"
+  parameter f_sw::Frequency = 200e3
+  "Dead time"
+  parameter t_dead::Time = 40e-9
+  "Current that the load step adds"
+  parameter I_step::Current = 5
+relations
+  connect(supply.dc_p, high.d) {^id10}
+  connect(high.s, low.d, filter.sw, driver_high.s) {^id11}
+  connect(supply.dc_n, low.s, filter.gnd, load.n, driver_low.s) {^id12}
+  connect(driver_high.g, high.g) {^id13}
+  connect(driver_low.g, low.g) {^id14}
+  connect(filter.out, load.p) {^id15}
+  connect(filter.v_out, controller.v_out) {^id16}
+  connect(controller.duty, modulator.duty) {^id17}
+  connect(modulator.high, driver_high.on) {^id18}
+  connect(modulator.low, driver_low.on) {^id19}
+metadata {
+  "Dyad": {
+    "icons": {"default": "dyad://InverterMotorDrive/SynchronousBuck.svg"},
+    "tests": {
+      "case1": {
+        "stop": 0.0012,
+        "solver": "Auto",
+        "abstol": 1e-06,
+        "reltol": 1e-06,
+        "atol": {"filter.v_out": 0.12},
+        "expect": {"final": {"filter.v_out": 12}}
+      }
+    }
+  },
+  "_links": {
+    "supply": {
+      "Dyad": {
+        "placement": {
+          "diagram": {"iconName": "default", "x1": 30, "y1": 220, "x2": 190, "y2": 380, "rot": 0}
+        }
+      }
+    },
+    "high": {
+      "Dyad": {
+        "placement": {
+          "diagram": {"iconName": "default", "x1": 420, "y1": 110, "x2": 530, "y2": 220, "rot": 0}
+        }
+      }
+    },
+    "low": {
+      "Dyad": {
+        "placement": {
+          "diagram": {"iconName": "default", "x1": 420, "y1": 300, "x2": 530, "y2": 410, "rot": 0}
+        }
+      }
+    },
+    "driver_high": {
+      "Dyad": {
+        "placement": {
+          "diagram": {"iconName": "default", "x1": 270, "y1": 115, "x2": 370, "y2": 215, "rot": 0}
+        }
+      }
+    },
+    "driver_low": {
+      "Dyad": {
+        "placement": {
+          "diagram": {"iconName": "default", "x1": 270, "y1": 305, "x2": 370, "y2": 405, "rot": 0}
+        }
+      }
+    },
+    "filter": {
+      "Dyad": {
+        "placement": {
+          "diagram": {"iconName": "default", "x1": 620, "y1": 190, "x2": 760, "y2": 330, "rot": 0}
+        }
+      }
+    },
+    "load": {
+      "Dyad": {
+        "placement": {
+          "diagram": {"iconName": "default", "x1": 850, "y1": 290, "x2": 950, "y2": 390, "rot": 0}
+        }
+      }
+    },
+    "controller": {
+      "Dyad": {
+        "placement": {
+          "diagram": {"iconName": "default", "x1": 480, "y1": 570, "x2": 610, "y2": 700, "rot": 0}
+        }
+      }
+    },
+    "modulator": {
+      "Dyad": {
+        "placement": {
+          "diagram": {"iconName": "default", "x1": 220, "y1": 570, "x2": 350, "y2": 700, "rot": 0}
+        }
+      }
+    },
+    "id10": {
+      "Dyad": {
+        "edges": [
+          {
+            "S": 1,
+            "M": [{"x": 215, "y": 252}, {"x": 215, "y": 60}, {"x": 475, "y": 60}],
+            "E": 2
+          }
+        ],
+        "renderStyle": "standard"
+      }
+    },
+    "id11": {
+      "Dyad": {
+        "edges": [
+          {"S": 1, "M": [], "E": -1},
+          {"S": -1, "M": [], "E": -2},
+          {"S": -2, "M": [], "E": 2},
+          {"S": -2, "M": [], "E": 3},
+          {"S": -1, "M": [{"x": 395, "y": 240}, {"x": 395, "y": 205}], "E": 4}
+        ],
+        "junctions": [{"x": 475, "y": 240}, {"x": 475, "y": 260}],
+        "renderStyle": "standard"
+      }
+    },
+    "id12": {
+      "Dyad": {
+        "edges": [
+          {"S": 1, "M": [{"x": 215, "y": 348}, {"x": 215, "y": 480}], "E": -2},
+          {"S": 2, "M": [], "E": -1},
+          {"S": -1, "M": [], "E": -2},
+          {"S": -2, "M": [], "E": -3},
+          {"S": -3, "M": [], "E": 3},
+          {"S": -3, "M": [{"x": 900, "y": 480}], "E": 4},
+          {"S": -1, "M": [{"x": 395, "y": 430}, {"x": 395, "y": 395}], "E": 5}
+        ],
+        "junctions": [{"x": 475, "y": 430}, {"x": 475, "y": 480}, {"x": 662, "y": 480}],
+        "renderStyle": "standard"
+      }
+    },
+    "id13": {"Dyad": {"edges": [{"S": 1, "M": [], "E": 2}], "renderStyle": "standard"}},
+    "id14": {"Dyad": {"edges": [{"S": 1, "M": [], "E": 2}], "renderStyle": "standard"}},
+    "id15": {
+      "Dyad": {
+        "edges": [{"S": 1, "M": [{"x": 900, "y": 260}], "E": 2}],
+        "renderStyle": "standard"
+      }
+    },
+    "id16": {
+      "Dyad": {
+        "edges": [{"S": 1, "M": [{"x": 732, "y": 635}], "E": 2}],
+        "renderStyle": "standard"
+      }
+    },
+    "id17": {"Dyad": {"edges": [{"S": 1, "M": [], "E": 2}], "renderStyle": "standard"}},
+    "id18": {
+      "Dyad": {
+        "edges": [{"S": 1, "M": [{"x": 246, "y": 165}], "E": 2}],
+        "renderStyle": "standard"
+      }
+    },
+    "id19": {
+      "Dyad": {
+        "edges": [
+          {
+            "S": 1,
+            "M": [{"x": 272, "y": 520}, {"x": 258, "y": 520}, {"x": 258, "y": 355}],
+            "E": 2
+          }
+        ],
+        "renderStyle": "standard"
+      }
+    }
+  }
+}
+end

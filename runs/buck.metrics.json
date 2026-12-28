@@ -1,5 +1,5 @@
 {
- "component": "InverterMotorDrive.SynchronousBuck",
+ "component": "InverterMotorDrive.Examples.SynchronousBuck",
  "id": "buck",
  "inputs": {},
  "metrics": {
@@ -85,7 +85,7 @@
   },
   "repeat_time_s": {
    "unit": "s",
-   "value": 14.668501992
+   "value": 14.746379031
   },
   "solver_steps": {
    "unit": "-",
@@ -93,7 +93,7 @@
   },
   "wait_time_s": {
    "unit": "s",
-   "value": 26.991918556
+   "value": 28.068674441
   },
   "winding_loss_10A": {
    "unit": "W",

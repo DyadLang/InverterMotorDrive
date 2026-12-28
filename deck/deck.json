@@ -3,9 +3,9 @@
  "call": "discovery",
  "forbidden_words": [],
  "typed_numbers": {
-  "32 N·m": "torque request, dyad/drive.dyad",
-  "3000 rpm": "bench speed, dyad/drive.dyad",
-  "400 V": "supply, dyad/drive.dyad",
+  "32 N·m": "torque request, dyad/Interfaces/PartialDriveData.dyad",
+  "3000 rpm": "bench speed, dyad/Interfaces/PartialDriveData.dyad",
+  "400 V": "supply, dyad/Interfaces/PartialDriveData.dyad",
   "200 W": "loss budget, demo.json acceptance",
   "10 %": "ripple limit, demo.json acceptance",
   "45°": "margin limit, demo.json acceptance",
@@ -16,19 +16,19 @@
   "23 s": "measured, runs/live_change.log",
   "0.5 %": "tolerance in test/runtests.jl, Settings",
   "1e-8": "test/runtests.jl",
-  "0.5 µs": "dyad/analyses.dyad",
+  "0.5 µs": "dyad/Examples/SwitchingMotorDriveTransient.dyad",
   "0.2 µs": "test/runtests.jl",
   "10 kW": "32 N·m at 3000 rpm",
-  "25 ms": "simulated time, dyad/analyses.dyad",
+  "25 ms": "simulated time, dyad/Examples/MotorDriveTransient.dyad",
   "10 to 20 kHz": "inputs of the runs",
-  "1.5": "delay in sample periods, dyad/margins.dyad",
+  "1.5": "delay in sample periods, dyad/Examples/CurrentLoop.dyad",
   "10, 12, 16 and 20 kHz": "inputs of the runs",
   "25 °C": "condition of the datasheet values",
   "12 A": "largest difference in runs/loop_10k.csv",
   "175 °C": "condition of the datasheet values",
   "16e3": "input of the run",
   "650 V": "rating, both datasheets",
-  "20 ms": "start of the last electrical period, dyad/analyses.dyad",
+  "20 ms": "start of the last electrical period, dyad/Examples/MotorDriveTransient.dyad",
   "19 mΩ": "typical on-resistance, datasheet",
   "1.60 V": "typical saturation voltage, datasheet",
   "75 A": "condition of the datasheet value"
@@ -152,7 +152,7 @@
    "eyebrow": "Model representation",
    "title": "The diagram and the source code define the same model",
    "model": "MotorDrive",
-   "source": "dyad/drive.dyad",
+   "source": "dyad/Examples/MotorDrive.dyad",
    "alt": "Dyad model of a motor drive with supply, bridge, current sensor, motor and controller",
    "parts": [
     {
@@ -164,7 +164,7 @@
       19
      ],
      "say": "Converts the DC supply voltage to three phase voltages. The averaged bridge and the two switching bridges have the same connections.",
-     "code": "bridge::ThreePhaseBridge = AveragedBridge(f_sw = f_sw) {^bridge}",
+     "code": "bridge::InverterMotorDrive.Interfaces.PartialThreePhaseBridge = InverterMotorDrive.Components.AveragedBridge(f_sw = f_sw) {^bridge}",
      "ask": "Replace the averaged bridge with the SiC bridge."
     },
     {
@@ -176,7 +176,7 @@
       24
      ],
      "say": "Operates at a fixed sample time. The controller measures three phase currents and calculates three duty cycles.",
-     "code": "controller = FieldOrientedController(Ts = 1 / f_sw, w_bw = w_bw, p = p, Rs = Rs, Ld = Ld, Lq = Lq, psi_m = psi_m) {^controller}",
+     "code": "controller = InverterMotorDrive.Components.FieldOrientedController(final Ts = 1 / f_sw, w_bw = w_bw, p = p, Rs = Rs, Ld = Ld, Lq = Lq, psi_m = psi_m) {^controller}",
      "ask": "Show where the controller uses the rotor angle."
     },
     {
@@ -188,7 +188,7 @@
       19
      ],
      "say": "A three-phase permanent-magnet motor. The motor and the controller use the same parameter values.",
-     "code": "motor = ThreePhasePMSM(i_d = initial 0, i_q = initial 0, p = p, Rs = Rs, Ld = Ld, Lq = Lq, psi_m = psi_m) {^motor}",
+     "code": "motor = InverterMotorDrive.Components.ThreePhasePMSM(i_d(initial = 0), i_q(initial = 0), p = p, Rs = Rs, Ld = Ld, Lq = Lq, psi_m = psi_m) {^motor}",
      "ask": "Change the magnet flux and repeat the torque step."
     }
    ]
@@ -313,7 +313,7 @@
     }
    },
    "form": "agent",
-   "action": "In InverterMotorDrive, replace IGBTBridge with SiCBridge in IGBTMotorDrive. Compile the model and run IGBTTransient with f_sw = 16e3. Report the mean inverter loss and the torque ripple from 20 ms to 25 ms."
+   "action": "In InverterMotorDrive, replace IGBTBridge with SiCBridge in IGBTMotorDrive. Compile the model and run IGBTMotorDriveTransient with f_sw = 16e3. Report the mean inverter loss and the torque ripple from 20 ms to 25 ms."
   },
   {
    "type": "explore",

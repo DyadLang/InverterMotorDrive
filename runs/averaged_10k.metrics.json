@@ -1,5 +1,5 @@
 {
- "component": "InverterMotorDrive.MotorDrive",
+ "component": "InverterMotorDrive.Examples.MotorDrive",
  "id": "averaged_10k",
  "inputs": {
   "f_sw": 10000.0
@@ -23,7 +23,7 @@
   },
   "repeat_time_s": {
    "unit": "s",
-   "value": 12.194317465
+   "value": 12.86348522
   },
   "solver_steps": {
    "unit": "-",
@@ -43,7 +43,7 @@
   },
   "wait_time_s": {
    "unit": "s",
-   "value": 49.868929801
+   "value": 51.895684705
   }
  }
 }

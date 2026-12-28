@@ -1,5 +1,5 @@
 {
- "component": "InverterMotorDrive.IGBTMotorDrive",
+ "component": "InverterMotorDrive.Examples.IGBTMotorDrive",
  "id": "hot_igbt_16k",
  "inputs": {
   "bridge₊E_sw": 5.5333333333333334e-5,

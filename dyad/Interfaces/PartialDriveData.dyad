@@ -1,0 +1,36 @@
+"""
+Holds the data of the drive, entered once.
+
+The motor, the controller and the margin model all use these values. The data of the power device
+are in the bridge: `SiCBridge`, `IGBTBridge` or `AveragedBridge`.
+"""
+partial component PartialDriveData
+  "Switching frequency in Hz. The controller samples once per switching period"
+  structural parameter f_sw::Real = 10e3
+  "DC supply voltage"
+  parameter V_dc::Voltage = 400
+  "Requested torque after the step"
+  parameter torque::Torque = 32
+  "Time of the torque step"
+  parameter t_step::Time = 5e-3
+  "Speed that the test bench holds"
+  parameter w_bench::AngularVelocity = 3000 * 2 * pi / 60
+  "Current-loop bandwidth"
+  parameter w_bw::AngularVelocity = 2 * pi * 500
+  "Peak phase current limit"
+  parameter i_max::Current = 90
+  "Number of pole pairs"
+  parameter p::Real = 4
+  "Phase resistance"
+  parameter Rs::Resistance = 0.05
+  "Direct-axis inductance"
+  parameter Ld::Inductance = 0.2e-3
+  "Quadrature-axis inductance"
+  parameter Lq::Inductance = 0.4e-3
+  "Magnet flux linkage, peak"
+  parameter psi_m::MagneticFlux = 0.08
+relations
+metadata {
+  "Dyad": {"icons": {"default": "dyad://InverterMotorDrive/PartialDriveData.svg"}}
+}
+end

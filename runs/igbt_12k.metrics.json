@@ -1,5 +1,5 @@
 {
- "component": "InverterMotorDrive.IGBTMotorDrive",
+ "component": "InverterMotorDrive.Examples.IGBTMotorDrive",
  "id": "igbt_12k",
  "inputs": {
   "f_sw": 12000.0
@@ -31,7 +31,7 @@
   },
   "repeat_time_s": {
    "unit": "s",
-   "value": 13.104344416
+   "value": 13.785421245
   },
   "solver_steps": {
    "unit": "-",
@@ -51,7 +51,7 @@
   },
   "wait_time_s": {
    "unit": "s",
-   "value": 13.85277048
+   "value": 14.174140042
   }
  }
 }

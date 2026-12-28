@@ -1,0 +1,22 @@
+"Generates a triangle wave between 0 and 1 for pulse-width modulation, starting at 0."
+component TriangleCarrier
+  "Carrier signal"
+  y = RealOutput() {^y}
+  "Carrier frequency"
+  parameter f_sw::Frequency
+relations
+  y = acos(cos(2 * pi * f_sw * time)) / pi
+metadata {
+  "Dyad": {"icons": {"default": "dyad://InverterMotorDrive/TriangleCarrier.svg"}},
+  "_links": {
+    "y": {
+      "Dyad": {
+        "placement": {
+          "icon": {"iconName": "output", "x1": 1000, "y1": 450, "x2": 1100, "y2": 550, "rot": 0},
+          "diagram": {"iconName": "output", "x1": 1000, "y1": 450, "x2": 1100, "y2": 550, "rot": 0}
+        }
+      }
+    }
+  }
+}
+end

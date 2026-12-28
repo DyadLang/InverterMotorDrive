@@ -1,5 +1,5 @@
 {
- "component": "InverterMotorDrive.SynchronousBuck",
+ "component": "InverterMotorDrive.Examples.SynchronousBuck",
  "id": "buck_dead_0ns",
  "inputs": {
   "t_dead": 0.0

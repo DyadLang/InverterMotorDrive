@@ -1,0 +1,33 @@
+"""
+Demonstrates the switching drive with a torque profile and a speed ramp.
+
+These runs give the data for the fit and the check of `DriveSurrogate`. The torque ends at the last
+level, 32 N m in the default profile. Limit the solver step to 0.5 µs, as `ProfileDriveTransient`
+does: at low speed the solver can otherwise step over a whole pulse.
+"""
+example component ProfileDrive
+  extends MotorDrive(bridge = InverterMotorDrive.Components.SiCBridge(f_sw = f_sw), request = InverterMotorDrive.Surrogate.TorqueLevels(levels = levels), bench = InverterMotorDrive.Surrogate.SpeedRamp(w_start = w_start, w_end = w_end))
+  "Torque levels"
+  parameter levels::Torque[8]
+  "Speed at the start"
+  parameter w_start::AngularVelocity
+  "Speed at the end"
+  parameter w_end::AngularVelocity
+relations
+metadata {
+  "Dyad": {
+    "icons": {"default": "dyad://InverterMotorDrive/ProfileDrive.svg"},
+    "tests": {
+      "case1": {
+        "stop": 0.04,
+        "solver": "Auto",
+        "abstol": 1e-06,
+        "reltol": 1e-06,
+        "params": {"levels": [0, 20, -10, 35, 5, -30, 15, 32], "w_start": 50, "w_end": 300},
+        "atol": {"motor.tau_em": 2.5},
+        "expect": {"final": {"motor.tau_em": 32}}
+      }
+    }
+  }
+}
+end

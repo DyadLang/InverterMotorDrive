@@ -1,0 +1,104 @@
+"Computes torque, loss and phase currents from the two currents of the surrogate."
+component DriveSurrogateOutputs
+  extends InverterMotorDrive.Interfaces.PartialDriveSurrogateData()
+  "Direct-axis current"
+  i_d = RealInput() {^i_d}
+  "Quadrature-axis current"
+  i_q = RealInput() {^i_q}
+  "Speed of the motor"
+  w = RealInput() {^w}
+  "Torque of the motor"
+  tau = RealOutput() {^tau}
+  "Loss of the inverter"
+  P_loss = RealOutput() {^P_loss}
+  "Phase a current"
+  i_a = RealOutput() {^i_a}
+  "Phase b current"
+  i_b = RealOutput() {^i_b}
+  "Phase c current"
+  i_c = RealOutput() {^i_c}
+  "Number of pole pairs"
+  parameter p::Real = 4
+  "Electrical angle"
+  variable theta::Angle
+  "Size of the current"
+  variable a::Current
+relations
+  initial theta = 0
+  der(theta) = p * w
+  a = sqrt(i_d ^ 2 + i_q ^ 2)
+  tau = i_q * (k_torque[1] + k_torque[2] * i_d)
+  P_loss = a * (k_loss[1] + k_loss[3] * w / 314.16) + a ^ 2 * (k_loss[2] + k_loss[4] * w / 314.16)
+  i_a = i_d * cos(theta) - i_q * sin(theta)
+  i_b = i_d * cos(theta - 2 * pi / 3) - i_q * sin(theta - 2 * pi / 3)
+  i_c = i_d * cos(theta + 2 * pi / 3) - i_q * sin(theta + 2 * pi / 3)
+metadata {
+  "Dyad": {"icons": {"default": "dyad://InverterMotorDrive/DriveSurrogateOutputs.svg"}},
+  "_links": {
+    "i_d": {
+      "Dyad": {
+        "placement": {
+          "icon": {"iconName": "input", "x1": -100, "y1": 150, "x2": 0, "y2": 250, "rot": 0},
+          "diagram": {"iconName": "input", "x1": -100, "y1": 150, "x2": 0, "y2": 250, "rot": 0}
+        }
+      }
+    },
+    "i_q": {
+      "Dyad": {
+        "placement": {
+          "icon": {"iconName": "input", "x1": -100, "y1": 450, "x2": 0, "y2": 550, "rot": 0},
+          "diagram": {"iconName": "input", "x1": -100, "y1": 450, "x2": 0, "y2": 550, "rot": 0}
+        }
+      }
+    },
+    "w": {
+      "Dyad": {
+        "placement": {
+          "icon": {"iconName": "input", "x1": -100, "y1": 750, "x2": 0, "y2": 850, "rot": 0},
+          "diagram": {"iconName": "input", "x1": -100, "y1": 750, "x2": 0, "y2": 850, "rot": 0}
+        }
+      }
+    },
+    "tau": {
+      "Dyad": {
+        "placement": {
+          "icon": {"iconName": "output", "x1": 1000, "y1": 100, "x2": 1100, "y2": 200, "rot": 0},
+          "diagram": {"iconName": "output", "x1": 1000, "y1": 100, "x2": 1100, "y2": 200, "rot": 0}
+        }
+      }
+    },
+    "P_loss": {
+      "Dyad": {
+        "placement": {
+          "icon": {"iconName": "output", "x1": 1000, "y1": 275, "x2": 1100, "y2": 375, "rot": 0},
+          "diagram": {"iconName": "output", "x1": 1000, "y1": 275, "x2": 1100, "y2": 375, "rot": 0}
+        }
+      }
+    },
+    "i_a": {
+      "Dyad": {
+        "placement": {
+          "icon": {"iconName": "output", "x1": 1000, "y1": 450, "x2": 1100, "y2": 550, "rot": 0},
+          "diagram": {"iconName": "output", "x1": 1000, "y1": 450, "x2": 1100, "y2": 550, "rot": 0}
+        }
+      }
+    },
+    "i_b": {
+      "Dyad": {
+        "placement": {
+          "icon": {"iconName": "output", "x1": 1000, "y1": 625, "x2": 1100, "y2": 725, "rot": 0},
+          "diagram": {"iconName": "output", "x1": 1000, "y1": 625, "x2": 1100, "y2": 725, "rot": 0}
+        }
+      }
+    },
+    "i_c": {
+      "Dyad": {
+        "placement": {
+          "icon": {"iconName": "output", "x1": 1000, "y1": 800, "x2": 1100, "y2": 900, "rot": 0},
+          "diagram": {"iconName": "output", "x1": 1000, "y1": 800, "x2": 1100, "y2": 900, "rot": 0}
+        }
+      }
+    }
+  }
+}
+end

@@ -1,8 +1,8 @@
 {
  "dyad_version": "3.6.0",
  "platform": "Linux",
- "date": "2026-12-27",
- "library_commit": "8cf57c7b42a79e237929700b9fc83f54aba87191",
+ "date": "2026-12-28",
+ "library_commit": "0ad3af107ed2e42422e3f5cf985680d9e6ed1c04",
  "library_clean": true,
  "tests": {
   "passed": true,
@@ -33,7 +33,7 @@
     },
     "repeat_time_s": {
      "unit": "s",
-     "value": 12.194317465
+     "value": 12.86348522
     },
     "solver_steps": {
      "unit": "-",
@@ -53,11 +53,11 @@
     },
     "wait_time_s": {
      "unit": "s",
-     "value": 49.868929801
+     "value": 51.895684705
     }
    },
    "model": "MotorDrive",
-   "model_hash": "8e498b6942bcac3741c9713cd41c7dc25a0174df50858c2773831bf042d26b4a",
+   "model_hash": "22a9c1d6c76a82b732ebb3337c8795f1dab7149534e4b29f7bc91f8a13c7b0db",
    "csv": "averaged_10k.csv"
   },
   {
@@ -92,7 +92,7 @@
     },
     "repeat_time_s": {
      "unit": "s",
-     "value": 13.02729336
+     "value": 13.554957077
     },
     "solver_steps": {
      "unit": "-",
@@ -112,11 +112,11 @@
     },
     "wait_time_s": {
      "unit": "s",
-     "value": 13.715388383
+     "value": 14.000815539
     }
    },
    "model": "SwitchingMotorDrive",
-   "model_hash": "8e498b6942bcac3741c9713cd41c7dc25a0174df50858c2773831bf042d26b4a",
+   "model_hash": "22a9c1d6c76a82b732ebb3337c8795f1dab7149534e4b29f7bc91f8a13c7b0db",
    "csv": "sic_10k.csv"
   },
   {
@@ -151,7 +151,7 @@
     },
     "repeat_time_s": {
      "unit": "s",
-     "value": 13.38070419
+     "value": 16.054578961
     },
     "solver_steps": {
      "unit": "-",
@@ -171,11 +171,11 @@
     },
     "wait_time_s": {
      "unit": "s",
-     "value": 13.911556079
+     "value": 17.068709879
     }
    },
    "model": "SwitchingMotorDrive",
-   "model_hash": "8e498b6942bcac3741c9713cd41c7dc25a0174df50858c2773831bf042d26b4a",
+   "model_hash": "22a9c1d6c76a82b732ebb3337c8795f1dab7149534e4b29f7bc91f8a13c7b0db",
    "csv": "sic_12k.csv"
   },
   {
@@ -210,7 +210,7 @@
     },
     "repeat_time_s": {
      "unit": "s",
-     "value": 13.236057997
+     "value": 13.739236779
     },
     "solver_steps": {
      "unit": "-",
@@ -230,11 +230,11 @@
     },
     "wait_time_s": {
      "unit": "s",
-     "value": 14.123930644
+     "value": 15.001901652
     }
    },
    "model": "SwitchingMotorDrive",
-   "model_hash": "8e498b6942bcac3741c9713cd41c7dc25a0174df50858c2773831bf042d26b4a",
+   "model_hash": "22a9c1d6c76a82b732ebb3337c8795f1dab7149534e4b29f7bc91f8a13c7b0db",
    "csv": "sic_16k.csv"
   },
   {
@@ -269,7 +269,7 @@
     },
     "repeat_time_s": {
      "unit": "s",
-     "value": 13.639259869
+     "value": 14.209364014
     },
     "solver_steps": {
      "unit": "-",
@@ -289,11 +289,11 @@
     },
     "wait_time_s": {
      "unit": "s",
-     "value": 14.423504076
+     "value": 15.603254779
     }
    },
    "model": "SwitchingMotorDrive",
-   "model_hash": "8e498b6942bcac3741c9713cd41c7dc25a0174df50858c2773831bf042d26b4a",
+   "model_hash": "22a9c1d6c76a82b732ebb3337c8795f1dab7149534e4b29f7bc91f8a13c7b0db",
    "csv": "sic_20k.csv"
   },
   {
@@ -328,7 +328,7 @@
     },
     "repeat_time_s": {
      "unit": "s",
-     "value": 12.948260452
+     "value": 14.081718879
     },
     "solver_steps": {
      "unit": "-",
@@ -348,11 +348,11 @@
     },
     "wait_time_s": {
      "unit": "s",
-     "value": 13.817817077
+     "value": 14.497719984
     }
    },
    "model": "IGBTMotorDrive",
-   "model_hash": "8e498b6942bcac3741c9713cd41c7dc25a0174df50858c2773831bf042d26b4a",
+   "model_hash": "22a9c1d6c76a82b732ebb3337c8795f1dab7149534e4b29f7bc91f8a13c7b0db",
    "csv": "igbt_10k.csv"
   },
   {
@@ -387,7 +387,7 @@
     },
     "repeat_time_s": {
      "unit": "s",
-     "value": 13.104344416
+     "value": 13.785421245
     },
     "solver_steps": {
      "unit": "-",
@@ -407,11 +407,11 @@
     },
     "wait_time_s": {
      "unit": "s",
-     "value": 13.85277048
+     "value": 14.174140042
     }
    },
    "model": "IGBTMotorDrive",
-   "model_hash": "8e498b6942bcac3741c9713cd41c7dc25a0174df50858c2773831bf042d26b4a",
+   "model_hash": "22a9c1d6c76a82b732ebb3337c8795f1dab7149534e4b29f7bc91f8a13c7b0db",
    "csv": "igbt_12k.csv"
   },
   {
@@ -446,7 +446,7 @@
     },
     "repeat_time_s": {
      "unit": "s",
-     "value": 13.448075839
+     "value": 14.408622539
     },
     "solver_steps": {
      "unit": "-",
@@ -466,11 +466,11 @@
     },
     "wait_time_s": {
      "unit": "s",
-     "value": 14.608163852
+     "value": 14.914863634
     }
    },
    "model": "IGBTMotorDrive",
-   "model_hash": "8e498b6942bcac3741c9713cd41c7dc25a0174df50858c2773831bf042d26b4a",
+   "model_hash": "22a9c1d6c76a82b732ebb3337c8795f1dab7149534e4b29f7bc91f8a13c7b0db",
    "csv": "igbt_16k.csv"
   },
   {
@@ -505,7 +505,7 @@
     },
     "repeat_time_s": {
      "unit": "s",
-     "value": 13.330688931
+     "value": 14.268170682
     },
     "solver_steps": {
      "unit": "-",
@@ -525,11 +525,11 @@
     },
     "wait_time_s": {
      "unit": "s",
-     "value": 13.972889175
+     "value": 14.384793934
     }
    },
    "model": "IGBTMotorDrive",
-   "model_hash": "8e498b6942bcac3741c9713cd41c7dc25a0174df50858c2773831bf042d26b4a",
+   "model_hash": "22a9c1d6c76a82b732ebb3337c8795f1dab7149534e4b29f7bc91f8a13c7b0db",
    "csv": "igbt_20k.csv"
   },
   {
@@ -556,7 +556,7 @@
     }
    },
    "model": "CurrentLoop",
-   "model_hash": "8e498b6942bcac3741c9713cd41c7dc25a0174df50858c2773831bf042d26b4a",
+   "model_hash": "22a9c1d6c76a82b732ebb3337c8795f1dab7149534e4b29f7bc91f8a13c7b0db",
    "csv": "loop_10k.csv"
   },
   {
@@ -572,7 +572,7 @@
    "metrics": {
     "gain_margin_10k": {
      "unit": "dB",
-     "value": 9.853412042585484
+     "value": 9.853412042585477
     },
     "gain_margin_12k": {
      "unit": "dB",
@@ -604,7 +604,7 @@
     }
    },
    "model": "CurrentLoop",
-   "model_hash": "8e498b6942bcac3741c9713cd41c7dc25a0174df50858c2773831bf042d26b4a",
+   "model_hash": "22a9c1d6c76a82b732ebb3337c8795f1dab7149534e4b29f7bc91f8a13c7b0db",
    "csv": "frequency.csv"
   },
   {
@@ -693,7 +693,7 @@
     },
     "repeat_time_s": {
      "unit": "s",
-     "value": 14.668501992
+     "value": 14.746379031
     },
     "solver_steps": {
      "unit": "-",
@@ -701,7 +701,7 @@
     },
     "wait_time_s": {
      "unit": "s",
-     "value": 26.991918556
+     "value": 28.068674441
     },
     "winding_loss_10A": {
      "unit": "W",
@@ -713,7 +713,7 @@
     }
    },
    "model": "SynchronousBuck",
-   "model_hash": "8e498b6942bcac3741c9713cd41c7dc25a0174df50858c2773831bf042d26b4a",
+   "model_hash": "22a9c1d6c76a82b732ebb3337c8795f1dab7149534e4b29f7bc91f8a13c7b0db",
    "csv": "buck.csv"
   },
   {
@@ -734,7 +734,7 @@
     }
    },
    "model": "RecoveryBench",
-   "model_hash": "8e498b6942bcac3741c9713cd41c7dc25a0174df50858c2773831bf042d26b4a",
+   "model_hash": "22a9c1d6c76a82b732ebb3337c8795f1dab7149534e4b29f7bc91f8a13c7b0db",
    "csv": "recovery.csv"
   },
   {
@@ -742,7 +742,7 @@
    "inputs": {},
    "metrics": {
     "on_resistance": {
-     "unit": "m\u03a9",
+     "unit": "mΩ",
      "value": 3.8505634016742705
     },
     "plateau": {
@@ -755,7 +755,7 @@
     }
    },
    "model": "GateChargeBench",
-   "model_hash": "8e498b6942bcac3741c9713cd41c7dc25a0174df50858c2773831bf042d26b4a",
+   "model_hash": "22a9c1d6c76a82b732ebb3337c8795f1dab7149534e4b29f7bc91f8a13c7b0db",
    "csv": "gate_charge.csv"
   },
   {
@@ -764,7 +764,7 @@
    "metrics": {
     "averaged_solve_ms_per_ms": {
      "unit": "ms",
-     "value": 1.1153237599999999
+     "value": 1.2790645999999999
     },
     "current_error_percent": {
      "unit": "%",
@@ -784,19 +784,19 @@
     },
     "solve_ms_per_ms": {
      "unit": "ms",
-     "value": 0.2945452
+     "value": 0.309257375
     },
     "speedup": {
      "unit": "-",
-     "value": 216.39095816193915
+     "value": 209.18609725960454
     },
     "speedup_averaged": {
      "unit": "-",
-     "value": 3.786596284712838
+     "value": 4.135922708391352
     },
     "switching_solve_ms_per_ms": {
      "unit": "ms",
-     "value": 63.73691805
+     "value": 64.692343325
     },
     "torque_error": {
      "unit": "N m",
@@ -808,7 +808,7 @@
     }
    },
    "model": "DriveSurrogate",
-   "model_hash": "8e498b6942bcac3741c9713cd41c7dc25a0174df50858c2773831bf042d26b4a",
+   "model_hash": "22a9c1d6c76a82b732ebb3337c8795f1dab7149534e4b29f7bc91f8a13c7b0db",
    "csv": "surrogate.csv"
   },
   {
@@ -855,7 +855,7 @@
     }
    },
    "model": "SynchronousBuck",
-   "model_hash": "8e498b6942bcac3741c9713cd41c7dc25a0174df50858c2773831bf042d26b4a",
+   "model_hash": "22a9c1d6c76a82b732ebb3337c8795f1dab7149534e4b29f7bc91f8a13c7b0db",
    "csv": "buck_dead_0ns.csv"
   },
   {
@@ -902,7 +902,7 @@
     }
    },
    "model": "SynchronousBuck",
-   "model_hash": "8e498b6942bcac3741c9713cd41c7dc25a0174df50858c2773831bf042d26b4a",
+   "model_hash": "22a9c1d6c76a82b732ebb3337c8795f1dab7149534e4b29f7bc91f8a13c7b0db",
    "csv": "buck_dead_5ns.csv"
   },
   {
@@ -949,7 +949,7 @@
     }
    },
    "model": "SynchronousBuck",
-   "model_hash": "8e498b6942bcac3741c9713cd41c7dc25a0174df50858c2773831bf042d26b4a",
+   "model_hash": "22a9c1d6c76a82b732ebb3337c8795f1dab7149534e4b29f7bc91f8a13c7b0db",
    "csv": "buck_dead_10ns.csv"
   },
   {
@@ -996,7 +996,7 @@
     }
    },
    "model": "SynchronousBuck",
-   "model_hash": "8e498b6942bcac3741c9713cd41c7dc25a0174df50858c2773831bf042d26b4a",
+   "model_hash": "22a9c1d6c76a82b732ebb3337c8795f1dab7149534e4b29f7bc91f8a13c7b0db",
    "csv": "buck_dead_20ns.csv"
   },
   {
@@ -1043,7 +1043,7 @@
     }
    },
    "model": "SynchronousBuck",
-   "model_hash": "8e498b6942bcac3741c9713cd41c7dc25a0174df50858c2773831bf042d26b4a",
+   "model_hash": "22a9c1d6c76a82b732ebb3337c8795f1dab7149534e4b29f7bc91f8a13c7b0db",
    "csv": "buck_dead_40ns.csv"
   },
   {
@@ -1090,7 +1090,7 @@
     }
    },
    "model": "SynchronousBuck",
-   "model_hash": "8e498b6942bcac3741c9713cd41c7dc25a0174df50858c2773831bf042d26b4a",
+   "model_hash": "22a9c1d6c76a82b732ebb3337c8795f1dab7149534e4b29f7bc91f8a13c7b0db",
    "csv": "buck_dead_100ns.csv"
   },
   {
@@ -1119,7 +1119,7 @@
     }
    },
    "model": "SurrogateBench",
-   "model_hash": "8e498b6942bcac3741c9713cd41c7dc25a0174df50858c2773831bf042d26b4a",
+   "model_hash": "22a9c1d6c76a82b732ebb3337c8795f1dab7149534e4b29f7bc91f8a13c7b0db",
    "csv": "surrogate_check_1.csv"
   },
   {
@@ -1148,7 +1148,7 @@
     }
    },
    "model": "SurrogateBench",
-   "model_hash": "8e498b6942bcac3741c9713cd41c7dc25a0174df50858c2773831bf042d26b4a",
+   "model_hash": "22a9c1d6c76a82b732ebb3337c8795f1dab7149534e4b29f7bc91f8a13c7b0db",
    "csv": "surrogate_check_2.csv"
   },
   {
@@ -1177,7 +1177,7 @@
     }
    },
    "model": "SurrogateBench",
-   "model_hash": "8e498b6942bcac3741c9713cd41c7dc25a0174df50858c2773831bf042d26b4a",
+   "model_hash": "22a9c1d6c76a82b732ebb3337c8795f1dab7149534e4b29f7bc91f8a13c7b0db",
    "csv": "surrogate_check_3.csv"
   },
   {
@@ -1206,7 +1206,7 @@
     }
    },
    "model": "SurrogateBench",
-   "model_hash": "8e498b6942bcac3741c9713cd41c7dc25a0174df50858c2773831bf042d26b4a",
+   "model_hash": "22a9c1d6c76a82b732ebb3337c8795f1dab7149534e4b29f7bc91f8a13c7b0db",
    "csv": "surrogate_check_4.csv"
   },
   {
@@ -1235,7 +1235,7 @@
     }
    },
    "model": "SurrogateBench",
-   "model_hash": "8e498b6942bcac3741c9713cd41c7dc25a0174df50858c2773831bf042d26b4a",
+   "model_hash": "22a9c1d6c76a82b732ebb3337c8795f1dab7149534e4b29f7bc91f8a13c7b0db",
    "csv": "surrogate_check_5.csv"
   },
   {
@@ -1264,7 +1264,7 @@
     }
    },
    "model": "SurrogateBench",
-   "model_hash": "8e498b6942bcac3741c9713cd41c7dc25a0174df50858c2773831bf042d26b4a",
+   "model_hash": "22a9c1d6c76a82b732ebb3337c8795f1dab7149534e4b29f7bc91f8a13c7b0db",
    "csv": "surrogate_check_6.csv"
   },
   {
@@ -1293,7 +1293,7 @@
     }
    },
    "model": "SurrogateBench",
-   "model_hash": "8e498b6942bcac3741c9713cd41c7dc25a0174df50858c2773831bf042d26b4a",
+   "model_hash": "22a9c1d6c76a82b732ebb3337c8795f1dab7149534e4b29f7bc91f8a13c7b0db",
    "csv": "surrogate_check_7.csv"
   },
   {
@@ -1322,7 +1322,7 @@
     }
    },
    "model": "SurrogateBench",
-   "model_hash": "8e498b6942bcac3741c9713cd41c7dc25a0174df50858c2773831bf042d26b4a",
+   "model_hash": "22a9c1d6c76a82b732ebb3337c8795f1dab7149534e4b29f7bc91f8a13c7b0db",
    "csv": "surrogate_check_8.csv"
   },
   {
@@ -1335,11 +1335,11 @@
     },
     "solve_time_ms": {
      "unit": "ms",
-     "value": 2493.858835
+     "value": 2596.216004
     }
    },
    "model": "ProfileDrive",
-   "model_hash": "8e498b6942bcac3741c9713cd41c7dc25a0174df50858c2773831bf042d26b4a",
+   "model_hash": "22a9c1d6c76a82b732ebb3337c8795f1dab7149534e4b29f7bc91f8a13c7b0db",
    "csv": "profile_switching.csv"
   },
   {
@@ -1360,25 +1360,25 @@
     },
     "solve_time_ms": {
      "unit": "ms",
-     "value": 13.622413
+     "value": 15.232553
     },
     "torque_error": {
      "unit": "N m",
      "value": 0.0660748117282756
     },
     "speedup": {
-     "value": 183.0702706635014,
+     "value": 170.43866540296955,
      "unit": "-"
     }
    },
    "model": "SurrogateBench",
-   "model_hash": "8e498b6942bcac3741c9713cd41c7dc25a0174df50858c2773831bf042d26b4a",
+   "model_hash": "22a9c1d6c76a82b732ebb3337c8795f1dab7149534e4b29f7bc91f8a13c7b0db",
    "csv": "profile_surrogate.csv"
   },
   {
    "id": "hot_sic_16k",
    "inputs": {
-    "bridge\u208aR_on": 0.024,
+    "bridge₊R_on": 0.024,
     "f_sw": 16000.0
    },
    "metrics": {
@@ -1408,17 +1408,17 @@
     }
    },
    "model": "SwitchingMotorDrive",
-   "model_hash": "8e498b6942bcac3741c9713cd41c7dc25a0174df50858c2773831bf042d26b4a",
+   "model_hash": "22a9c1d6c76a82b732ebb3337c8795f1dab7149534e4b29f7bc91f8a13c7b0db",
    "csv": "frequency.csv"
   },
   {
    "id": "hot_igbt_16k",
    "inputs": {
-    "bridge\u208aE_sw": 5.5333333333333334e-05,
-    "bridge\u208aR_f": 0.0127,
-    "bridge\u208aR_on": 0.0169,
-    "bridge\u208aV_f": 0.75,
-    "bridge\u208aV_on": 1.015,
+    "bridge₊E_sw": 5.5333333333333334e-05,
+    "bridge₊R_f": 0.0127,
+    "bridge₊R_on": 0.0169,
+    "bridge₊V_f": 0.75,
+    "bridge₊V_on": 1.015,
     "f_sw": 16000.0
    },
    "metrics": {
@@ -1448,7 +1448,7 @@
     }
    },
    "model": "IGBTMotorDrive",
-   "model_hash": "8e498b6942bcac3741c9713cd41c7dc25a0174df50858c2773831bf042d26b4a",
+   "model_hash": "22a9c1d6c76a82b732ebb3337c8795f1dab7149534e4b29f7bc91f8a13c7b0db",
    "csv": "frequency.csv"
   },
   {
@@ -1483,7 +1483,7 @@
     }
    },
    "model": "IGBTMotorDrive",
-   "model_hash": "8e498b6942bcac3741c9713cd41c7dc25a0174df50858c2773831bf042d26b4a",
+   "model_hash": "22a9c1d6c76a82b732ebb3337c8795f1dab7149534e4b29f7bc91f8a13c7b0db",
    "csv": "frequency.csv"
   },
   {
@@ -1518,7 +1518,7 @@
     }
    },
    "model": "SwitchingMotorDrive",
-   "model_hash": "8e498b6942bcac3741c9713cd41c7dc25a0174df50858c2773831bf042d26b4a",
+   "model_hash": "22a9c1d6c76a82b732ebb3337c8795f1dab7149534e4b29f7bc91f8a13c7b0db",
    "csv": "frequency.csv"
   },
   {
@@ -1553,7 +1553,7 @@
     }
    },
    "model": "SwitchingMotorDrive",
-   "model_hash": "8e498b6942bcac3741c9713cd41c7dc25a0174df50858c2773831bf042d26b4a",
+   "model_hash": "22a9c1d6c76a82b732ebb3337c8795f1dab7149534e4b29f7bc91f8a13c7b0db",
    "csv": "frequency.csv"
   },
   {
@@ -1589,7 +1589,7 @@
     }
    },
    "model": "SwitchingMotorDrive",
-   "model_hash": "8e498b6942bcac3741c9713cd41c7dc25a0174df50858c2773831bf042d26b4a",
+   "model_hash": "22a9c1d6c76a82b732ebb3337c8795f1dab7149534e4b29f7bc91f8a13c7b0db",
    "csv": "frequency.csv"
   },
   {
@@ -1625,7 +1625,7 @@
     }
    },
    "model": "SwitchingMotorDrive",
-   "model_hash": "8e498b6942bcac3741c9713cd41c7dc25a0174df50858c2773831bf042d26b4a",
+   "model_hash": "22a9c1d6c76a82b732ebb3337c8795f1dab7149534e4b29f7bc91f8a13c7b0db",
    "csv": "frequency.csv"
   },
   {
@@ -1661,7 +1661,7 @@
     }
    },
    "model": "SwitchingMotorDrive",
-   "model_hash": "8e498b6942bcac3741c9713cd41c7dc25a0174df50858c2773831bf042d26b4a",
+   "model_hash": "22a9c1d6c76a82b732ebb3337c8795f1dab7149534e4b29f7bc91f8a13c7b0db",
    "csv": "frequency.csv"
   },
   {
@@ -1697,7 +1697,7 @@
     }
    },
    "model": "SwitchingMotorDrive",
-   "model_hash": "8e498b6942bcac3741c9713cd41c7dc25a0174df50858c2773831bf042d26b4a",
+   "model_hash": "22a9c1d6c76a82b732ebb3337c8795f1dab7149534e4b29f7bc91f8a13c7b0db",
    "csv": "frequency.csv"
   },
   {
@@ -1733,13 +1733,13 @@
     }
    },
    "model": "SwitchingMotorDrive",
-   "model_hash": "8e498b6942bcac3741c9713cd41c7dc25a0174df50858c2773831bf042d26b4a",
+   "model_hash": "22a9c1d6c76a82b732ebb3337c8795f1dab7149534e4b29f7bc91f8a13c7b0db",
    "csv": "frequency.csv"
   },
   {
    "id": "comparison",
    "model": "SwitchingMotorDrive",
-   "model_hash": "8e498b6942bcac3741c9713cd41c7dc25a0174df50858c2773831bf042d26b4a",
+   "model_hash": "22a9c1d6c76a82b732ebb3337c8795f1dab7149534e4b29f7bc91f8a13c7b0db",
    "csv": "sic_10k.csv",
    "inputs": {
     "f_sw": 10000.0
@@ -1758,7 +1758,7 @@
   {
    "id": "frequency",
    "model": "SwitchingMotorDrive",
-   "model_hash": "8e498b6942bcac3741c9713cd41c7dc25a0174df50858c2773831bf042d26b4a",
+   "model_hash": "22a9c1d6c76a82b732ebb3337c8795f1dab7149534e4b29f7bc91f8a13c7b0db",
    "csv": "frequency.csv",
    "inputs": {
     "f_sw": [
@@ -1773,7 +1773,7 @@
   {
    "id": "dead_time",
    "model": "SynchronousBuck",
-   "model_hash": "8e498b6942bcac3741c9713cd41c7dc25a0174df50858c2773831bf042d26b4a",
+   "model_hash": "22a9c1d6c76a82b732ebb3337c8795f1dab7149534e4b29f7bc91f8a13c7b0db",
    "csv": "dead_time.csv",
    "inputs": {
     "t_dead": [
@@ -1836,7 +1836,7 @@
     },
     "repeat_time_s": {
      "unit": "s",
-     "value": 12.194317465
+     "value": 12.86348522
     },
     "solver_steps": {
      "unit": "-",
@@ -1856,11 +1856,11 @@
     },
     "wait_time_s": {
      "unit": "s",
-     "value": 49.868929801
+     "value": 51.895684705
     }
    },
    "model": "MotorDrive",
-   "model_hash": "8e498b6942bcac3741c9713cd41c7dc25a0174df50858c2773831bf042d26b4a",
+   "model_hash": "22a9c1d6c76a82b732ebb3337c8795f1dab7149534e4b29f7bc91f8a13c7b0db",
    "csv": "averaged_10k_close.csv"
   },
   {
@@ -1895,7 +1895,7 @@
     },
     "repeat_time_s": {
      "unit": "s",
-     "value": 13.02729336
+     "value": 13.554957077
     },
     "solver_steps": {
      "unit": "-",
@@ -1915,11 +1915,11 @@
     },
     "wait_time_s": {
      "unit": "s",
-     "value": 13.715388383
+     "value": 14.000815539
     }
    },
    "model": "SwitchingMotorDrive",
-   "model_hash": "8e498b6942bcac3741c9713cd41c7dc25a0174df50858c2773831bf042d26b4a",
+   "model_hash": "22a9c1d6c76a82b732ebb3337c8795f1dab7149534e4b29f7bc91f8a13c7b0db",
    "csv": "sic_10k_close.csv"
   },
   {
@@ -1954,7 +1954,7 @@
     },
     "repeat_time_s": {
      "unit": "s",
-     "value": 13.38070419
+     "value": 16.054578961
     },
     "solver_steps": {
      "unit": "-",
@@ -1974,11 +1974,11 @@
     },
     "wait_time_s": {
      "unit": "s",
-     "value": 13.911556079
+     "value": 17.068709879
     }
    },
    "model": "SwitchingMotorDrive",
-   "model_hash": "8e498b6942bcac3741c9713cd41c7dc25a0174df50858c2773831bf042d26b4a",
+   "model_hash": "22a9c1d6c76a82b732ebb3337c8795f1dab7149534e4b29f7bc91f8a13c7b0db",
    "csv": "sic_12k_close.csv"
   },
   {
@@ -2013,7 +2013,7 @@
     },
     "repeat_time_s": {
      "unit": "s",
-     "value": 13.236057997
+     "value": 13.739236779
     },
     "solver_steps": {
      "unit": "-",
@@ -2033,11 +2033,11 @@
     },
     "wait_time_s": {
      "unit": "s",
-     "value": 14.123930644
+     "value": 15.001901652
     }
    },
    "model": "SwitchingMotorDrive",
-   "model_hash": "8e498b6942bcac3741c9713cd41c7dc25a0174df50858c2773831bf042d26b4a",
+   "model_hash": "22a9c1d6c76a82b732ebb3337c8795f1dab7149534e4b29f7bc91f8a13c7b0db",
    "csv": "sic_16k_close.csv"
   },
   {
@@ -2072,7 +2072,7 @@
     },
     "repeat_time_s": {
      "unit": "s",
-     "value": 13.639259869
+     "value": 14.209364014
     },
     "solver_steps": {
      "unit": "-",
@@ -2092,11 +2092,11 @@
     },
     "wait_time_s": {
      "unit": "s",
-     "value": 14.423504076
+     "value": 15.603254779
     }
    },
    "model": "SwitchingMotorDrive",
-   "model_hash": "8e498b6942bcac3741c9713cd41c7dc25a0174df50858c2773831bf042d26b4a",
+   "model_hash": "22a9c1d6c76a82b732ebb3337c8795f1dab7149534e4b29f7bc91f8a13c7b0db",
    "csv": "sic_20k_close.csv"
   },
   {
@@ -2131,7 +2131,7 @@
     },
     "repeat_time_s": {
      "unit": "s",
-     "value": 12.948260452
+     "value": 14.081718879
     },
     "solver_steps": {
      "unit": "-",
@@ -2151,11 +2151,11 @@
     },
     "wait_time_s": {
      "unit": "s",
-     "value": 13.817817077
+     "value": 14.497719984
     }
    },
    "model": "IGBTMotorDrive",
-   "model_hash": "8e498b6942bcac3741c9713cd41c7dc25a0174df50858c2773831bf042d26b4a",
+   "model_hash": "22a9c1d6c76a82b732ebb3337c8795f1dab7149534e4b29f7bc91f8a13c7b0db",
    "csv": "igbt_10k_close.csv"
   },
   {
@@ -2190,7 +2190,7 @@
     },
     "repeat_time_s": {
      "unit": "s",
-     "value": 13.104344416
+     "value": 13.785421245
     },
     "solver_steps": {
      "unit": "-",
@@ -2210,11 +2210,11 @@
     },
     "wait_time_s": {
      "unit": "s",
-     "value": 13.85277048
+     "value": 14.174140042
     }
    },
    "model": "IGBTMotorDrive",
-   "model_hash": "8e498b6942bcac3741c9713cd41c7dc25a0174df50858c2773831bf042d26b4a",
+   "model_hash": "22a9c1d6c76a82b732ebb3337c8795f1dab7149534e4b29f7bc91f8a13c7b0db",
    "csv": "igbt_12k_close.csv"
   },
   {
@@ -2249,7 +2249,7 @@
     },
     "repeat_time_s": {
      "unit": "s",
-     "value": 13.448075839
+     "value": 14.408622539
     },
     "solver_steps": {
      "unit": "-",
@@ -2269,11 +2269,11 @@
     },
     "wait_time_s": {
      "unit": "s",
-     "value": 14.608163852
+     "value": 14.914863634
     }
    },
    "model": "IGBTMotorDrive",
-   "model_hash": "8e498b6942bcac3741c9713cd41c7dc25a0174df50858c2773831bf042d26b4a",
+   "model_hash": "22a9c1d6c76a82b732ebb3337c8795f1dab7149534e4b29f7bc91f8a13c7b0db",
    "csv": "igbt_16k_close.csv"
   },
   {
@@ -2308,7 +2308,7 @@
     },
     "repeat_time_s": {
      "unit": "s",
-     "value": 13.330688931
+     "value": 14.268170682
     },
     "solver_steps": {
      "unit": "-",
@@ -2328,18 +2328,18 @@
     },
     "wait_time_s": {
      "unit": "s",
-     "value": 13.972889175
+     "value": 14.384793934
     }
    },
    "model": "IGBTMotorDrive",
-   "model_hash": "8e498b6942bcac3741c9713cd41c7dc25a0174df50858c2773831bf042d26b4a",
+   "model_hash": "22a9c1d6c76a82b732ebb3337c8795f1dab7149534e4b29f7bc91f8a13c7b0db",
    "csv": "igbt_20k_close.csv"
   }
  ],
  "models": [
   {
    "id": "MotorDrive",
-   "component": "InverterMotorDrive.MotorDrive",
+   "component": "InverterMotorDrive.Examples.MotorDrive",
    "library": ".",
    "screenshots": [
     "media/diagrams/MotorDrive.png",
@@ -2349,7 +2349,7 @@
   },
   {
    "id": "SwitchingMotorDrive",
-   "component": "InverterMotorDrive.SwitchingMotorDrive",
+   "component": "InverterMotorDrive.Examples.SwitchingMotorDrive",
    "library": ".",
    "screenshots": [
     "media/diagrams/SwitchingMotorDrive.png",
@@ -2358,7 +2358,7 @@
   },
   {
    "id": "IGBTMotorDrive",
-   "component": "InverterMotorDrive.IGBTMotorDrive",
+   "component": "InverterMotorDrive.Examples.IGBTMotorDrive",
    "library": ".",
    "screenshots": [
     "media/diagrams/IGBTMotorDrive.png"
@@ -2366,7 +2366,7 @@
   },
   {
    "id": "CurrentLoop",
-   "component": "InverterMotorDrive.CurrentLoop",
+   "component": "InverterMotorDrive.Examples.CurrentLoop",
    "library": ".",
    "screenshots": [
     "media/diagrams/CurrentLoop.png"
@@ -2374,7 +2374,7 @@
   },
   {
    "id": "SynchronousBuck",
-   "component": "InverterMotorDrive.SynchronousBuck",
+   "component": "InverterMotorDrive.Examples.SynchronousBuck",
    "library": ".",
    "screenshots": [
     "media/diagrams/SynchronousBuck.png",
@@ -2383,7 +2383,7 @@
   },
   {
    "id": "RecoveryBench",
-   "component": "InverterMotorDrive.RecoveryBench",
+   "component": "InverterMotorDrive.Examples.RecoveryBench",
    "library": ".",
    "screenshots": [
     "media/diagrams/RecoveryBench.png"
@@ -2391,7 +2391,7 @@
   },
   {
    "id": "GateChargeBench",
-   "component": "InverterMotorDrive.GateChargeBench",
+   "component": "InverterMotorDrive.Examples.GateChargeBench",
    "library": ".",
    "screenshots": [
     "media/diagrams/GateChargeBench.png"
@@ -2399,7 +2399,7 @@
   },
   {
    "id": "DriveSurrogate",
-   "component": "InverterMotorDrive.DriveSurrogate",
+   "component": "InverterMotorDrive.Surrogate.DriveSurrogate",
    "library": ".",
    "screenshots": [
     "media/diagrams/DriveSurrogate.png"
@@ -2407,7 +2407,7 @@
   },
   {
    "id": "SurrogateBench",
-   "component": "InverterMotorDrive.SurrogateBench",
+   "component": "InverterMotorDrive.Examples.SurrogateBench",
    "library": ".",
    "screenshots": [
     "media/diagrams/SurrogateBench.png"
@@ -2415,7 +2415,7 @@
   },
   {
    "id": "ProfileDrive",
-   "component": "InverterMotorDrive.ProfileDrive",
+   "component": "InverterMotorDrive.Examples.ProfileDrive",
    "library": ".",
    "screenshots": [
     "media/diagrams/ProfileDrive.png"

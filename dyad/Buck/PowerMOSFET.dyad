@@ -1,0 +1,146 @@
+"""
+Models a power MOSFET at device level, with a body diode that has reverse recovery.
+
+It has a channel, three capacitances and a gate resistance. The defaults describe the 100 V, 3.8 mΩ
+onsemi NTMFS4D2N10MD at 25 °C.
+
+The channel follows the square law in both directions, through a line on the 25 °C transfer curve
+at 20 A and 100 A. `R_d` then gives 3.8 mΩ at 10 V gate voltage. At 6 V the model gives 7.6 mΩ and
+the datasheet 5.7 mΩ, so use it with a 10 V gate drive.
+
+The capacitances follow the datasheet curves from 0 to 100 V. The body diode uses the charge model
+of Lauritzen and Ma: the stored charge `q_m` needs time to leave, which gives the reverse recovery.
+Package inductance and temperature are not included.
+"""
+component PowerMOSFET
+  "Drain"
+  d = Pin() {^d}
+  "Gate"
+  g = Pin() {^g}
+  "Source"
+  s = Pin() {^s}
+  "Voltage across the device at the start"
+  parameter v_start::Voltage = 0
+  "Stored charge of the body diode at the start"
+  parameter q_start::Charge = 0
+  "Effective gate threshold voltage of the square law"
+  parameter V_t::Voltage = 4.29
+  "Channel gain of the square law"
+  parameter K::Real(units = "A/V^2") = 108.7
+  "Resistance in series with the channel"
+  parameter R_d::Resistance = 2.2e-3
+  "Internal gate resistance"
+  parameter R_g::Resistance = 0.97
+  "Gate-source capacitance"
+  parameter C_gs::Capacitance = 3.08e-9
+  "Gate-drain capacitance at 0 V"
+  parameter C_gd0::Capacitance = 430e-12
+  "Voltage scale of the gate-drain capacitance"
+  parameter V_gd::Voltage = 5
+  "Exponent of the gate-drain capacitance"
+  parameter m_gd::Real = 1.24
+  "Drain-source capacitance at 0 V"
+  parameter C_ds0::Capacitance = 2.47e-9
+  "Voltage scale of the drain-source capacitance"
+  parameter V_ds::Voltage = 6.5
+  "Exponent of the drain-source capacitance"
+  parameter m_ds::Real = 0.545
+  "Saturation current of the body diode"
+  parameter I_s::Current = 4.7e-10
+  "Voltage in the exponent of the body diode"
+  parameter V_d::Voltage = 0.0326
+  "Lifetime of the stored charge in the body diode"
+  parameter tau::Time = 11e-9
+  "Transit time of the body diode"
+  parameter T_M::Time = 4e-9
+  "Voltage range that rounds off the threshold"
+  parameter V_smooth::Voltage = 0.05
+  "Gate-source voltage behind the gate resistance"
+  variable v_gs::Voltage
+  "Drain-source voltage without the series resistance"
+  variable v_ds::Voltage
+  "Drain-gate voltage"
+  variable v_dg::Voltage
+  "Gate voltage above the threshold, at the source end"
+  variable u_s::Voltage
+  "Gate voltage above the threshold, at the drain end"
+  variable u_d::Voltage
+  "Channel current"
+  variable i_channel::Current
+  "Current of the gate-source capacitance"
+  variable i_gs::Current
+  "Current of the gate-drain capacitance"
+  variable i_gd::Current
+  "Current of the drain-source capacitance"
+  variable i_ds::Current
+  "Forward current of the body diode"
+  variable i_diode::Current
+  "Charge that the junction voltage of the body diode sets"
+  variable q_e::Charge
+  "Stored charge of the body diode"
+  variable q_m::Charge
+  "Power into the device: its loss plus the change of its stored energy"
+  variable P::Power
+  "Heat in the channel and the series resistance"
+  variable P_channel::Power
+  "Heat in the body diode, with the reverse recovery"
+  variable P_diode::Power
+  "Heat in the internal gate resistance"
+  variable P_gate::Power
+relations
+  initial v_gs = 0
+  initial v_ds = v_start
+  initial q_m = q_start
+  g.v - s.v = v_gs + R_g * g.i
+  d.v - s.v = v_ds + R_d * d.i
+  v_dg = v_ds - v_gs
+  u_s = 0.5 * (v_gs - V_t + sqrt((v_gs - V_t) ^ 2 + V_smooth ^ 2))
+  u_d = 0.5 * (-v_dg - V_t + sqrt((v_dg + V_t) ^ 2 + V_smooth ^ 2))
+  i_channel = 0.5 * K * (u_s ^ 2 - u_d ^ 2)
+  i_gs = C_gs * der(v_gs)
+  i_gd = -C_gd0 / (1 + max(v_dg, 0) / V_gd) ^ m_gd * der(v_dg)
+  i_ds = C_ds0 / (1 + max(v_ds, 0) / V_ds) ^ m_ds * der(v_ds)
+  # The limit of 40 only keeps the exponential finite while the solver searches
+  q_e = (tau + T_M) * I_s * (exp(min(-v_ds / V_d, 40)) - 1)
+  i_diode = (q_e - q_m) / T_M
+  der(q_m) = i_diode - q_m / tau
+  g.i = i_gs + i_gd
+  d.i = i_channel + i_ds - i_gd - i_diode
+  s.i = -(d.i + g.i)
+  P = d.i * (d.v - s.v) + g.i * (g.v - s.v)
+  P_channel = i_channel * v_ds + R_d * d.i ^ 2
+  P_diode = -i_diode * v_ds
+  P_gate = R_g * g.i ^ 2
+metadata {
+  "Dyad": {
+    "icons": {"default": "dyad://InverterMotorDrive/PowerMOSFET.svg"},
+    "labels": [{"label": "$(instance)", "x": 1010, "y": 130, "rot": 0}]
+  },
+  "_links": {
+    "d": {
+      "Dyad": {
+        "placement": {
+          "icon": {"iconName": "pos", "x1": 450, "y1": -50, "x2": 550, "y2": 50, "rot": 0},
+          "diagram": {"iconName": "pos", "x1": 450, "y1": -50, "x2": 550, "y2": 50, "rot": 0}
+        }
+      }
+    },
+    "g": {
+      "Dyad": {
+        "placement": {
+          "icon": {"iconName": "pos", "x1": -50, "y1": 450, "x2": 50, "y2": 550, "rot": 0},
+          "diagram": {"iconName": "pos", "x1": -50, "y1": 450, "x2": 50, "y2": 550, "rot": 0}
+        }
+      }
+    },
+    "s": {
+      "Dyad": {
+        "placement": {
+          "icon": {"iconName": "neg", "x1": 450, "y1": 950, "x2": 550, "y2": 1050, "rot": 0},
+          "diagram": {"iconName": "neg", "x1": 450, "y1": 950, "x2": 550, "y2": 1050, "rot": 0}
+        }
+      }
+    }
+  }
+}
+end

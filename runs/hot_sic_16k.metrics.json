@@ -1,5 +1,5 @@
 {
- "component": "InverterMotorDrive.SwitchingMotorDrive",
+ "component": "InverterMotorDrive.Examples.SwitchingMotorDrive",
  "id": "hot_sic_16k",
  "inputs": {
   "bridge₊R_on": 0.024,

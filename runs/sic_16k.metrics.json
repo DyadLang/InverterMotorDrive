@@ -1,5 +1,5 @@
 {
- "component": "InverterMotorDrive.SwitchingMotorDrive",
+ "component": "InverterMotorDrive.Examples.SwitchingMotorDrive",
  "id": "sic_16k",
  "inputs": {
   "f_sw": 16000.0
@@ -31,7 +31,7 @@
   },
   "repeat_time_s": {
    "unit": "s",
-   "value": 13.236057997
+   "value": 13.739236779
   },
   "solver_steps": {
    "unit": "-",
@@ -51,7 +51,7 @@
   },
   "wait_time_s": {
    "unit": "s",
-   "value": 14.123930644
+   "value": 15.001901652
   }
  }
 }

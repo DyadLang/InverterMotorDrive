@@ -1,0 +1,52 @@
+"""
+Turns the duty cycle into two gate signals with a dead time between them.
+
+The carrier is a triangle wave.
+"""
+component BuckModulator
+  "Duty cycle"
+  duty = RealInput() {^duty}
+  "Gate signal of the upper switch"
+  high = RealOutput() {^high}
+  "Gate signal of the lower switch"
+  low = RealOutput() {^low}
+  "Switching frequency"
+  parameter f_sw::Frequency = 200e3
+  "Time in which both gate signals are off"
+  parameter t_dead::Time = 40e-9
+  "Triangle carrier between 0 and 1"
+  variable carrier::Real
+relations
+  carrier = acos(cos(2 * pi * f_sw * time)) / pi
+  high = ifelse(duty - t_dead * f_sw > carrier, 1.0, 0.0)
+  low = ifelse(duty + t_dead * f_sw < carrier, 1.0, 0.0)
+metadata {
+  "Dyad": {"icons": {"default": "dyad://InverterMotorDrive/BuckModulator.svg"}},
+  "_links": {
+    "duty": {
+      "Dyad": {
+        "placement": {
+          "icon": {"iconName": "input", "x1": 1000, "y1": 450, "x2": 1100, "y2": 550, "rot": 180},
+          "diagram": {"iconName": "input", "x1": 1000, "y1": 450, "x2": 1100, "y2": 550, "rot": 180}
+        }
+      }
+    },
+    "high": {
+      "Dyad": {
+        "placement": {
+          "icon": {"iconName": "output", "x1": 150, "y1": -100, "x2": 250, "y2": 0, "rot": 270},
+          "diagram": {"iconName": "output", "x1": 150, "y1": -100, "x2": 250, "y2": 0, "rot": 270}
+        }
+      }
+    },
+    "low": {
+      "Dyad": {
+        "placement": {
+          "icon": {"iconName": "output", "x1": 350, "y1": -100, "x2": 450, "y2": 0, "rot": 270},
+          "diagram": {"iconName": "output", "x1": 350, "y1": -100, "x2": 450, "y2": 0, "rot": 270}
+        }
+      }
+    }
+  }
+}
+end
