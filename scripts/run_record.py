@@ -4,7 +4,7 @@
 
 MODEL_HASHES.json maps each model name to its hash. Run every case of scripts/save_runs.jl first.
 """
-import datetime, json, operator, pathlib, platform, re, subprocess, sys
+import datetime, json, operator, pathlib, platform, re, sys
 
 HERE = pathlib.Path(__file__).resolve().parent
 DEMO, RUNS = HERE.parent, HERE.parent / "runs"
@@ -87,11 +87,12 @@ for a in json.loads((DEMO / "demo.json").read_text())["acceptance"]:
     met = OPS[a["op"]](v, a["value"])
     ok &= met
     print("met    " if met else "NOT MET", a["run"], a["metric"], round(v, 4), a["op"], a["value"])
-library = HERE.parent.parent / "ElectricDriveDemoComponents"
-git = lambda *a: subprocess.run(["git", "-C", str(library), *a], capture_output=True, text=True, check=True).stdout.strip()
+# The registered version of the motor library that Manifest.toml resolved to
+library = re.search(r'\[\[deps\.ElectricDriveDemoComponents\]\](.*?)(?=\n\[\[|\Z)', (HERE.parent / "Manifest.toml").read_text(), re.S).group(1)
+library = {k: re.search(rf'^{k} = "(.*?)"', library, re.M).group(1) for k in ("version", "git-tree-sha1")}
 kernel = re.search(r'kernel = "(.*?)"', (HERE.parent / "Project.toml").read_text())[1]
 record = {"dyad_version": kernel, "platform": platform.system(), "date": datetime.date.today().isoformat(),
-          "library_commit": git("rev-parse", "HEAD"), "library_clean": not git("status", "--porcelain"),
+          "library": {"name": "ElectricDriveDemoComponents", **library},
           "tests": {"passed": "--tests-passed" in sys.argv, "log": "runs/tests.log"}, "runs": runs,
           "models": [{"id": n, "component": f"InverterMotorDriveDemo.{'Surrogate' if n == 'DriveSurrogate' else 'Examples'}.{n}", "library": ".", "screenshots": []}
                      for n in ("MotorDrive", "SwitchingMotorDrive", "IGBTMotorDrive", "CurrentLoop", "SynchronousBuck", "RecoveryBench", "GateChargeBench", "DriveSurrogate", "SurrogateBench", "ProfileDrive")]}

@@ -1,6 +1,6 @@
 # InverterMotorDriveDemo
 
-<!-- story:start sources=3175b28fddc6 body=8634e82db1ea - generated from deck/deck.json; edit that and build the deck again -->
+<!-- story:start sources=b641972fe528 body=8634e82db1ea - generated from deck/deck.json; edit that and build the deck again -->
 **Device and Switching Frequency Analysis of an Inverter Motor Drive.** System simulation of torque ripple, inverter loss and control margin at 10 kW.
 
 ## Problem
@@ -291,9 +291,9 @@ here.
 
 ## Run it
 
-The package needs the `ElectricDriveDemoComponents` library in a folder next to this one, at
-`../ElectricDriveDemoComponents`. Get it from
-https://github.com/DyadLang/ElectricDriveDemoComponents. `f_sw` is in Hz.
+You need Dyad 3.6.0. `Pkg.instantiate()` installs the libraries, including
+[ElectricDriveDemoComponents](https://github.com/DyadLang/ElectricDriveDemoComponents),
+from the JuliaHub package server. `f_sw` is in Hz.
 
 ```julia
 using InverterMotorDriveDemo.Examples

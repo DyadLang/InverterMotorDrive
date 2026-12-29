@@ -19,13 +19,11 @@ PrecompileTools = "aea7be01-6a6a-4083-8856-8a6e6704d82a"
 RuntimeGeneratedFunctions = "7e49a35a-f44a-4d26-94aa-eba1b4ca6b47"
 TOML = "fa267f1f-6049-4f14-aa54-33bafae1ed76"
 
-[sources]
-ElectricDriveDemoComponents = {path = "../ElectricDriveDemoComponents"}
-
 [compat]
 BlockComponents = "5.1.0"
 DiscreteComponents = "0.6.2"
 DyadControlSystems = "2.7.1"
+ElectricDriveDemoComponents = "0.1"
 ElectricalComponents = "3.0.1"
 RotationalComponents = "3.0.0"
 Markdown = "1"
