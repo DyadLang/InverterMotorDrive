@@ -47,13 +47,14 @@
   },
   {
    "type": "replay",
-   "eyebrow": "Simulated torque step at 3000 rpm and 16 kHz",
-   "title": "Inverter loss after a torque step",
-   "ask": "The motor turns at 3000 rpm. At 5 ms, the torque request increases to 32 N·m. The inverter has silicon IGBTs.",
-   "end": "The motor gives the requested torque. Why is the inverter loss more than 200 W?",
-   "say": "The loss is the average over two switching periods, from saved simulation results. The color shows the distance to the limit. The motion of the rotor is a symbol, not a result.",
+   "eyebrow": "Simulated electric motor drive",
+   "title": "Heat in the power electronics of a motor",
+   "scenario": "An electric motor turns at 3000 rpm. An inverter, the electronic unit that supplies the motor, receives a request for much more torque.",
+   "ask": "The inverter changes part of the electrical power into heat. Watch this heat loss. The example limit is 200 W.",
+   "end": "The motor delivers the torque. Why does the inverter lose more than 200 W as heat?",
+   "say": "The heat loss is a short-time average from saved simulation results. The color shows the distance to the limit. The motion of the motor is a symbol, not a result.",
    "critical": {
-    "name": "Inverter loss",
+    "name": "Heat loss",
     "unit": "W",
     "y": "inverter_loss_mean",
     "must": "<=",
@@ -73,7 +74,7 @@
    "cases": [
     {
      "run": "igbt_16k_step",
-     "label": "Silicon IGBT",
+     "label": "Inverter",
      "end": "Mean loss {{igbt_16k.inverter_loss|0}} W"
     }
    ],
@@ -92,13 +93,13 @@
      ]
     }
    },
-   "alt": "Replay of the inverter loss on the motor drive diagram after a torque step"
+   "alt": "Replay of the heat loss in the inverter after the torque request increases"
   },
   {
    "type": "problem",
    "eyebrow": "Motivation",
    "title": "Selection of the power device and the switching frequency",
-   "problem": "Silicon IGBTs lose energy during conduction and at each switching event. At 16 kHz, the inverter loss of a 10 kW motor drive is then {{igbt_16k.inverter_loss|0}} W. A lower switching frequency decreases the loss, but it increases the torque ripple.",
+   "problem": "Insulated-gate bipolar transistors (IGBTs) in the inverter lose energy in conduction and switching. At 16 kHz, this inverter loss is {{igbt_16k.inverter_loss|0}} W. A lower frequency decreases the loss but increases the torque ripple.",
    "relation": {
     "expr": "Δi ∝ V_dc / (L f_sw),  P_sw ∝ f_sw E_sw",
     "say": "Ripple current Δi, supply voltage V_dc, motor inductance L, switching frequency f_sw, switching loss P_sw and switching energy E_sw."
@@ -624,7 +625,7 @@
    "eyebrow": "Simulated torque step at 3000 rpm and 16 kHz",
    "title": "Inverter loss with two power devices",
    "ask": "The same torque step at the same switching frequency. The only difference is the power device.",
-   "say": "The loss is the average over two switching periods, from saved simulation results. The diagram shows the structure that the two models share. The motion of the rotor is a symbol. The device data are typical datasheet values at 25 °C.",
+   "say": "The loss is the average over two switching periods, from saved simulation results. The two models share this diagram. The rotor motion is a symbol. The device data are typical values at 25 °C.",
    "critical": {
     "name": "Inverter loss",
     "unit": "W",

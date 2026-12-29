@@ -1,11 +1,11 @@
 # InverterMotorDriveDemo
 
-<!-- story:start sources=8cff8a897118 body=95d0bde3d483 - generated from deck/deck.json; edit that and build the deck again -->
+<!-- story:start sources=f6d4e790846b body=8ecfaa1aefb8 - generated from deck/deck.json; edit that and build the deck again -->
 **Device and Switching Frequency Analysis of an Inverter Motor Drive.** System simulation of torque ripple, inverter loss and control margin at 10 kW.
 
 ## Problem
 
-Silicon IGBTs lose energy during conduction and at each switching event. At 16 kHz, the inverter loss of a 10 kW motor drive is then 254 W. A lower switching frequency decreases the loss, but it increases the torque ripple.
+Insulated-gate bipolar transistors (IGBTs) in the inverter lose energy in conduction and switching. At 16 kHz, this inverter loss is 254 W. A lower frequency decreases the loss but increases the torque ripple.
 
 `Δi ∝ V_dc / (L f_sw),  P_sw ∝ f_sw E_sw`
 
