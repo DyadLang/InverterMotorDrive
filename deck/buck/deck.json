@@ -185,6 +185,7 @@
      "feature": "Test models",
      "say": "A test model repeats the datasheet test. The gate charge is {{gate_charge.total|0}} nC, and the typical datasheet value is 40 nC.",
      "chart": {
+      "title": "Gate voltage against gate charge in the datasheet test",
       "xlabel": "Gate charge (nC)",
       "ylabel": "Gate voltage (V)",
       "ymin": 0,
@@ -211,6 +212,7 @@
      "feature": "Transient analysis",
      "say": "The lowest output voltage is {{buck.lowest_after_step|2}} V. The largest error is {{buck.largest_step_error_percent|1}} %, and the limit is 5 %.",
      "chart": {
+      "title": "Output voltage during the start and the load step",
       "xlabel": "Time (ms)",
       "ylabel": "Output voltage (V)",
       "ymin": 0,
@@ -231,6 +233,7 @@
      "say": "The dead time is a parameter of the analysis. Each setting is a complete simulation from the start of the converter.",
      "do": "SynchronousBuckTransient(t_dead = 10e-9)",
      "chart": {
+      "title": "Converter loss at 10 A against dead time",
       "xlabel": "Dead time (ns)",
       "ylabel": "Loss at 10 A (W)",
       "ymin": 0,
@@ -254,6 +257,7 @@
    "form": "agent",
    "action": "In InverterMotorDriveDemo, run SynchronousBuckTransient with t_dead = 0 and with t_dead = 10e-9. For each run, report the mean loss from 1.9 ms to 2 ms and the peak current of the upper MOSFET at turn-on.",
    "chart": {
+    "title": "Current of the upper MOSFET at turn-on",
     "xlabel": "Time after the lower gate voltage decreases to 5 V (ns)",
     "ylabel": "Current of the upper MOSFET (A)",
     "ymin": -10,
@@ -285,7 +289,7 @@
      },
      {
       "label": "After",
-      "say": "With 10 ns, the current pulse and the loss decrease. The remaining pulse is mostly diode recovery.",
+      "say": "With 10 ns, the loss decreases. The remaining pulse is mostly diode recovery.",
       "metrics": [
        {
         "value": "{{buck_dead_10ns.loss_10A|1}}",
@@ -325,6 +329,7 @@
    "start": 2,
    "say": "Gate voltages at the turn-on of the upper MOSFET, at 10 A. At 0 ns and 5 ns, the gate voltages overlap. At more than 10 ns, the diode loss increases. At 5 A, 20 ns gives the lowest loss.",
    "chart": {
+    "title": "Gate voltages at the turn-on of the upper MOSFET",
     "xlabel": "Time after the lower gate voltage decreases to 5 V (ns)",
     "ylabel": "Gate voltage (V)",
     "ymin": -2,
@@ -534,7 +539,8 @@
        }
       ]
      }
-    ]
+    ],
+    "others": "Other dead times"
    }
   },
   {
@@ -605,6 +611,7 @@
    "reference": "Public datasheet of the MOSFET, with typical values at 25 °C.",
    "limits": "The diode parameters come from a fit to this recovery test. The converter exceeds 20,000 A/µs. No circuit inductance, core loss or measured converter data.",
    "chart": {
+    "title": "Gate voltage against gate charge in the datasheet test",
     "xlabel": "Gate charge (nC)",
     "ylabel": "Gate voltage (V)",
     "ymin": 0,

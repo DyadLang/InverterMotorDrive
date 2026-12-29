@@ -167,6 +167,7 @@
      "feature": "Transient analysis",
      "say": "The analysis runs with 32 different profiles of 40 ms. The figure shows one of the check runs.",
      "chart": {
+      "title": "Motor torque in one check run",
       "xlabel": "Time (ms)",
       "ylabel": "Motor torque (N·m)",
       "ymin": -45,
@@ -205,6 +206,7 @@
    "form": "agent",
    "action": "In InverterMotorDriveDemo, run ProfileDriveTransient and SurrogateBenchTransient with their default torque levels and speeds. Report the solve time and the mean inverter loss of each run. Plot the motor torque of the two runs.",
    "chart": {
+    "title": "Motor torque for a new torque profile",
     "xlabel": "Time (ms)",
     "ylabel": "Motor torque, mean of each switching period (N·m)",
     "ymin": -45,
@@ -276,6 +278,7 @@
    "start": 1,
    "say": "Four of the eight check runs, from the lowest to the largest current error. The run with the largest error starts at {{surrogate_check_7.speed_start|0}} rpm, near the maximum speed. The fit did not use these runs.",
    "chart": {
+    "title": "Motor torque in four check runs",
     "xlabel": "Time (ms)",
     "ylabel": "Motor torque, mean of each switching period (N·m)",
     "ymin": -45,
@@ -421,7 +424,8 @@
        }
       ]
      }
-    ]
+    ],
+    "others": "Other check runs"
    }
   },
   {
@@ -482,6 +486,7 @@
    "reference": "Eight switching simulations that the fit did not use. The figure shows the worst run.",
    "limits": "No measured drive data. Peak current error {{surrogate.peak_error_percent|0}} % at the start, {{surrogate.peak_after_start_percent|0}} % after 5 ms. One drive design at 16 kHz, 400 V and 25 °C, without ripple.",
    "chart": {
+    "title": "Inverter loss in the check run with the largest error",
     "xlabel": "Time (ms)",
     "ylabel": "Inverter loss, mean of each switching period (W)",
     "ymin": 0,

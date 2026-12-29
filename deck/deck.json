@@ -267,6 +267,7 @@
      "feature": "Transient analysis",
      "say": "The torque command is 32 N·m at 3000 rpm. The mean torque is {{averaged_10k.mean_torque|1}} N·m.",
      "chart": {
+      "title": "Motor torque after a torque step with the averaged bridge",
       "xlabel": "Time (ms)",
       "ylabel": "Motor torque (N·m)",
       "ymin": -5,
@@ -303,6 +304,7 @@
    "eyebrow": "Live demonstration",
    "title": "Replacement of the power device",
    "chart": {
+    "title": "Inverter loss at 16 kHz with full load",
     "xlabel": "Time (ms)",
     "ylabel": "Inverter loss, mean of two switching periods (W)",
     "ymin": 0,
@@ -380,6 +382,7 @@
    "start": 2,
    "say": "32 N·m at 3000 rpm. The curves show the SiC MOSFET. The two 650 V parts are not a matched pair. A larger IGBT can change the result.",
    "chart": {
+    "title": "Motor torque ripple at four switching frequencies",
     "xlabel": "Time (ms)",
     "ylabel": "Motor torque (N·m)",
     "ymin": 28,
@@ -529,7 +532,8 @@
        }
       ]
      }
-    ]
+    ],
+    "others": "Other frequencies"
    }
   },
   {
@@ -596,6 +600,7 @@
    "reference": "Public datasheets of the two devices, with typical values at 25 °C. The motor data are example values.",
    "limits": "No measured data for this drive. With 175 °C conduction data, the SiC loss at 16 kHz is {{hot_sic_16k.inverter_loss|0}} W. Slower switching edges increase the loss.",
    "chart": {
+    "title": "Inverter loss against switching frequency",
     "xlabel": "Switching frequency (kHz)",
     "ylabel": "Inverter loss (W)",
     "ymin": 0,
