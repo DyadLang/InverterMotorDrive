@@ -3,91 +3,119 @@
   "model": "MotorDrive",
   "component": "InverterMotorDriveDemo.Examples.MotorDrive",
   "how": "dyad render",
-  "source_hash": "9302411bca2ce453638c028e10cf30e8077365fa3ac7c3896ba7212695461978",
+  "source_hash": "5fa2b0df4217335abea819c3cb8b1b62c047f7ad6c921b034993aae6ea451a98",
   "sha256": "88936a6bd9f73eb5e241269b543deca1f59761f12bfc6bd0979ac2695c9b2575"
  },
  "media/diagrams/SwitchingBridge.png": {
   "model": "MotorDrive",
   "component": "InverterMotorDriveDemo.Components.SwitchingBridge",
   "how": "dyad render",
-  "source_hash": "9302411bca2ce453638c028e10cf30e8077365fa3ac7c3896ba7212695461978",
+  "source_hash": "5fa2b0df4217335abea819c3cb8b1b62c047f7ad6c921b034993aae6ea451a98",
   "sha256": "56efbbaf635c33d20a1455b384c6217d3ac9f8a9aeb044b95ad4fd87bf258159"
  },
  "media/diagrams/FieldOrientedController.png": {
   "model": "MotorDrive",
   "component": "InverterMotorDriveDemo.Components.FieldOrientedController",
   "how": "dyad render",
-  "source_hash": "9302411bca2ce453638c028e10cf30e8077365fa3ac7c3896ba7212695461978",
+  "source_hash": "5fa2b0df4217335abea819c3cb8b1b62c047f7ad6c921b034993aae6ea451a98",
   "sha256": "0fe26ec69b73db794100deddc2e408dfe87c8b9948ee713a9d6ab340cf58d567"
  },
  "media/diagrams/CurrentLoop.png": {
   "model": "CurrentLoop",
   "component": "InverterMotorDriveDemo.Examples.CurrentLoop",
   "how": "dyad render",
-  "source_hash": "9302411bca2ce453638c028e10cf30e8077365fa3ac7c3896ba7212695461978",
+  "source_hash": "5fa2b0df4217335abea819c3cb8b1b62c047f7ad6c921b034993aae6ea451a98",
   "sha256": "f364e18f4143bb5bebe5f876f1cc16e18ed9d389f43c716a52e6bc68026a880d"
  },
  "media/diagrams/SwitchingMotorDrive.png": {
   "model": "SwitchingMotorDrive",
   "component": "InverterMotorDriveDemo.Examples.SwitchingMotorDrive",
   "how": "dyad render",
-  "source_hash": "9302411bca2ce453638c028e10cf30e8077365fa3ac7c3896ba7212695461978",
+  "source_hash": "5fa2b0df4217335abea819c3cb8b1b62c047f7ad6c921b034993aae6ea451a98",
   "sha256": "29a698a4512a32e3825e976f646d4e00c1446f7ba6d92dbe5ea7661f4f0d312e"
  },
  "media/diagrams/IGBTMotorDrive.png": {
   "model": "IGBTMotorDrive",
   "component": "InverterMotorDriveDemo.Examples.IGBTMotorDrive",
   "how": "dyad render",
-  "source_hash": "9302411bca2ce453638c028e10cf30e8077365fa3ac7c3896ba7212695461978",
+  "source_hash": "5fa2b0df4217335abea819c3cb8b1b62c047f7ad6c921b034993aae6ea451a98",
   "sha256": "35af51fd82b36fc42d23486db04baa226e716ccfb6697fe16c066618521eff95"
  },
  "media/diagrams/SynchronousBuck.png": {
   "model": "SynchronousBuck",
   "component": "InverterMotorDriveDemo.Examples.SynchronousBuck",
   "how": "dyad render",
-  "source_hash": "9302411bca2ce453638c028e10cf30e8077365fa3ac7c3896ba7212695461978",
+  "source_hash": "5fa2b0df4217335abea819c3cb8b1b62c047f7ad6c921b034993aae6ea451a98",
   "sha256": "74634d68067d80cd4295b6b6167b81209397e206904b562ba4138e4dbd68ff6e"
  },
  "media/diagrams/OutputFilter.png": {
   "model": "SynchronousBuck",
   "component": "InverterMotorDriveDemo.Buck.OutputFilter",
   "how": "dyad render",
-  "source_hash": "9302411bca2ce453638c028e10cf30e8077365fa3ac7c3896ba7212695461978",
+  "source_hash": "5fa2b0df4217335abea819c3cb8b1b62c047f7ad6c921b034993aae6ea451a98",
   "sha256": "8843594e0a6edc97e3d993e708cba0c3bdcdfeb43880ff1c45e53c0cf8c3f5f2"
  },
  "media/diagrams/RecoveryBench.png": {
   "model": "RecoveryBench",
   "component": "InverterMotorDriveDemo.Examples.RecoveryBench",
   "how": "dyad render",
-  "source_hash": "9302411bca2ce453638c028e10cf30e8077365fa3ac7c3896ba7212695461978",
+  "source_hash": "5fa2b0df4217335abea819c3cb8b1b62c047f7ad6c921b034993aae6ea451a98",
   "sha256": "975e00683662f08e6acfe08a29470b48bb472de5f7c7e361b5c5accbe5e65604"
  },
  "media/diagrams/GateChargeBench.png": {
   "model": "GateChargeBench",
   "component": "InverterMotorDriveDemo.Examples.GateChargeBench",
   "how": "dyad render",
-  "source_hash": "9302411bca2ce453638c028e10cf30e8077365fa3ac7c3896ba7212695461978",
+  "source_hash": "5fa2b0df4217335abea819c3cb8b1b62c047f7ad6c921b034993aae6ea451a98",
   "sha256": "b83ab4b2f89fd15a954f5979828f2398c56e015f94e0209a594ddacdd7a27b70"
  },
  "media/diagrams/DriveSurrogate.png": {
   "model": "DriveSurrogate",
   "component": "InverterMotorDriveDemo.Surrogate.DriveSurrogate",
   "how": "dyad render",
-  "source_hash": "9302411bca2ce453638c028e10cf30e8077365fa3ac7c3896ba7212695461978",
+  "source_hash": "5fa2b0df4217335abea819c3cb8b1b62c047f7ad6c921b034993aae6ea451a98",
   "sha256": "b16791cd3b60fd20dbcde270d3896e4e477851698915708ee32bec4fcc33f8eb"
  },
  "media/diagrams/SurrogateBench.png": {
   "model": "SurrogateBench",
   "component": "InverterMotorDriveDemo.Examples.SurrogateBench",
   "how": "dyad render",
-  "source_hash": "9302411bca2ce453638c028e10cf30e8077365fa3ac7c3896ba7212695461978",
+  "source_hash": "5fa2b0df4217335abea819c3cb8b1b62c047f7ad6c921b034993aae6ea451a98",
   "sha256": "eecdbef808d708b543c6b2265e49fa243a6db7efc547a1b9b277175a3b0b1a4a"
  },
  "media/diagrams/ProfileDrive.png": {
   "model": "ProfileDrive",
   "component": "InverterMotorDriveDemo.Examples.ProfileDrive",
   "how": "dyad render",
-  "source_hash": "9302411bca2ce453638c028e10cf30e8077365fa3ac7c3896ba7212695461978",
+  "source_hash": "5fa2b0df4217335abea819c3cb8b1b62c047f7ad6c921b034993aae6ea451a98",
   "sha256": "df876e401fa352e1977fc174da387078d288b2882f0de9552e73eb7df7fb08a9"
+ },
+ "media/diagrams/MotorDrive.svg": {
+  "model": "MotorDrive",
+  "component": "InverterMotorDriveDemo.Examples.MotorDrive",
+  "how": "dyad render",
+  "source_hash": "5fa2b0df4217335abea819c3cb8b1b62c047f7ad6c921b034993aae6ea451a98",
+  "sha256": "5d59abd60d274e222a3e94e8a4c3e512d696d449ffd46572bb9c4323125c2d5a"
+ },
+ "media/diagrams/SwitchingMotorDrive.svg": {
+  "model": "SwitchingMotorDrive",
+  "component": "InverterMotorDriveDemo.Examples.SwitchingMotorDrive",
+  "how": "dyad render",
+  "source_hash": "5fa2b0df4217335abea819c3cb8b1b62c047f7ad6c921b034993aae6ea451a98",
+  "sha256": "a409f264e7eaf383212f6d407ddd144b81fef0d4e18561d30e94f5352e1850dc"
+ },
+ "media/diagrams/IGBTMotorDrive.svg": {
+  "model": "IGBTMotorDrive",
+  "component": "InverterMotorDriveDemo.Examples.IGBTMotorDrive",
+  "how": "dyad render",
+  "source_hash": "5fa2b0df4217335abea819c3cb8b1b62c047f7ad6c921b034993aae6ea451a98",
+  "sha256": "66d5673343c806fab328f7b5a9debab4a41eea729eea14b471c7cfab16697543"
+ },
+ "media/diagrams/ProfileDrive.svg": {
+  "model": "ProfileDrive",
+  "component": "InverterMotorDriveDemo.Examples.ProfileDrive",
+  "how": "dyad render",
+  "source_hash": "5fa2b0df4217335abea819c3cb8b1b62c047f7ad6c921b034993aae6ea451a98",
+  "sha256": "4730a6c868c9c5c5a16d8d99f7a0759c51eb8b869a8ffca6dda2da272785aa4c"
  }
 }

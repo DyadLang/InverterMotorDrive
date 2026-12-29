@@ -64,7 +64,8 @@
      "model": "ProfileDrive",
      "image": "media/diagrams/ProfileDrive.png",
      "say": "The motor drive with six silicon carbide MOSFETs at 16 kHz and 400 V. It follows a torque profile and a speed ramp.",
-     "alt": "The switching motor drive with a torque profile"
+     "alt": "The switching motor drive with a torque profile",
+     "live": "media/diagrams/ProfileDrive.svg"
     },
     {
      "name": "Surrogate",

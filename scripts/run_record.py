@@ -63,22 +63,36 @@ by_id["profile_surrogate"]["metrics"]["speedup"] = {"value": value(by_id["profil
 runs.append({"id": "datasheet_gate", "kind": "reference", "source": "Datasheet of the onsemi NTMFS4D2N10MD, typical total gate charge at 10 V", "csv": "datasheet_gate.csv", "inputs": {}, "metrics": {}})
 for r in runs:
     r.setdefault("csv", "frequency.csv")
-# A close look at the ripple: the first 2 ms of the last electrical period
-for n in ["averaged_10k"] + CASES:
-    lines = (RUNS / f"{n}_steady.csv").read_text().splitlines()
+def loss_mean(name, file):
+    """Reads a saved curve and the function that gives its loss, averaged over two switching periods.
+
+    The loss has a short pulse in each dead time, so its average is easier to read.
+    """
+    lines = (RUNS / f"{file}.csv").read_text().splitlines()
     rows = [[float(x) for x in l.split(",")] for l in lines[1:]]
-    # The loss has a short pulse in each dead time, so its average over two switching periods is also saved
     t, p = [r[0] for r in rows], [r[-1] for r in rows]
-    window, total = 2 / by_id[n]["inputs"]["f_sw"] * 1e3, [0.0]
+    window, total = 2 / by_id[name]["inputs"]["f_sw"] * 1e3, [0.0]
     for k in range(1, len(t)):
         total.append(total[-1] + (t[k] - t[k - 1]) * (p[k] + p[k - 1]) / 2)
     step = t[1] - t[0]
     def integral(x):
         k = min(int((x - t[0]) / step), len(t) - 2)
         return total[k] + (total[k + 1] - total[k]) * (x - t[k]) / step
-    kept = [r + [(integral(r[0] + window / 2) - integral(r[0] - window / 2)) / window] for r in rows if 20.1 <= r[0] <= 22.1]
-    (RUNS / f"{n}_close.csv").write_text("\n".join([lines[0] + ",inverter_loss_mean"] + [",".join(f"{x:.7g}" for x in r) for r in kept]) + "\n")
+    return lines[0], rows, window, lambda start: (integral(start + window) - integral(start)) / window
+
+
+# A close look at the ripple: the first 2 ms of the last electrical period
+for n in ["averaged_10k"] + CASES:
+    header, rows, window, mean = loss_mean(n, f"{n}_steady")
+    kept = [r + [mean(r[0] - window / 2)] for r in rows if 20.1 <= r[0] <= 22.1]
+    (RUNS / f"{n}_close.csv").write_text("\n".join([header + ",inverter_loss_mean"] + [",".join(f"{x:.7g}" for x in r) for r in kept]) + "\n")
     runs.append({**by_id[n], "id": f"{n}_close", "csv": f"{n}_close.csv"})
+# The loss during the torque step. Each value is the average over the two switching periods before it
+for n in ("igbt_16k", "sic_16k"):
+    header, rows, window, mean = loss_mean(n, n)
+    kept = [(r[0], mean(r[0] - window)) for r in rows if 4.7 <= r[0] <= 9.5]
+    (RUNS / f"{n}_step.csv").write_text("\n".join(["t_ms,inverter_loss_mean"] + [f"{x:.7g},{y:.7g}" for x, y in kept]) + "\n")
+    runs.append({**by_id[n], "id": f"{n}_step", "csv": f"{n}_step.csv"})
 by_id = {r["id"]: r for r in runs}
 
 ok = True
@@ -98,6 +112,7 @@ record = {"dyad_version": kernel, "platform": platform.system(), "date": datetim
                      for n in ("MotorDrive", "SwitchingMotorDrive", "IGBTMotorDrive", "CurrentLoop", "SynchronousBuck", "RecoveryBench", "GateChargeBench", "DriveSurrogate", "SurrogateBench", "ProfileDrive")]}
 old = json.loads((RUNS / "run_record.json").read_text()) if (RUNS / "run_record.json").exists() else {}
 for m in record["models"]:
-    m["screenshots"] = next((o["screenshots"] for o in old.get("models", []) if o["id"] == m["id"]), [])
+    before = next((o for o in old.get("models", []) if o["id"] == m["id"]), {})
+    m.update({k: before.get(k, []) for k in ("screenshots", "live")})
 (RUNS / "run_record.json").write_text(json.dumps(record, indent=1) + "\n")
 sys.exit(0 if ok else 1)

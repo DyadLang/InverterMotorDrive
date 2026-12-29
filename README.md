@@ -1,11 +1,11 @@
 # InverterMotorDriveDemo
 
-<!-- story:start sources=b641972fe528 body=8634e82db1ea - generated from deck/deck.json; edit that and build the deck again -->
+<!-- story:start sources=8cff8a897118 body=95d0bde3d483 - generated from deck/deck.json; edit that and build the deck again -->
 **Device and Switching Frequency Analysis of an Inverter Motor Drive.** System simulation of torque ripple, inverter loss and control margin at 10 kW.
 
 ## Problem
 
-A three-phase inverter supplies a 10 kW motor from a 400 V DC supply. The switching frequency changes the torque ripple and the control delay. The power device and the frequency together set the inverter loss.
+Silicon IGBTs lose energy during conduction and at each switching event. At 16 kHz, the inverter loss of a 10 kW motor drive is then 254 W. A lower switching frequency decreases the loss, but it increases the torque ripple.
 
 `Δi ∝ V_dc / (L f_sw),  P_sw ∝ f_sw E_sw`
 

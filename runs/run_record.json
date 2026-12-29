@@ -2337,6 +2337,124 @@
    "model": "IGBTMotorDrive",
    "model_hash": "f7efd875842a341e6e23e968121c30eab4c5be2ae1cf4de1bc83ea7dd84578c4",
    "csv": "igbt_20k_close.csv"
+  },
+  {
+   "id": "igbt_16k_step",
+   "inputs": {
+    "f_sw": 16000.0
+   },
+   "metrics": {
+    "conduction_loss": {
+     "unit": "W",
+     "value": 183.71461609621159
+    },
+    "gate_edges": {
+     "unit": "-",
+     "value": 960
+    },
+    "gate_edges_expected": {
+     "unit": "-",
+     "value": 960
+    },
+    "inverter_loss": {
+     "unit": "W",
+     "value": 253.7706574599576
+    },
+    "mean_torque": {
+     "unit": "N m",
+     "value": 32.001514621235835
+    },
+    "peak_current": {
+     "unit": "A",
+     "value": 68.53668467885838
+    },
+    "repeat_time_s": {
+     "unit": "s",
+     "value": 14.408622539
+    },
+    "solver_steps": {
+     "unit": "-",
+     "value": 89166
+    },
+    "switching_loss": {
+     "unit": "W",
+     "value": 70.05604136374602
+    },
+    "torque_ripple": {
+     "unit": "N m",
+     "value": 2.727163213180397
+    },
+    "torque_ripple_percent": {
+     "unit": "%",
+     "value": 8.521981679488018
+    },
+    "wait_time_s": {
+     "unit": "s",
+     "value": 14.914863634
+    }
+   },
+   "model": "IGBTMotorDrive",
+   "model_hash": "f7efd875842a341e6e23e968121c30eab4c5be2ae1cf4de1bc83ea7dd84578c4",
+   "csv": "igbt_16k_step.csv"
+  },
+  {
+   "id": "sic_16k_step",
+   "inputs": {
+    "f_sw": 16000.0
+   },
+   "metrics": {
+    "conduction_loss": {
+     "unit": "W",
+     "value": 131.0335848569603
+    },
+    "gate_edges": {
+     "unit": "-",
+     "value": 960
+    },
+    "gate_edges_expected": {
+     "unit": "-",
+     "value": 960
+    },
+    "inverter_loss": {
+     "unit": "W",
+     "value": 138.92693886185535
+    },
+    "mean_torque": {
+     "unit": "N m",
+     "value": 32.00163143065314
+    },
+    "peak_current": {
+     "unit": "A",
+     "value": 68.4632145478823
+    },
+    "repeat_time_s": {
+     "unit": "s",
+     "value": 13.739236779
+    },
+    "solver_steps": {
+     "unit": "-",
+     "value": 99512
+    },
+    "switching_loss": {
+     "unit": "W",
+     "value": 7.893354004895071
+    },
+    "torque_ripple": {
+     "unit": "N m",
+     "value": 2.6699241865011274
+    },
+    "torque_ripple_percent": {
+     "unit": "%",
+     "value": 8.343087733782564
+    },
+    "wait_time_s": {
+     "unit": "s",
+     "value": 15.001901652
+    }
+   },
+   "model": "SwitchingMotorDrive",
+   "model_hash": "f7efd875842a341e6e23e968121c30eab4c5be2ae1cf4de1bc83ea7dd84578c4",
+   "csv": "sic_16k_step.csv"
   }
  ],
  "models": [
@@ -2348,6 +2466,9 @@
     "media/diagrams/MotorDrive.png",
     "media/diagrams/SwitchingBridge.png",
     "media/diagrams/FieldOrientedController.png"
+   ],
+   "live": [
+    "media/diagrams/MotorDrive.svg"
    ]
   },
   {
@@ -2357,6 +2478,9 @@
    "screenshots": [
     "media/diagrams/SwitchingMotorDrive.png",
     "media/diagrams/SwitchingBridge.png"
+   ],
+   "live": [
+    "media/diagrams/SwitchingMotorDrive.svg"
    ]
   },
   {
@@ -2365,6 +2489,9 @@
    "library": ".",
    "screenshots": [
     "media/diagrams/IGBTMotorDrive.png"
+   ],
+   "live": [
+    "media/diagrams/IGBTMotorDrive.svg"
    ]
   },
   {
@@ -2373,7 +2500,8 @@
    "library": ".",
    "screenshots": [
     "media/diagrams/CurrentLoop.png"
-   ]
+   ],
+   "live": []
   },
   {
    "id": "SynchronousBuck",
@@ -2382,7 +2510,8 @@
    "screenshots": [
     "media/diagrams/SynchronousBuck.png",
     "media/diagrams/OutputFilter.png"
-   ]
+   ],
+   "live": []
   },
   {
    "id": "RecoveryBench",
@@ -2390,7 +2519,8 @@
    "library": ".",
    "screenshots": [
     "media/diagrams/RecoveryBench.png"
-   ]
+   ],
+   "live": []
   },
   {
    "id": "GateChargeBench",
@@ -2398,7 +2528,8 @@
    "library": ".",
    "screenshots": [
     "media/diagrams/GateChargeBench.png"
-   ]
+   ],
+   "live": []
   },
   {
    "id": "DriveSurrogate",
@@ -2406,7 +2537,8 @@
    "library": ".",
    "screenshots": [
     "media/diagrams/DriveSurrogate.png"
-   ]
+   ],
+   "live": []
   },
   {
    "id": "SurrogateBench",
@@ -2414,7 +2546,8 @@
    "library": ".",
    "screenshots": [
     "media/diagrams/SurrogateBench.png"
-   ]
+   ],
+   "live": []
   },
   {
    "id": "ProfileDrive",
@@ -2422,6 +2555,9 @@
    "library": ".",
    "screenshots": [
     "media/diagrams/ProfileDrive.png"
+   ],
+   "live": [
+    "media/diagrams/ProfileDrive.svg"
    ]
   }
  ]

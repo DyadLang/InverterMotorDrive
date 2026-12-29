@@ -31,7 +31,8 @@
   "20 ms": "start of the last electrical period, dyad/Examples/MotorDriveTransient.dyad",
   "19 mΩ": "typical on-resistance, datasheet",
   "1.60 V": "typical saturation voltage, datasheet",
-  "75 A": "condition of the datasheet value"
+  "75 A": "condition of the datasheet value",
+  "5": "start of the torque step in the model"
  },
  "slides": [
   {
@@ -41,13 +42,63 @@
    "presenter": "Dyad technical demonstration",
    "model": "SwitchingMotorDrive",
    "image": "media/diagrams/SwitchingMotorDrive.png",
-   "alt": "Dyad model of an inverter motor drive"
+   "alt": "Dyad model of an inverter motor drive",
+   "live": "media/diagrams/SwitchingMotorDrive.svg"
+  },
+  {
+   "type": "replay",
+   "eyebrow": "Simulated torque step at 3000 rpm and 16 kHz",
+   "title": "Inverter loss after a torque step",
+   "ask": "The motor turns at 3000 rpm. At 5 ms, the torque request increases to 32 N·m. The inverter has silicon IGBTs.",
+   "end": "The motor gives the requested torque. Why is the inverter loss more than 200 W?",
+   "say": "The loss is the average over two switching periods, from saved simulation results. The color shows the distance to the limit. The motion of the rotor is a symbol, not a result.",
+   "critical": {
+    "name": "Inverter loss",
+    "unit": "W",
+    "y": "inverter_loss_mean",
+    "must": "<=",
+    "limit": 200,
+    "limit_label": "Example limit",
+    "digits": 0,
+    "ymin": 0,
+    "ymax": 300
+   },
+   "time": {
+    "x": "t_ms",
+    "unit": "ms",
+    "from": 4.7,
+    "to": 6.2,
+    "seconds": 10
+   },
+   "cases": [
+    {
+     "run": "igbt_16k_step",
+     "label": "Silicon IGBT",
+     "end": "Mean loss {{igbt_16k.inverter_loss|0}} W"
+    }
+   ],
+   "scene": {
+    "kind": "diagram",
+    "model": "IGBTMotorDrive",
+    "image": "media/diagrams/IGBTMotorDrive.png",
+    "live": "media/diagrams/IGBTMotorDrive.svg",
+    "part": {
+     "name": "Inverter bridge",
+     "box": [
+      28.5,
+      13,
+      12.5,
+      20
+     ]
+    }
+   },
+   "alt": "Replay of the inverter loss on the motor drive diagram after a torque step"
   },
   {
    "type": "problem",
    "eyebrow": "Motivation",
    "title": "Selection of the power device and the switching frequency",
-   "problem": "A three-phase inverter supplies a 10 kW motor from a 400 V DC supply. The switching frequency changes the torque ripple and the control delay. The power device and the frequency together set the inverter loss.",
+   "problem": "Silicon IGBTs lose energy during conduction and at each switching event. At 16 kHz, the inverter loss of a 10 kW motor drive is then {{igbt_16k.inverter_loss|0}} W. A lower switching frequency decreases the loss, but it increases the torque ripple.",
    "relation": {
     "expr": "Δi ∝ V_dc / (L f_sw),  P_sw ∝ f_sw E_sw",
     "say": "Ripple current Δi, supply voltage V_dc, motor inductance L, switching frequency f_sw, switching loss P_sw and switching energy E_sw."
@@ -78,21 +129,24 @@
      "model": "MotorDrive",
      "image": "media/diagrams/MotorDrive.png",
      "say": "A 400 V supply, a three-phase bridge, a permanent-magnet motor and a current controller. The bridge model gives the average voltages.",
-     "alt": "The motor drive with the averaged bridge"
+     "alt": "The motor drive with the averaged bridge",
+     "live": "media/diagrams/MotorDrive.svg"
     },
     {
      "name": "SiC bridge",
      "model": "SwitchingMotorDrive",
      "image": "media/diagrams/SwitchingMotorDrive.png",
      "say": "The same motor drive with pulse-width modulation (PWM) and six silicon carbide (SiC) MOSFETs, type NTH4L025N065SC1.",
-     "alt": "The motor drive with the SiC bridge"
+     "alt": "The motor drive with the SiC bridge",
+     "live": "media/diagrams/SwitchingMotorDrive.svg"
     },
     {
      "name": "IGBT bridge",
      "model": "IGBTMotorDrive",
      "image": "media/diagrams/IGBTMotorDrive.png",
      "say": "The same motor drive with six silicon IGBTs and their diodes, type FGH75T65SHDTL4.",
-     "alt": "The motor drive with the IGBT bridge"
+     "alt": "The motor drive with the IGBT bridge",
+     "live": "media/diagrams/IGBTMotorDrive.svg"
     },
     {
      "name": "Current loop",
@@ -134,7 +188,9 @@
       "igbt_20k_close",
       "frequency",
       "hot_sic_16k",
-      "hot_igbt_16k"
+      "hot_igbt_16k",
+      "igbt_16k_step",
+      "sic_16k_step"
      ]
     },
     {
@@ -562,6 +618,59 @@
      }
     ]
    }
+  },
+  {
+   "type": "replay",
+   "eyebrow": "Simulated torque step at 3000 rpm and 16 kHz",
+   "title": "Inverter loss with two power devices",
+   "ask": "The same torque step at the same switching frequency. The only difference is the power device.",
+   "say": "The loss is the average over two switching periods, from saved simulation results. The diagram shows the structure that the two models share. The motion of the rotor is a symbol. The device data are typical datasheet values at 25 °C.",
+   "critical": {
+    "name": "Inverter loss",
+    "unit": "W",
+    "y": "inverter_loss_mean",
+    "must": "<=",
+    "limit": 200,
+    "limit_label": "Example limit",
+    "digits": 0,
+    "ymin": 0,
+    "ymax": 300
+   },
+   "time": {
+    "x": "t_ms",
+    "unit": "ms",
+    "from": 4.7,
+    "to": 6.2,
+    "seconds": 10
+   },
+   "cases": [
+    {
+     "run": "igbt_16k_step",
+     "label": "Silicon IGBT",
+     "end": "Mean loss {{igbt_16k.inverter_loss|0}} W"
+    },
+    {
+     "run": "sic_16k_step",
+     "label": "SiC MOSFET",
+     "end": "Mean loss {{sic_16k.inverter_loss|0}} W"
+    }
+   ],
+   "scene": {
+    "kind": "diagram",
+    "model": "MotorDrive",
+    "image": "media/diagrams/MotorDrive.png",
+    "live": "media/diagrams/MotorDrive.svg",
+    "part": {
+     "name": "Inverter bridge",
+     "box": [
+      28.5,
+      13,
+      12.5,
+      20
+     ]
+    }
+   },
+   "alt": "Replay of the inverter loss with a silicon IGBT and a SiC MOSFET"
   },
   {
    "type": "conclusion",

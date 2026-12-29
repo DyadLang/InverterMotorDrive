@@ -1,5 +1,6 @@
 {
  "name": "InverterMotorDriveDemo",
+ "repo": "InverterMotorDriveDemo",
  "owner": "Ranjan",
  "call": "discovery",
  "domain": "industrial",
